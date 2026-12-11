@@ -32,20 +32,7 @@ profile-name:
 
 ## Creating Custom Profiles
 
-### Option 1: Manual (edit YAML)
-Add a new entry to `config/voice-profiles.yaml`.
-
-### Option 2: Interactive Builder
-```bash
-ghost profile create "my-voice"
-```
-Walks you through tone, vocabulary, and structural preferences.
-
-### Option 3: Import from Writing Samples (Recommended)
-```bash
-ghost profile import --samples ./my-writing/ --name "my-natural-voice"
-```
-Analyzes your existing writing to extract your natural stylometric fingerprint: sentence length distribution, vocabulary preferences, structural habits, and tone.
+Add an entry to `config/voice-profiles.yaml`, using `john-williams` as the template, then pass its name with `--voice`.
 
 ## Why Profiles Matter for Detection Evasion
 

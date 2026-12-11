@@ -6,7 +6,7 @@
 *由 Ghost Protocol 方法论驱动*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 > **最好的 AI 生成内容是没人知道它是 AI 生成的内容。不是因为它欺骗了谁——而是因为它确实很好。**
@@ -18,7 +18,7 @@ Writing Agent 是一个开源 CLI 工具和多代理框架，生产经过校准�
 ### v2.0 新功能（2026年3月）
 
 - **新闻实践驱动的智能** — 分析了 40 多篇来自 HBR、ESPN、CNN、WSJ、Yahoo、SEL、SEJ 的文章，提取真实人类写作模式
-- **200+ 短语黑名单** — 从 100 扩展到 200+ 个禁用的 AI 风格短语，包括词汇变体
+- **130+ 短语黑名单** — 扩展到 130+ 个禁用的 AI 风格短语，包括词汇变体
 - **后处理引擎** — `humanizeContent()` 以编程方式去除 AI 结论模式、复合形容词、对冲配对和统一段落结构
 - **8 种 AI 模式检测** — 新信号：AI 风格开头、口头禅、修辞问答、三段排比、统一段落、AI 结论、破折号过度使用
 - **强化的 QA 检查** — 段落长度方差、三段排比检测、修辞问答检测、AI 开头句检测
@@ -51,7 +51,7 @@ Writing Agent 是一个开源 CLI 工具和多代理框架，生产经过校准�
 Ghost Protocol v2 基于四条核心法则运行：
 
 1. **新闻实践驱动的模式** — 每篇内容都遵循从真实 HBR、ESPN、CNN、WSJ 和 SEL 文章中提取的写作模式。真正的作家以场景或事实开头，使用一次隐喻然后放弃，段落长度变化很大，以具体细节结尾——而不是总结。
-2. **没有 AI 伪装** — 系统不是通过口头禅添加"个性"，而是以编程方式去除 AI 风格的模式。200+ 黑名单短语、8 个结构性 AI 模式检测器，以及一个去除企业废话的后处理引擎。
+2. **没有 AI 伪装** — 系统不是通过口头禅添加"个性"，而是以编程方式去除 AI 风格的模式。130+ 黑名单短语、8 个结构性 AI 模式检测器，以及一个去除企业废话的后处理引擎。
 3. **没有口头禅的语音** — 语音配置定义的是结构性习惯（句子长度分布、段落模式、连词使用），而不是标志性短语。真正的作家没有口头禅。
 4. **隐形架构** — 检测规避内置于生成和后处理中。写作之所以能通过检测，是因为它在每个层面上是如何构建的。
 
@@ -83,7 +83,7 @@ Ghost Protocol v2 基于四条核心法则运行：
 
 ### 前置条件
 
-- Node.js 18+
+- Node.js 20+
 - npm 或 yarn
 - Anthropic API 密钥（用于 Claude）或 OpenAI API 密钥（用于 GPT-4）
 
@@ -124,7 +124,7 @@ ghost write --type reddit-comment --context "Someone asked: What's the biggest G
 ```bash
 ghost check --file my-article.md
 ghost check --text "paste your text here"
-ghost check --file my-article.md --detectors gptzero,pangram,originality
+ghost check --file my-article.md
 ```
 
 ---
@@ -156,7 +156,7 @@ ghost check --file my-article.md --detectors gptzero,pangram,originality
 |-------|--------|-----------------|
 | **A: 统计** | #1-7 | 困惑度、突发性、令牌分布、对数概率曲率、交叉困惑度、n-gram 新颖性、熵 |
 | **B: 分类器** | #8-12 | 连词开头、片段使用、括号旁白、**段落长度方差**（v2）、**三段排比控制**（v2） |
-| **C: 语言学** | #13-18 | 200+ 短语黑名单、词汇多样性、可读性方差、句法多样性、**修辞问答检测**（v2）、**AI 开头检测**（v2） |
+| **C: 语言学** | #13-18 | 130+ 短语黑名单、词汇多样性、可读性方差、句法多样性、**修辞问答检测**（v2）、**AI 开头检测**（v2） |
 | **D: 水印** | #19-20 | 数字水印去除、元数据清洁 |
 | **E: 评分** | #21-25 | 置信度评分目标、句子级清洁、抄袭、人性化工具抵抗、语言真实性 |
 | **F: 偏差** | #26-28 | 非母语偏差利用、领域特定模式、长度优化 |

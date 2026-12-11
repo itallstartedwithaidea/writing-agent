@@ -13,7 +13,6 @@ export class AdapterAgent {
       case 'markdown': return { text: this.toMarkdown(text, profile), format: 'markdown' };
       case 'docx':     return { text, format: 'docx', metadata: { needsDocxExport: true } };
       case 'html':     return { text: this.toHTML(text, profile), format: 'html' };
-      case 'gdocs':    return { text, format: 'gdocs', metadata: { needsGDocsExport: true } };
       default:         return { text, format: outputFormat || 'markdown' };
     }
   }

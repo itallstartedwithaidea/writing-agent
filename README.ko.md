@@ -6,7 +6,7 @@
 *Ghost Protocol 방법론 기반*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 > **최고의 AI 생성 콘텐츠는 아무도 AI가 생성한 줄 모르는 콘텐츠입니다. 속여서가 아니라 — 진짜로 잘 쓰여서.**
@@ -18,7 +18,7 @@ Writing Agent는 오픈소스 CLI 도구이자 멀티 에이전트 프레임워�
 ### v2.0 신기능 (2026년 3월)
 
 - **저널리즘 기반 인텔리전스** — HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ의 40편 이상 기사를 분석하여 진정한 인간 글쓰기 패턴 추출
-- **200+ 문구 블랙리스트** — 100개에서 200개 이상의 금지된 AI 스타일 문구로 확장 (단어 변형 포함)
+- **130+ 문구 블랙리스트** —   130개 이상의 금지된 AI 스타일 문구로 확장 (단어 변형 포함)
 - **후처리 엔진** — `humanizeContent()`가 프로그래밍 방식으로 AI 결론 패턴, 복합 형용사, 헤징 쌍, 균일한 단락 구조를 제거
 - **8가지 AI 패턴 탐지** — 새로운 신호: AI 스타일 오프닝, 상투적 문구, 수사적 Q&A, 삼중 나열, 균일 단락, AI 결론, 대시 남용
 - **강화된 QA 검사** — 단락 길이 분산, 삼중 나열 탐지, 수사적 Q&A 탐지, AI 오프닝 문장 탐지
@@ -51,7 +51,7 @@ Writing Agent는 오픈소스 CLI 도구이자 멀티 에이전트 프레임워�
 Ghost Protocol v2는 네 가지 핵심 법칙으로 작동합니다:
 
 1. **저널리즘 기반 패턴** — 모든 글은 실제 HBR, ESPN, CNN, WSJ, SEL 기사에서 추출한 글쓰기 패턴을 따릅니다. 실제 작가는 장면이나 사실로 시작하고, 비유를 한 번 사용하고 버리며, 단락 길이를 크게 변화시키고, 구체적인 내용으로 마무리합니다 — 요약이 아니라.
-2. **AI 변장 없음** — 캐치프레이즈를 통한 "개성" 추가 대신, 시스템이 프로그래밍 방식으로 AI 스타일 패턴을 제거합니다. 200+ 블랙리스트 문구, 8개 구조적 AI 패턴 탐지기, 기업 용어를 제거하는 후처리 엔진.
+2. **AI 변장 없음** — 캐치프레이즈를 통한 "개성" 추가 대신, 시스템이 프로그래밍 방식으로 AI 스타일 패턴을 제거합니다. 130+ 블랙리스트 문구, 8개 구조적 AI 패턴 탐지기, 기업 용어를 제거하는 후처리 엔진.
 3. **캐치프레이즈 없는 보이스** — 보이스 프로필은 구조적 습관(문장 길이 분포, 단락 패턴, 접속사 사용)을 정의하지, 시그니처 문구를 정의하지 않습니다. 실제 작가에게는 캐치프레이즈가 없습니다.
 4. **보이지 않는 아키텍처** — 탐지 회피가 생성과 후처리 모두에 내장되어 있습니다. 글이 통과하는 이유는 모든 수준에서 어떻게 구성되었는가 때문입니다.
 
@@ -83,7 +83,7 @@ Ghost Protocol v2는 네 가지 핵심 법칙으로 작동합니다:
 
 ### 사전 요구사항
 
-- Node.js 18+
+- Node.js 20+
 - npm 또는 yarn
 - Anthropic API 키 (Claude용) 또는 OpenAI API 키 (GPT-4용)
 
@@ -124,7 +124,7 @@ ghost write --type reddit-comment --context "Someone asked: What's the biggest G
 ```bash
 ghost check --file my-article.md
 ghost check --text "paste your text here"
-ghost check --file my-article.md --detectors gptzero,pangram,originality
+ghost check --file my-article.md
 ```
 
 ---
@@ -156,7 +156,7 @@ ghost check --file my-article.md --detectors gptzero,pangram,originality
 |-------|--------|-----------------|
 | **A: 통계** | #1-7 | 퍼플렉시티, 버스트성, 토큰 분포, 로그 확률 곡률, 교차 퍼플렉시티, n-gram 신규성, 엔트로피 |
 | **B: 분류기** | #8-12 | 접속사 시작, 단편 사용, 괄호 삽입, **단락 길이 분산** (v2), **삼중 나열 제어** (v2) |
-| **C: 언어학** | #13-18 | 200+ 문구 블랙리스트, 어휘 다양성, 가독성 분산, 구문 다양성, **수사적 Q&A 탐지** (v2), **AI 오프닝 탐지** (v2) |
+| **C: 언어학** | #13-18 | 130+ 문구 블랙리스트, 어휘 다양성, 가독성 분산, 구문 다양성, **수사적 Q&A 탐지** (v2), **AI 오프닝 탐지** (v2) |
 | **D: 워터마크** | #19-20 | 디지털 워터마크 제거, 메타데이터 위생 |
 | **E: 스코어링** | #21-25 | 신뢰도 점수 타겟, 문장 수준 클린, 표절, 휴먼화 도구 저항, 언어 진정성 |
 | **F: 편향** | #26-28 | 비원어민 편향 활용, 도메인 특정 패턴, 길이 최적화 |

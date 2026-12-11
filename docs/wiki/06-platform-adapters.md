@@ -7,9 +7,8 @@ Platform adapters handle the last-mile formatting for each publishing destinatio
 | Format | Flag | What It Does |
 |--------|------|-------------|
 | Markdown | `--output markdown` | Standard markdown (default) |
-| DOCX | `--output docx` | Word document with headers, styles |
+| DOCX | `--output docx` | Word document (needs `--output-file`) |
 | HTML | `--output html` | Semantic HTML with paragraphs, headers |
-| Google Docs | `--output gdocs` | Direct to Google Docs via API |
 | Plain text | `--output txt` | Stripped formatting |
 
 ## Platform-Specific Formatting
@@ -21,24 +20,8 @@ LinkedIn, Reddit, Instagram, and other platforms have their own conventions that
 - **Instagram:** Caption + hashtag block at end
 - **Twitter:** 280 character enforcement, thread support
 
-## Google Docs Integration
-
-Requires Google Docs API credentials in `config/local.yaml`:
-
-```yaml
-google_docs:
-  credentials_file: "./credentials.json"
-  token_file: "./token.json"
-```
-
-Usage: `ghost write --type blog --output gdocs --gdocs-id "document-id"`
-
 ## Word Document Export
 
-Generates professional DOCX with:
-- Heading styles (H1-H3)
-- Table of contents (for white papers)
-- Page numbers
-- Custom fonts and spacing
+Writes a .docx file with heading styles (H1-H3), bullet lists, bold and italic.
 
-Usage: `ghost write --type whitepaper --output docx --output-file report.docx`
+Usage: `ghost write --type whitepaper --topic "..." --output docx --output-file report.docx`

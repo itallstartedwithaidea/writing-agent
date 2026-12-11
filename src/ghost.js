@@ -99,7 +99,7 @@ export class GhostProtocol {
    */
   getStatus() {
     return {
-      version: '1.0.0',
+      version: '2.1.0',
       agents: {
         profile:  'ready',
         writer:   'ready',

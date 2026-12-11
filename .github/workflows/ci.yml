@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [20.x, 22.x, 24.x]
 
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +29,7 @@ jobs:
         run: npm test
       
       - name: Lint
-        run: npm run lint --if-present
+        run: npm run lint
 
   qa-benchmark:
     runs-on: ubuntu-latest
@@ -39,37 +39,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Use Node.js 20.x
+      - name: Use Node.js 22.x
         uses: actions/setup-node@v4
         with:
-          node-version: 20.x
+          node-version: 22.x
           cache: 'npm'
       
       - name: Install dependencies
         run: npm ci
       
-      - name: Run phrase blacklist validation
-        run: node -e "
-          import('./src/utils/phrase-blacklist.js').then(m => {
-            console.log('Blacklist loaded:', m.PHRASE_BLACKLIST.length, 'phrases');
-            if (m.PHRASE_BLACKLIST.length < 100) {
-              console.error('Warning: Blacklist has fewer than 100 phrases');
-              process.exit(1);
-            }
-            console.log('Blacklist validation passed');
-          });
-        "
-      
-      - name: Run text analyzer validation
-        run: node -e "
-          import('./src/utils/text-analysis.js').then(m => {
-            const analyzer = new m.TextAnalyzer();
-            const stats = analyzer.analyze('This is a test. Short. This is a much longer sentence that contains many more words and demonstrates variance in length.');
-            console.log('Analyzer test:', JSON.stringify(stats, null, 2));
-            if (stats.sentenceCount !== 3) {
-              console.error('Sentence count mismatch');
-              process.exit(1);
-            }
-            console.log('Analyzer validation passed');
-          });
-        "
+      - name: Score the example outputs
+        run: npm run benchmark -- --dir examples/outputs

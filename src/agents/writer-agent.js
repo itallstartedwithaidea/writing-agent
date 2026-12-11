@@ -21,10 +21,19 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 
+const DEFAULT_MODEL = 'claude-sonnet-5-5';
+const DEFAULT_MAX_TOKENS = 16000;
+
 export class WriterAgent {
   constructor(config) {
     this.config = config;
-    this.client = this.initClient();
+    this._client = null;
+  }
+
+  // Created on first use, so commands that never call the model need no API key.
+  get client() {
+    this._client ??= this.initClient();
+    return this._client;
   }
 
   initClient() {
@@ -36,31 +45,52 @@ export class WriterAgent {
   }
 
   /**
+   * Send one request and return the reply text.
+   * Current Claude models reject `temperature`, so it is sent only when the
+   * config sets it (for an older model that still accepts it).
+   */
+  async complete({ system, prompt }) {
+    const { model, max_tokens, temperature } = this.config.llm || {};
+    const response = await this.client.messages.create({
+      model: model || DEFAULT_MODEL,
+      max_tokens: max_tokens || DEFAULT_MAX_TOKENS,
+      ...(temperature == null ? {} : { temperature }),
+      system,
+      messages: [{ role: 'user', content: prompt }]
+    });
+
+    if (response.stop_reason === 'refusal') {
+      throw new Error('The model declined this request. Reword the topic or context and try again.');
+    }
+    if (response.stop_reason === 'max_tokens') {
+      throw new Error('The reply was cut off. Raise llm.max_tokens in config/local.yaml.');
+    }
+
+    const text = response.content
+      .filter(block => block.type === 'text')
+      .map(block => block.text)
+      .join('\n')
+      .trim();
+    if (!text) throw new Error('The model returned no text.');
+    return text;
+  }
+
+  /**
    * Execute Stage 2: Generate content
    * 
    * @param {Object} profile - Content profile from Stage 1
    * @returns {Object} - { text, metadata }
    */
   async execute(profile) {
-    const userPrompt = this.buildUserPrompt(profile);
-    
-    const response = await this.client.messages.create({
-      model: this.config.llm?.model || 'claude-sonnet-4-20250514',
-      max_tokens: this.config.llm?.max_tokens || 4096,
-      temperature: this.config.llm?.temperature || 0.85,
+    const text = await this.complete({
       system: profile.systemPrompt,
-      messages: [{ role: 'user', content: userPrompt }]
+      prompt: this.buildUserPrompt(profile)
     });
 
-    const text = response.content
-      .filter(block => block.type === 'text')
-      .map(block => block.text)
-      .join('\n');
-
     return {
-      text: text.trim(),
+      text,
       metadata: {
-        model: this.config.llm?.model,
+        model: this.config.llm?.model || DEFAULT_MODEL,
         contentType: profile.type,
         targetLength: profile.targetLength,
         generatedAt: new Date().toISOString()
@@ -80,26 +110,13 @@ export class WriterAgent {
       return `- FIX CHECK #${f.number} (${f.name}): ${f.fix}`;
     }).join('\n');
 
-    const response = await this.client.messages.create({
-      model: this.config.llm?.model || 'claude-sonnet-4-20250514',
-      max_tokens: this.config.llm?.max_tokens || 4096,
-      temperature: 0.9, // Slightly higher for revision diversity
+    const text = await this.complete({
       system: `You are the Ghost Protocol revision engine. You receive content that failed specific QA checks and must fix ONLY the failing areas while preserving everything that already works. Make targeted surgical edits, not wholesale rewrites.`,
-      messages: [
-        {
-          role: 'user',
-          content: `Here is the content to revise:\n\n---\n${content.text}\n---\n\nThe following QA checks FAILED. Fix each one with targeted edits:\n\n${revisionInstructions}\n\nOutput ONLY the revised content. No explanations.`
-        }
-      ]
+      prompt: `Here is the content to revise:\n\n---\n${content.text}\n---\n\nThe following QA checks FAILED. Fix each one with targeted edits:\n\n${revisionInstructions}\n\nOutput ONLY the revised content. No explanations.`
     });
 
-    const text = response.content
-      .filter(block => block.type === 'text')
-      .map(block => block.text)
-      .join('\n');
-
     return {
-      text: text.trim(),
+      text,
       metadata: {
         ...content.metadata,
         revised: true,

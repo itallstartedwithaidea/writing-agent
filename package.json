@@ -1,6 +1,6 @@
 {
   "name": "writing-agent",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "description": "Writing Agent — Undetectable AI Writing Tool powered by Ghost Protocol. CLI & Multi-Agent Framework.",
   "type": "module",
   "main": "src/ghost.js",
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node src/cli.js",
-    "test": "node --test tests/",
+    "test": "node --test",
     "benchmark": "node scripts/benchmark.js",
     "calibrate": "node scripts/calibrate.js",
     "lint": "eslint src/",
@@ -31,7 +31,7 @@
   },
   "homepage": "https://github.com/itallstartedwithaidea/writing-agent#readme",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",

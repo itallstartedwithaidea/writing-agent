@@ -15,13 +15,18 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import fs from 'fs';
-import path from 'path';
 import { GhostProtocol } from './ghost.js';
 import { loadConfig } from './utils/config.js';
 import { QARunner } from './checks/index.js';
+import { WriterAgent } from './agents/writer-agent.js';
 import { TextAnalyzer } from './utils/text-analysis.js';
+import { toDocxBuffer } from './utils/docx-export.js';
+import { benchmarkFile, benchmarkTargets } from './benchmark.js';
 
-const VERSION = '1.0.0';
+const { version: VERSION } = JSON.parse(
+  fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')
+);
+const OUTPUT_FORMATS = ['markdown', 'docx', 'html', 'txt'];
 
 const program = new Command();
 
@@ -57,9 +62,9 @@ program
   .option('--topic <topic>', 'Topic or brief for the content')
   .option('--context <context>', 'Additional context (parent post for replies, URL, etc.)')
   .option('--tone <tone>', 'Override tone: casual, professional, technical, persuasive')
-  .option('--length <words>', 'Target word count', parseInt)
+  .option('--length <words>', 'Target word count', value => Number.parseInt(value, 10))
   .option('--voice <profile>', 'Voice profile name', 'john-williams')
-  .option('--output <format>', 'Output format: markdown, docx, gdocs, html, txt', 'markdown')
+  .option('--output <format>', 'Output format: markdown, docx, html, txt', 'markdown')
   .option('--output-file <path>', 'Save to file path')
   .option('--no-qa', 'Skip QA checks (not recommended)')
   .option('--no-detect', 'Skip multi-detector validation')
@@ -67,6 +72,15 @@ program
   .option('--dry-run', 'Show execution plan without generating')
   .action(async (opts) => {
     showBanner();
+    if (!OUTPUT_FORMATS.includes(opts.output)) {
+      console.log(chalk.red(`Error: --output must be one of: ${OUTPUT_FORMATS.join(', ')}`));
+      process.exit(1);
+    }
+    if (opts.output === 'docx' && !opts.outputFile) {
+      console.log(chalk.red('Error: --output docx needs --output-file, for example --output-file report.docx'));
+      process.exit(1);
+    }
+
     const config = loadConfig();
     const ghost = new GhostProtocol(config);
 
@@ -164,7 +178,7 @@ program
       console.log(chalk.cyan('═══════════════════════════════════════════════\n'));
 
       if (opts.outputFile) {
-        fs.writeFileSync(opts.outputFile, final.text);
+        fs.writeFileSync(opts.outputFile, opts.output === 'docx' ? await toDocxBuffer(final.text) : final.text);
         console.log(chalk.green(`Saved to ${opts.outputFile}`));
       } else {
         console.log(final.text);
@@ -189,9 +203,8 @@ program
   .description('Run 40-point QA system against existing text')
   .option('--file <path>', 'Path to text file')
   .option('--text <text>', 'Inline text to check')
-  .option('--detectors <list>', 'Comma-separated detector list')
-  .option('--report <format>', 'Report format: summary, detailed, json', 'summary')
-  .option('--fix', 'Auto-fix issues and output revised version')
+  .option('--report <format>', 'Report format: summary, json', 'summary')
+  .option('--fix', 'Ask the model to fix the failed checks and print the revised text (needs an API key)')
   .option('--output-file <path>', 'Save report to file')
   .action(async (opts) => {
     showBanner();
@@ -240,6 +253,13 @@ program
           console.log('\n' + json);
         }
       }
+
+      if (opts.fix && result.failures.length > 0) {
+        spinner.start('Revising the failed checks...');
+        const revised = await new WriterAgent(config).revise({ text, metadata: {} }, result.failures);
+        spinner.succeed('Revised');
+        console.log('\n' + revised.text);
+      }
     } catch (err) {
       spinner.fail(`Error: ${err.message}`);
       process.exit(1);
@@ -251,16 +271,17 @@ program
 // ──────────────────────────────────────────────
 program
   .command('benchmark')
-  .description('Run content against multiple detectors and generate comparison report')
+  .description('Score a file or a folder of files with the QA system')
   .option('--file <path>', 'Content file to benchmark')
-  .option('--dir <path>', 'Directory of files')
-  .option('--detectors <list>', 'Detectors to use')
-  .option('--output <format>', 'json, csv, markdown', 'markdown')
+  .option('--dir <path>', 'Directory of .md and .txt files')
   .action(async (opts) => {
     showBanner();
-    console.log(chalk.yellow('Benchmark mode — testing against detectors...\n'));
-    // Implementation connects to detector APIs
-    console.log(chalk.gray('Configure detector API keys in config/local.yaml'));
+    const targets = benchmarkTargets(opts);
+    if (targets.length === 0) {
+      console.log(chalk.red('Error: Provide --file, or --dir with .md or .txt files in it'));
+      process.exit(1);
+    }
+    for (const target of targets) await benchmarkFile(target);
   });
 
 // ──────────────────────────────────────────────
@@ -269,16 +290,14 @@ program
 program
   .command('profile')
   .description('Manage voice profiles')
-  .argument('[action]', 'list, show, create, import, export', 'list')
+  .argument('[action]', 'list or show', 'list')
   .argument('[name]', 'Profile name')
-  .option('--samples <dir>', 'Directory of writing samples for import')
-  .option('--file <path>', 'File path for import/export')
-  .action(async (action, name, opts) => {
+  .action(async (action, name) => {
     showBanner();
     const config = loadConfig();
 
     switch (action) {
-      case 'list':
+      case 'list': {
         console.log(chalk.cyan('Available Voice Profiles:\n'));
         const profiles = config.voiceProfiles || {};
         Object.entries(profiles).forEach(([key, p]) => {
@@ -286,7 +305,8 @@ program
           console.log(chalk.gray(`    ${p.background || 'No description'}\n`));
         });
         break;
-      case 'show':
+      }
+      case 'show': {
         if (!name) { console.log(chalk.red('Provide profile name')); return; }
         const prof = config.voiceProfiles?.[name];
         if (prof) {
@@ -296,8 +316,10 @@ program
           console.log(chalk.red(`Profile "${name}" not found`));
         }
         break;
+      }
       default:
-        console.log(chalk.yellow(`Action "${action}" — coming soon`));
+        console.log(chalk.red(`Unknown action "${action}". Use list or show. To add a profile, edit config/voice-profiles.yaml.`));
+        process.exitCode = 1;
     }
   });
 
@@ -309,9 +331,9 @@ program
   .version(VERSION)
   .description('Writing Agent — Powered by Ghost Protocol');
 
-program.parse(process.argv);
-
-if (!process.argv.slice(2).length) {
+if (process.argv.length > 2) {
+  program.parse(process.argv);
+} else {
   showBanner();
   program.outputHelp();
 }

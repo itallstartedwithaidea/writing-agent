@@ -111,7 +111,6 @@ OUTPUT (text, QA report, detection scores)
 - **Markdown** — Standard markdown formatting
 - **DOCX** — Microsoft Word document with styles, headers, TOC
 - **HTML** — Clean HTML with semantic markup
-- **Google Docs** — Via Google Docs API (requires credentials)
 - **LinkedIn** — Platform-specific line break formatting
 - **Reddit** — Reddit markdown with TL;DR conventions
 - **Instagram** — Caption with hashtag block

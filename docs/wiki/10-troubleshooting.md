@@ -9,7 +9,7 @@ export ANTHROPIC_API_KEY="sk-ant-your-key"
 ```
 
 ### Content still scores high on detectors
-1. Run `ghost check --file content.md --verbose` to see which QA checks are failing
+1. Run `ghost check --file content.md` to see which QA checks are failing
 2. Most common issues: blacklisted phrases sneaking through, low burstiness, missing personal voice
 3. Try adding more specific details, personal anecdotes, and domain terminology
 4. Increase the voice profile's `sentence_length_stdev` target

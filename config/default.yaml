@@ -5,10 +5,10 @@ version: "1.0.0"
 
 # LLM Provider
 llm:
-  provider: "anthropic"           # anthropic | openai
-  model: "claude-sonnet-4-20250514"
-  max_tokens: 4096
-  temperature: 0.85               # Elevated for natural variation
+  provider: "anthropic"           # the only provider supported today
+  model: "claude-sonnet-5-5"
+  max_tokens: 16000
+  # temperature: 0.85             # only for older models that still accept it
 
 # QA System
 qa:

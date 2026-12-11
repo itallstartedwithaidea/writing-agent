@@ -6,7 +6,7 @@
 *Impulsado por la metodología Ghost Protocol*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 > **El mejor contenido generado por IA es el que nadie sabe que es generado por IA. No porque engañe — sino porque es realmente bueno.**
@@ -18,7 +18,7 @@ Writing Agent es una herramienta CLI de código abierto y un framework multi-age
 ### Novedades en v2.0 (Marzo 2026)
 
 - **Inteligencia informada por el periodismo** — Análisis de más de 40 artículos de HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ para extraer patrones de escritura humana auténticos
-- **Lista negra de 200+ frases** — Expandida de 100 a 200+ frases prohibidas de sonido IA incluyendo variantes
+- **Lista negra de 130+ frases** — Expandida a 130+ frases prohibidas de sonido IA incluyendo variantes
 - **Motor de post-procesamiento** — `humanizeContent()` elimina programáticamente patrones de conclusión IA, adjetivos compuestos, pares de atenuación y estructuras de párrafo uniformes
 - **Detección de 8 patrones IA** — Nuevas señales: aperturas IA, frases hechas, Q&A retórico, tricolones, párrafos uniformes, conclusiones IA, abuso de guiones largos
 - **Controles QA reforzados** — Varianza de longitud de párrafo, detección de tricolones, detección de Q&A retórico, detección de oraciones de apertura IA
@@ -51,7 +51,7 @@ Writing Agent es una herramienta CLI de código abierto y un framework multi-age
 Ghost Protocol v2 opera sobre cuatro leyes fundamentales:
 
 1. **Patrones informados por el periodismo** — Cada pieza sigue patrones de escritura extraídos de artículos reales de HBR, ESPN, CNN, WSJ y SEL. Los escritores reales comienzan con una escena o hecho, usan metáforas una vez y las abandonan, varían salvajemente la longitud de párrafos, y terminan con detalles específicos — no resúmenes.
-2. **Sin disfraz IA** — En lugar de añadir "personalidad" a través de frases hechas, el sistema elimina patrones de sonido IA programáticamente. 200+ frases en lista negra, 8 detectores de patrones estructurales IA, y un motor de post-procesamiento que elimina la jerga corporativa.
+2. **Sin disfraz IA** — En lugar de añadir "personalidad" a través de frases hechas, el sistema elimina patrones de sonido IA programáticamente. 130+ frases en lista negra, 8 detectores de patrones estructurales IA, y un motor de post-procesamiento que elimina la jerga corporativa.
 3. **Voz sin muletillas** — Los perfiles de voz definen hábitos estructurales (distribución de longitud de oraciones, patrones de párrafos, uso de conjunciones), no frases firma. Los escritores reales no tienen muletillas.
 4. **Arquitectura invisible** — La evasión de detección está integrada en la generación Y el post-procesamiento. La escritura pasa por CÓMO se construye en cada nivel.
 
@@ -88,6 +88,7 @@ writing-agent/
 ├── src/
 │   ├── cli.js                  # CLI entry point
 │   ├── ghost.js                # Main orchestrator
+│   ├── benchmark.js            # Scores files with the QA system
 │   ├── agents/
 │   │   ├── profile-agent.js    # Stage 1: Content profiling & voice loading
 │   │   ├── writer-agent.js     # Stage 2: Human pattern injection engine
@@ -95,29 +96,24 @@ writing-agent/
 │   │   ├── adapter-agent.js    # Stage 4: Platform adaptation
 │   │   └── polish-agent.js     # Stage 5: Final human pass simulation
 │   ├── checks/
-│   │   ├── index.js            # Check runner & aggregator
-│   │   ├── statistical.js      # Checks 1-7
-│   │   ├── classifier.js       # Checks 8-12
-│   │   ├── linguistic.js       # Checks 13-18
-│   │   ├── watermark.js        # Checks 19-20
-│   │   ├── scoring.js          # Checks 21-25
-│   │   ├── bias.js             # Checks 26-28
-│   │   ├── adversarial.js      # Checks 29-31
-│   │   ├── infrastructure.js   # Checks 32-34
-│   │   ├── evaluation.js       # Checks 35-37
-│   │   └── governance.js       # Checks 38-40
-│   ├── adapters/
-│   ├── utils/
-│   └── templates/
+│   │   └── index.js            # All 40 checks and the runner
+│   ├── templates/
+│   │   └── content-types.js    # The 12 content types
+│   └── utils/
+│       ├── config.js           # Loads default.yaml, local.yaml and env vars
+│       ├── detector-api.js     # Multi-detector API client
+│       ├── docx-export.js      # Word (.docx) output
+│       ├── normalizer.js       # Unicode/whitespace normalization
+│       ├── phrase-blacklist.js # AI phrase kill list
+│       ├── sentence-tools.js   # Sentence splitting, length analysis
+│       └── text-analysis.js    # Perplexity, burstiness, entropy calculations
 ├── config/
-├── docs/
-├── examples/
-├── tests/
-├── scripts/
-├── package.json
-├── LICENSE
-├── CONTRIBUTING.md
-└── CHANGELOG.md
+│   ├── default.yaml            # Default configuration
+│   └── voice-profiles.yaml     # Voice profile definitions
+├── docs/wiki/                  # Full documentation (10 pages)
+├── examples/outputs/           # Before/after examples
+├── scripts/benchmark.js        # Same as `ghost benchmark`
+└── tests/
 ```
 
 > **Nota:** Los nombres de clases de agentes hacen referencia a la taxonomía de agentes Disney de [googleadsagent.ai](https://googleadsagent.ai) para consistencia con el ecosistema existente de 25+ agentes.
@@ -138,7 +134,7 @@ writing-agent/
 
 ### Prerrequisitos
 
-- Node.js 18+
+- Node.js 20+
 - npm o yarn
 - Una clave API de Anthropic (para Claude) O clave API de OpenAI (para GPT-4)
 
@@ -179,7 +175,7 @@ ghost write --type reddit-comment --context "Someone asked: What's the biggest G
 ```bash
 ghost check --file my-article.md
 ghost check --text "paste your text here"
-ghost check --file my-article.md --detectors gptzero,pangram,originality
+ghost check --file my-article.md
 ```
 
 ---
@@ -211,7 +207,7 @@ Cada contenido pasa por 40 verificaciones mapeadas a vectores de detección cono
 |-------|--------|-----------------|
 | **A: Estadístico** | #1-7 | Perplejidad, burstiness, distribución de tokens, curvatura de log-probabilidad, perplejidad cruzada, novedad n-gram, entropía |
 | **B: Clasificador** | #8-12 | Inicios con conjunción, uso de fragmentos, paréntesis, **varianza de longitud de párrafo** (v2), **control de tricolones** (v2) |
-| **C: Lingüístico** | #13-18 | Lista negra de 200+ frases, diversidad léxica, varianza de legibilidad, variedad sintáctica, **detección de Q&A retórico** (v2), **detección de aperturas IA** (v2) |
+| **C: Lingüístico** | #13-18 | Lista negra de 130+ frases, diversidad léxica, varianza de legibilidad, variedad sintáctica, **detección de Q&A retórico** (v2), **detección de aperturas IA** (v2) |
 | **D: Marca de agua** | #19-20 | Eliminación de marca de agua digital, higiene de metadatos |
 | **E: Puntuación** | #21-25 | Puntuación de confianza objetivo, limpieza a nivel de oración, plagio, resistencia a humanizadores, autenticidad lingüística |
 | **F: Sesgo** | #26-28 | Explotación de sesgo no nativo, patrones específicos del dominio, optimización de longitud |

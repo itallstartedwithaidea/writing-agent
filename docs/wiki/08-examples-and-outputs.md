@@ -38,5 +38,5 @@ The key transformations Ghost Protocol applies:
 ghost benchmark --file my-article.md
 
 # Benchmark a directory
-ghost benchmark --dir ./content/ --output markdown
+ghost benchmark --dir ./content/
 ```

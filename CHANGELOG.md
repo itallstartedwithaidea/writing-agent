@@ -2,6 +2,20 @@
 
 All notable changes to Writing Agent will be documented in this file.
 
+## [2.1.0] — 2026-12-10
+
+### Fixed
+- CI had never run because `ci.yml` was not valid YAML. Tests, lint and a benchmark of the example outputs now run on Node 20, 22 and 24.
+- The default model was retired. It is now `claude-sonnet-5-5`, and `temperature` is sent only if you set it.
+- A declined or cut-off reply now gives a clear error instead of passing as finished content.
+- `--output docx` writes a real Word file. Before, it saved plain text with a `.docx` name.
+- `ghost benchmark` and `ghost check --fix` now do what they say. Before, they did nothing.
+- Commands that don't call the model, such as `--dry-run`, no longer need an API key.
+- Updated dependencies with known vulnerabilities.
+
+### Removed
+- Options that were listed but never built: `--output gdocs`, `--detectors`, and `ghost profile create`, `import` and `export`. The docs no longer mention them or `ghost calibrate`.
+
 ## [1.0.0] — 2026-03-16
 
 ### Added

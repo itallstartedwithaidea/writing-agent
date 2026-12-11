@@ -2,8 +2,8 @@
 
 ## Prerequisites
 
-- **Node.js 18+** — [Download](https://nodejs.org/)
-- **An LLM API key** — Anthropic (Claude) recommended. OpenAI (GPT-4) also supported.
+- **Node.js 20+** — [Download](https://nodejs.org/)
+- **An Anthropic API key** — for `ghost write` and `ghost check --fix`
 - **Optional: Detector API keys** — GPTZero, Pangram, and/or Originality.ai for triple-checking
 
 ## Installation
@@ -31,7 +31,7 @@ Edit `config/local.yaml`:
 llm:
   provider: "anthropic"
   api_key: "sk-ant-your-key-here"
-  model: "claude-sonnet-4-20250514"
+  model: "claude-sonnet-5-5"
 
 detectors:
   enabled: true  # Set to true once you have API keys
@@ -62,7 +62,7 @@ ghost check --text "Paste your content here to see how it scores"
 
 ### Check a file
 ```bash
-ghost check --file my-blog-post.md --verbose
+ghost check --file my-blog-post.md
 ```
 
 ### See what voice profiles are available

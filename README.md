@@ -6,7 +6,7 @@
 *Powered by the Ghost Protocol methodology*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 > **The best AI-generated content is the content nobody knows is AI-generated. Not because it tricks anyone — because it's actually good.**
@@ -18,7 +18,7 @@ Writing Agent is an open-source CLI tool and multi-agent framework that produces
 ### What's New in v2.0 (March 2026)
 
 - **Journalism-Informed Intelligence** — Analyzed 40+ articles from HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ to extract authentic human writing patterns
-- **200+ Phrase Blacklist** — Expanded from 100 to 200+ banned AI-sounding phrases including word variants
+- **130 Phrase Blacklist** — Expanded from 100 to 130 banned AI-sounding phrases including word variants
 - **Post-Processing Engine** — `humanizeContent()` programmatically strips AI conclusion patterns, compound adjectives, hedging pairs, and uniform paragraph structures
 - **8-Pattern AI Detection** — New detection signals: AI-style openings, catchphrases, rhetorical Q+A, tricolons, uniform paragraphs, AI conclusions, em-dash overuse
 - **Strengthened QA Checks** — Paragraph length variance, tricolon detection, rhetorical Q+A detection, AI opening sentence detection
@@ -52,7 +52,7 @@ Writing Agent is an open-source CLI tool and multi-agent framework that produces
 Ghost Protocol v2 operates on four core laws:
 
 1. **Journalism-Informed Patterns** — Every piece follows writing patterns extracted from real HBR, ESPN, CNN, WSJ, and SEL articles. Real writers start with a scene or fact, use metaphors once and abandon them, vary paragraph length wildly, and end on specifics — not summaries.
-2. **No AI Costume** — Instead of adding "personality" through catchphrases, the system removes AI-sounding patterns programmatically. 200+ blacklisted phrases, 8 structural AI-pattern detectors, and a post-processing engine that strips corporate filler.
+2. **No AI Costume** — Instead of adding "personality" through catchphrases, the system removes AI-sounding patterns programmatically. 130 blacklisted phrases, 8 structural AI-pattern detectors, and a post-processing engine that strips corporate filler.
 3. **Voice Without Catchphrases** — Voice profiles define structural habits (sentence length distribution, paragraph patterns, conjunction usage), not signature phrases. Real writers don't have catchphrases.
 4. **Invisible Architecture** — Detection evasion is baked into generation AND post-processing. The writing passes because of HOW it's constructed at every level.
 
@@ -89,6 +89,7 @@ writing-agent/
 ├── src/
 │   ├── cli.js                  # CLI entry point
 │   ├── ghost.js                # Main orchestrator
+│   ├── benchmark.js            # Scores files with the QA system
 │   ├── agents/
 │   │   ├── profile-agent.js    # Stage 1: Content profiling & voice loading
 │   │   ├── writer-agent.js     # Stage 2: Human pattern injection engine
@@ -96,71 +97,24 @@ writing-agent/
 │   │   ├── adapter-agent.js    # Stage 4: Platform adaptation
 │   │   └── polish-agent.js     # Stage 5: Final human pass simulation
 │   ├── checks/
-│   │   ├── index.js            # Check runner & aggregator
-│   │   ├── statistical.js      # Checks 1-7: Perplexity, burstiness, entropy
-│   │   ├── classifier.js       # Checks 8-12: Transformer & ensemble resistance
-│   │   ├── linguistic.js       # Checks 13-18: Stylometry, lexical diversity
-│   │   ├── watermark.js        # Checks 19-20: Watermark & metadata stripping
-│   │   ├── scoring.js          # Checks 21-25: Confidence & sentence-level
-│   │   ├── bias.js             # Checks 26-28: Bias exploitation
-│   │   ├── adversarial.js      # Checks 29-31: Pattern diversity & evasion
-│   │   ├── infrastructure.js   # Checks 32-34: Multi-detector & normalization
-│   │   ├── evaluation.js       # Checks 35-37: Benchmarking & classification
-│   │   └── governance.js       # Checks 38-40: Disclosure & provenance
-│   ├── adapters/
-│   │   ├── google-docs.js      # Google Docs integration (via API)
-│   │   ├── word.js             # Microsoft Word / .docx output
-│   │   ├── linkedin.js         # LinkedIn post formatter
-│   │   ├── reddit.js           # Reddit post/comment formatter
-│   │   ├── substack.js         # Substack article formatter
-│   │   ├── instagram.js        # Instagram caption formatter
-│   │   ├── facebook.js         # Facebook post formatter
-│   │   ├── twitter.js          # X/Twitter formatter
-│   │   ├── email.js            # Email formatter
-│   │   └── markdown.js         # Generic markdown output
-│   ├── utils/
-│   │   ├── text-analysis.js    # Perplexity, burstiness, entropy calculations
-│   │   ├── phrase-blacklist.js # AI phrase kill list
-│   │   ├── normalizer.js       # Unicode/whitespace normalization
-│   │   ├── sentence-tools.js   # Sentence splitting, length analysis
-│   │   └── detector-api.js     # Multi-detector API client
-│   └── templates/
-│       ├── system-prompts/     # Per-content-type system prompts
-│       └── voice-profiles/     # Voice profile configurations
+│   │   └── index.js            # All 40 checks and the runner
+│   ├── templates/
+│   │   └── content-types.js    # The 12 content types
+│   └── utils/
+│       ├── config.js           # Loads default.yaml, local.yaml and env vars
+│       ├── detector-api.js     # Multi-detector API client
+│       ├── docx-export.js      # Word (.docx) output
+│       ├── normalizer.js       # Unicode/whitespace normalization
+│       ├── phrase-blacklist.js # AI phrase kill list
+│       ├── sentence-tools.js   # Sentence splitting, length analysis
+│       └── text-analysis.js    # Perplexity, burstiness, entropy calculations
 ├── config/
 │   ├── default.yaml            # Default configuration
-│   ├── voice-profiles.yaml     # Voice profile definitions
-│   ├── phrase-blacklist.yaml   # AI phrase kill list (200+ phrases)
-│   └── detector-config.yaml    # Detector API keys & thresholds
-├── docs/
-│   └── wiki/                   # Full wiki documentation
-│       ├── 01-getting-started.md
-│       ├── 02-architecture-deep-dive.md
-│       ├── 03-the-40-checks-explained.md
-│       ├── 04-content-type-playbooks.md
-│       ├── 05-voice-profiles.md
-│       ├── 06-platform-adapters.md
-│       ├── 07-integration-guide.md
-│       ├── 08-examples-and-outputs.md
-│       ├── 09-research-and-citations.md
-│       └── 10-troubleshooting.md
-├── examples/
-│   ├── outputs/                # Before/after examples for each content type
-│   └── prompts/                # Example prompt configurations
-├── tests/
-│   ├── checks.test.js          # QA check unit tests
-│   ├── adapters.test.js        # Platform adapter tests
-│   └── integration.test.js     # End-to-end pipeline tests
-├── scripts/
-│   ├── benchmark.js            # Run content against multiple detectors
-│   └── calibrate.js            # Calibrate thresholds per content type
-├── .github/
-│   └── workflows/
-│       └── ci.yml              # CI pipeline
-├── package.json
-├── LICENSE
-├── CONTRIBUTING.md
-└── CHANGELOG.md
+│   └── voice-profiles.yaml     # Voice profile definitions
+├── docs/wiki/                  # Full documentation (10 pages)
+├── examples/outputs/           # Before/after examples
+├── scripts/benchmark.js        # Same as `ghost benchmark`
+└── tests/
 ```
 
 ### Agent Architecture
@@ -260,9 +214,9 @@ Ghost Protocol uses a **5-agent pipeline** where each agent has a specific respo
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20+
 - npm or yarn
-- An Anthropic API key (for Claude) OR OpenAI API key (for GPT-4)
+- An Anthropic API key (for `ghost write` and `ghost check --fix`)
 
 ### Install
 
@@ -300,9 +254,9 @@ detectors:
     threshold: 30
 
 llm:
-  provider: "anthropic"  # or "openai"
+  provider: "anthropic"
   api_key: "your-api-key"
-  model: "claude-sonnet-4-20250514"  # or "gpt-4o"
+  model: "claude-sonnet-5-5"
 ```
 
 ---
@@ -330,7 +284,7 @@ ghost write --type reddit-comment --context "Someone asked: What's the biggest G
 ### Write an Email
 
 ```bash
-ghost write --type email --to "client" --topic "Q1 performance summary and recommended budget reallocation"
+ghost write --type email --topic "Q1 performance summary and recommended budget reallocation"
 ```
 
 ### Run Detection QA on Existing Text
@@ -338,14 +292,13 @@ ghost write --type email --to "client" --topic "Q1 performance summary and recom
 ```bash
 ghost check --file my-article.md
 ghost check --text "paste your text here"
-ghost check --file my-article.md --detectors gptzero,pangram,originality
+ghost check --file my-article.md
 ```
 
 ### Export to Different Formats
 
 ```bash
-ghost write --type blog --topic "..." --output docx
-ghost write --type blog --topic "..." --output gdocs
+ghost write --type blog --topic "..." --output docx --output-file post.docx
 ghost write --type blog --topic "..." --output markdown
 ghost write --type blog --topic "..." --output html
 ```
@@ -371,7 +324,7 @@ Options:
   --tone <tone>          Override voice tone (casual, professional, technical, persuasive)
   --length <words>       Target word count (default varies by type)
   --voice <profile>      Voice profile to use (default: "john-williams")
-  --output <format>      Output format: markdown, docx, gdocs, html, txt (default: markdown)
+  --output <format>      Output format: markdown, docx, html, txt (default: markdown)
   --output-file <path>   Save to specific file path
   --no-qa                Skip QA checks (not recommended)
   --no-detect            Skip multi-detector validation
@@ -389,15 +342,14 @@ Usage: ghost check [options]
 Options:
   --file <path>          Path to text file to check
   --text <text>          Inline text to check
-  --detectors <list>     Comma-separated detector list (default: all configured)
-  --report <format>      Report format: summary, detailed, json (default: summary)
+  --report <format>      Report format: summary, json (default: summary)
   --fix                  Auto-fix detected issues and output revised version
   --output-file <path>   Save report to file
 ```
 
 ### `ghost benchmark`
 
-Run content against multiple detectors and generate a comparison report.
+Score one file, or every `.md` and `.txt` file in a folder, with the QA system.
 
 ```
 Usage: ghost benchmark [options]
@@ -405,21 +357,6 @@ Usage: ghost benchmark [options]
 Options:
   --file <path>          Content file to benchmark
   --dir <path>           Directory of files to benchmark
-  --detectors <list>     Detectors to use (default: all)
-  --output <format>      json, csv, markdown (default: markdown)
-```
-
-### `ghost calibrate`
-
-Calibrate detection thresholds for a specific content type or voice.
-
-```
-Usage: ghost calibrate [options]
-
-Options:
-  --type <type>          Content type to calibrate
-  --voice <profile>      Voice profile to calibrate
-  --samples <n>          Number of samples to generate (default: 20)
 ```
 
 ### `ghost profile`
@@ -432,9 +369,6 @@ Usage: ghost profile [command]
 Commands:
   list                   List all voice profiles
   show <name>            Show profile details
-  create <name>          Create new profile (interactive)
-  import <file>          Import profile from writing samples
-  export <name> <file>   Export profile to file
 ```
 
 ---
@@ -470,7 +404,7 @@ Every piece of content passes through 40 checks mapped to known detection vector
 |-------|--------|-----------------|
 | **A: Statistical** | #1-7 | Perplexity, burstiness, token distribution, log probability curvature, cross-perplexity, n-gram novelty, entropy |
 | **B: Classifier** | #8-12 | Conjunction starters, fragment usage, parenthetical asides, **paragraph length variance** (v2), **tricolon control** (v2) |
-| **C: Linguistic** | #13-18 | 200+ phrase blacklist, lexical diversity, readability variance, syntactic variety, **rhetorical Q+A detection** (v2), **AI opening detection** (v2) |
+| **C: Linguistic** | #13-18 | 130 phrase blacklist, lexical diversity, readability variance, syntactic variety, **rhetorical Q+A detection** (v2), **AI opening detection** (v2) |
 | **D: Watermark** | #19-20 | Digital watermark stripping, metadata hygiene |
 | **E: Scoring** | #21-25 | Confidence score targeting, sentence-level clean, plagiarism, humanizer resistance, language authenticity |
 | **F: Bias** | #26-28 | Non-native bias exploitation, domain-specific patterns, length optimization |
@@ -487,21 +421,13 @@ Full documentation: `docs/wiki/03-the-40-checks-explained.md`
 
 Adapters format output for each publishing destination:
 
-### Google Docs
-
-```bash
-ghost write --type blog --output gdocs --gdocs-id "your-doc-id"
-```
-
-Requires Google Docs API credentials in config. Creates or appends to a Google Doc with proper formatting (headers, bold, links).
-
 ### Microsoft Word
 
 ```bash
 ghost write --type whitepaper --output docx --output-file report.docx
 ```
 
-Generates a formatted .docx file with headers, styles, table of contents, and professional layout.
+Writes a .docx file with headings, bullet lists, bold and italic.
 
 ### Social Platforms
 
@@ -559,15 +485,7 @@ john-williams:
 
 ### Creating Custom Profiles
 
-```bash
-# Interactive profile builder
-ghost profile create "agency-voice"
-
-# Import from writing samples (analyzes your existing writing)
-ghost profile import --samples ./my-writing-samples/ --name "my-natural-voice"
-```
-
-The profile importer analyzes your existing writing to extract your natural stylometric fingerprint: sentence length distribution, vocabulary preferences, structural habits, and tone patterns.
+Add an entry to `config/voice-profiles.yaml`, using `john-williams` as the template, then pass its name with `--voice`. `ghost profile list` shows every profile.
 
 ---
 
@@ -581,10 +499,9 @@ version: "2.0.0"
 
 # LLM Provider
 llm:
-  provider: "anthropic"           # anthropic | openai
-  model: "claude-sonnet-4-20250514"
-  max_tokens: 4096
-  temperature: 0.85               # Slightly elevated for natural variation
+  provider: "anthropic"
+  model: "claude-sonnet-5-5"
+  max_tokens: 16000
 
 # QA System
 qa:
@@ -616,7 +533,6 @@ content:
   
 # AI Phrase Kill List
 phrases:
-  blacklist_file: "config/phrase-blacklist.yaml"
   zero_tolerance: true            # Any blacklisted phrase = hard fail
 ```
 
@@ -635,7 +551,7 @@ The full wiki is in `docs/wiki/`:
 | [03 - The 40 Checks Explained](docs/wiki/03-the-40-checks-explained.md) | Every check with detection vector, counter-move, and code |
 | [04 - Content Type Playbooks](docs/wiki/04-content-type-playbooks.md) | Per-type voice, structure, and calibration targets |
 | [05 - Voice Profiles](docs/wiki/05-voice-profiles.md) | Creating, importing, and tuning voice profiles |
-| [06 - Platform Adapters](docs/wiki/06-platform-adapters.md) | Google Docs, Word, social platform integration |
+| [06 - Platform Adapters](docs/wiki/06-platform-adapters.md) | Word, HTML and social formatting |
 | [07 - Integration Guide](docs/wiki/07-integration-guide.md) | Connecting to advertising-hub, ContextOS, MCP servers |
 | [08 - Examples & Outputs](docs/wiki/08-examples-and-outputs.md) | Before/after for every content type with detector scores |
 | [09 - Research & Citations](docs/wiki/09-research-and-citations.md) | All 50+ sources with full academic citations |
@@ -643,22 +559,13 @@ The full wiki is in `docs/wiki/`:
 
 ### Example Outputs
 
-The `examples/outputs/` directory contains before/after examples for every content type:
+The `examples/outputs/` directory contains before/after examples:
 
 ```
 examples/outputs/
-├── blog-post-before.md           # Raw AI output
-├── blog-post-after.md            # Ghost Protocol output
-├── blog-post-qa-report.json      # Full QA report
-├── linkedin-post-before.md
-├── linkedin-post-after.md
-├── reddit-comment-before.md
-├── reddit-comment-after.md
-├── whitepaper-before.md
-├── whitepaper-after.md
-├── email-before.md
-├── email-after.md
-└── detection-benchmark.md        # All examples scored against 3 detectors
+├── blog-post-before-after.md
+├── linkedin-post-before-after.md
+└── reddit-and-email-before-after.md
 ```
 
 ---

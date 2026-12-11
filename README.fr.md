@@ -6,7 +6,7 @@
 *Propulsé par la méthodologie Ghost Protocol*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 > **Le meilleur contenu généré par IA est celui que personne ne sait être généré par IA. Non pas parce qu'il trompe — mais parce qu'il est vraiment bon.**
@@ -18,7 +18,7 @@ Writing Agent est un outil CLI open-source et un framework multi-agents qui prod
 ### Nouveautés v2.0 (Mars 2026)
 
 - **Intelligence inspirée du journalisme** — Analyse de plus de 40 articles de HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ pour extraire des patterns d'écriture humaine authentiques
-- **Liste noire de 200+ phrases** — Élargie de 100 à 200+ phrases interdites à consonance IA incluant les variantes
+- **Liste noire de 130 phrases** — Élargie de 100 à 130 phrases interdites à consonance IA incluant les variantes
 - **Moteur de post-traitement** — `humanizeContent()` supprime programmatiquement les patterns de conclusion IA, adjectifs composés, paires d'atténuation et structures de paragraphes uniformes
 - **Détection de 8 patterns IA** — Nouveaux signaux : ouvertures IA, phrases toutes faites, Q&R rhétoriques, tricolons, paragraphes uniformes, conclusions IA, abus de tirets
 - **Contrôles QA renforcés** — Variance de longueur de paragraphe, détection de tricolons, détection de Q&R rhétorique, détection de phrases d'ouverture IA
@@ -52,7 +52,7 @@ Writing Agent est un outil CLI open-source et un framework multi-agents qui prod
 Ghost Protocol v2 fonctionne selon quatre lois fondamentales :
 
 1. **Patterns inspirés du journalisme** — Chaque contenu suit des patterns d'écriture extraits de vrais articles HBR, ESPN, CNN, WSJ et SEL. Les vrais écrivains commencent par une scène ou un fait, utilisent les métaphores une fois puis les abandonnent, varient considérablement la longueur des paragraphes, et terminent sur des détails — pas des résumés.
-2. **Pas de déguisement IA** — Au lieu d'ajouter de la « personnalité » via des phrases toutes faites, le système supprime les patterns à consonance IA programmatiquement. 200+ phrases en liste noire, 8 détecteurs de patterns structurels IA, et un moteur de post-traitement qui élimine le jargon corporate.
+2. **Pas de déguisement IA** — Au lieu d'ajouter de la « personnalité » via des phrases toutes faites, le système supprime les patterns à consonance IA programmatiquement. 130 phrases en liste noire, 8 détecteurs de patterns structurels IA, et un moteur de post-traitement qui élimine le jargon corporate.
 3. **Voix sans phrases fétiches** — Les profils de voix définissent des habitudes structurelles (distribution de longueur de phrases, patterns de paragraphes, usage de conjonctions), pas des phrases signatures. Les vrais écrivains n'ont pas de phrases fétiches.
 4. **Architecture invisible** — L'évasion de détection est intégrée dans la génération ET le post-traitement. L'écriture passe grâce à la façon dont elle est construite à chaque niveau.
 
@@ -89,6 +89,7 @@ writing-agent/
 ├── src/
 │   ├── cli.js                  # CLI entry point
 │   ├── ghost.js                # Main orchestrator
+│   ├── benchmark.js            # Scores files with the QA system
 │   ├── agents/
 │   │   ├── profile-agent.js    # Stage 1: Content profiling & voice loading
 │   │   ├── writer-agent.js     # Stage 2: Human pattern injection engine
@@ -96,53 +97,24 @@ writing-agent/
 │   │   ├── adapter-agent.js    # Stage 4: Platform adaptation
 │   │   └── polish-agent.js     # Stage 5: Final human pass simulation
 │   ├── checks/
-│   │   ├── index.js            # Check runner & aggregator
-│   │   ├── statistical.js      # Checks 1-7: Perplexity, burstiness, entropy
-│   │   ├── classifier.js       # Checks 8-12: Transformer & ensemble resistance
-│   │   ├── linguistic.js       # Checks 13-18: Stylometry, lexical diversity
-│   │   ├── watermark.js        # Checks 19-20: Watermark & metadata stripping
-│   │   ├── scoring.js          # Checks 21-25: Confidence & sentence-level
-│   │   ├── bias.js             # Checks 26-28: Bias exploitation
-│   │   ├── adversarial.js      # Checks 29-31: Pattern diversity & evasion
-│   │   ├── infrastructure.js   # Checks 32-34: Multi-detector & normalization
-│   │   ├── evaluation.js       # Checks 35-37: Benchmarking & classification
-│   │   └── governance.js       # Checks 38-40: Disclosure & provenance
-│   ├── adapters/
-│   │   ├── google-docs.js      # Google Docs integration (via API)
-│   │   ├── word.js             # Microsoft Word / .docx output
-│   │   ├── linkedin.js         # LinkedIn post formatter
-│   │   ├── reddit.js           # Reddit post/comment formatter
-│   │   ├── substack.js         # Substack article formatter
-│   │   ├── instagram.js        # Instagram caption formatter
-│   │   ├── facebook.js         # Facebook post formatter
-│   │   ├── twitter.js          # X/Twitter formatter
-│   │   ├── email.js            # Email formatter
-│   │   └── markdown.js         # Generic markdown output
-│   ├── utils/
-│   │   ├── text-analysis.js    # Perplexity, burstiness, entropy calculations
-│   │   ├── phrase-blacklist.js # AI phrase kill list
-│   │   ├── normalizer.js       # Unicode/whitespace normalization
-│   │   ├── sentence-tools.js   # Sentence splitting, length analysis
-│   │   └── detector-api.js     # Multi-detector API client
-│   └── templates/
-│       ├── system-prompts/     # Per-content-type system prompts
-│       └── voice-profiles/     # Voice profile configurations
+│   │   └── index.js            # All 40 checks and the runner
+│   ├── templates/
+│   │   └── content-types.js    # The 12 content types
+│   └── utils/
+│       ├── config.js           # Loads default.yaml, local.yaml and env vars
+│       ├── detector-api.js     # Multi-detector API client
+│       ├── docx-export.js      # Word (.docx) output
+│       ├── normalizer.js       # Unicode/whitespace normalization
+│       ├── phrase-blacklist.js # AI phrase kill list
+│       ├── sentence-tools.js   # Sentence splitting, length analysis
+│       └── text-analysis.js    # Perplexity, burstiness, entropy calculations
 ├── config/
 │   ├── default.yaml            # Default configuration
-│   ├── voice-profiles.yaml     # Voice profile definitions
-│   ├── phrase-blacklist.yaml   # AI phrase kill list (200+ phrases)
-│   └── detector-config.yaml    # Detector API keys & thresholds
-├── docs/
-│   └── wiki/                   # Full wiki documentation
-├── examples/
-│   ├── outputs/                # Before/after examples for each content type
-│   └── prompts/                # Example prompt configurations
-├── tests/
-├── scripts/
-├── package.json
-├── LICENSE
-├── CONTRIBUTING.md
-└── CHANGELOG.md
+│   └── voice-profiles.yaml     # Voice profile definitions
+├── docs/wiki/                  # Full documentation (10 pages)
+├── examples/outputs/           # Before/after examples
+├── scripts/benchmark.js        # Same as `ghost benchmark`
+└── tests/
 ```
 
 ### Architecture des agents
@@ -242,9 +214,9 @@ Ghost Protocol utilise un **pipeline de 5 agents** où chaque agent a une respon
 
 ### Prérequis
 
-- Node.js 18+
+- Node.js 20+
 - npm ou yarn
-- Une clé API Anthropic (pour Claude) OU une clé API OpenAI (pour GPT-4)
+- Une clé API Anthropic (pour `ghost write` et `ghost check --fix`)
 
 ### Installer
 
@@ -276,7 +248,7 @@ detectors:
 llm:
   provider: "anthropic"
   api_key: "your-api-key"
-  model: "claude-sonnet-4-20250514"
+  model: "claude-sonnet-5-5"
 ```
 
 ---
@@ -304,7 +276,7 @@ ghost write --type reddit-comment --context "Someone asked: What's the biggest G
 ### Écrire un e-mail
 
 ```bash
-ghost write --type email --to "client" --topic "Q1 performance summary and recommended budget reallocation"
+ghost write --type email --topic "Q1 performance summary and recommended budget reallocation"
 ```
 
 ### Lancer un contrôle QA sur un texte existant
@@ -312,14 +284,13 @@ ghost write --type email --to "client" --topic "Q1 performance summary and recom
 ```bash
 ghost check --file my-article.md
 ghost check --text "paste your text here"
-ghost check --file my-article.md --detectors gptzero,pangram,originality
+ghost check --file my-article.md
 ```
 
 ### Exporter dans différents formats
 
 ```bash
-ghost write --type blog --topic "..." --output docx
-ghost write --type blog --topic "..." --output gdocs
+ghost write --type blog --topic "..." --output docx --output-file post.docx
 ghost write --type blog --topic "..." --output markdown
 ghost write --type blog --topic "..." --output html
 ```
@@ -345,7 +316,7 @@ Options:
   --tone <tone>          Override voice tone (casual, professional, technical, persuasive)
   --length <words>       Target word count (default varies by type)
   --voice <profile>      Voice profile to use (default: "john-williams")
-  --output <format>      Output format: markdown, docx, gdocs, html, txt (default: markdown)
+  --output <format>      Output format: markdown, docx, html, txt (default: markdown)
   --output-file <path>   Save to specific file path
   --no-qa                Skip QA checks (not recommended)
   --no-detect            Skip multi-detector validation
@@ -363,8 +334,7 @@ Usage: ghost check [options]
 Options:
   --file <path>          Path to text file to check
   --text <text>          Inline text to check
-  --detectors <list>     Comma-separated detector list (default: all configured)
-  --report <format>      Report format: summary, detailed, json (default: summary)
+  --report <format>      Report format: summary, json (default: summary)
   --fix                  Auto-fix detected issues and output revised version
   --output-file <path>   Save report to file
 ```
@@ -379,21 +349,6 @@ Usage: ghost benchmark [options]
 Options:
   --file <path>          Content file to benchmark
   --dir <path>           Directory of files to benchmark
-  --detectors <list>     Detectors to use (default: all)
-  --output <format>      json, csv, markdown (default: markdown)
-```
-
-### `ghost calibrate`
-
-Calibre les seuils de détection pour un type de contenu ou une voix spécifique.
-
-```
-Usage: ghost calibrate [options]
-
-Options:
-  --type <type>          Content type to calibrate
-  --voice <profile>      Voice profile to calibrate
-  --samples <n>          Number of samples to generate (default: 20)
 ```
 
 ### `ghost profile`
@@ -406,9 +361,6 @@ Usage: ghost profile [command]
 Commands:
   list                   List all voice profiles
   show <name>            Show profile details
-  create <name>          Create new profile (interactive)
-  import <file>          Import profile from writing samples
-  export <name> <file>   Export profile to file
 ```
 
 ---
@@ -444,7 +396,7 @@ Chaque contenu passe par 40 vérifications liées à des vecteurs de détection 
 |-------|--------|-----------------|
 | **A : Statistique** | #1-7 | Perplexité, burstiness, distribution de tokens, courbure de log-probabilité, perplexité croisée, nouveauté n-gram, entropie |
 | **B : Classifieur** | #8-12 | Débuts par conjonction, usage de fragments, parenthèses, **variance de longueur de paragraphe** (v2), **contrôle de tricolons** (v2) |
-| **C : Linguistique** | #13-18 | Liste noire de 200+ phrases, diversité lexicale, variance de lisibilité, variété syntaxique, **détection de Q&R rhétorique** (v2), **détection d'ouvertures IA** (v2) |
+| **C : Linguistique** | #13-18 | Liste noire de 130 phrases, diversité lexicale, variance de lisibilité, variété syntaxique, **détection de Q&R rhétorique** (v2), **détection d'ouvertures IA** (v2) |
 | **D : Filigrane** | #19-20 | Suppression de filigrane numérique, hygiène des métadonnées |
 | **E : Scoring** | #21-25 | Ciblage de score de confiance, propreté au niveau phrase, plagiat, résistance aux humaniseurs, authenticité linguistique |
 | **F : Biais** | #26-28 | Exploitation de biais non natif, patterns spécifiques au domaine, optimisation de longueur |
@@ -460,14 +412,6 @@ Documentation complète : `docs/wiki/03-the-40-checks-explained.md`
 ## Adaptateurs de plateforme
 
 Les adaptateurs formatent la sortie pour chaque destination de publication :
-
-### Google Docs
-
-```bash
-ghost write --type blog --output gdocs --gdocs-id "your-doc-id"
-```
-
-Nécessite des identifiants API Google Docs dans la configuration. Crée ou ajoute à un Google Doc avec un formatage approprié (titres, gras, liens).
 
 ### Microsoft Word
 
@@ -528,12 +472,7 @@ john-williams:
 
 ### Créer des profils personnalisés
 
-```bash
-ghost profile create "agency-voice"
-ghost profile import --samples ./my-writing-samples/ --name "my-natural-voice"
-```
-
-L'importateur de profils analyse votre écriture existante pour extraire votre empreinte stylométrique naturelle : distribution de longueur de phrases, préférences de vocabulaire, habitudes structurelles et patterns de ton.
+Ajoutez une entrée à `config/voice-profiles.yaml` en prenant `john-williams` comme modèle, puis passez son nom avec `--voice`. `ghost profile list` affiche tous les profils.
 
 ---
 
@@ -546,9 +485,8 @@ version: "2.0.0"
 
 llm:
   provider: "anthropic"
-  model: "claude-sonnet-4-20250514"
-  max_tokens: 4096
-  temperature: 0.85
+  model: "claude-sonnet-5-5"
+  max_tokens: 16000
 
 qa:
   enabled: true
@@ -576,7 +514,6 @@ content:
   default_output: "markdown"
 
 phrases:
-  blacklist_file: "config/phrase-blacklist.yaml"
   zero_tolerance: true
 ```
 
@@ -595,7 +532,7 @@ Le wiki complet est dans `docs/wiki/` :
 | [03 - Les 40 vérifications expliquées](docs/wiki/03-the-40-checks-explained.md) | Chaque vérification avec vecteur de détection, contre-mesure et code |
 | [04 - Playbooks par type de contenu](docs/wiki/04-content-type-playbooks.md) | Voix, structure et cibles de calibration par type |
 | [05 - Profils de voix](docs/wiki/05-voice-profiles.md) | Création, importation et réglage des profils de voix |
-| [06 - Adaptateurs de plateforme](docs/wiki/06-platform-adapters.md) | Google Docs, Word, intégration de plateformes sociales |
+| [06 - Adaptateurs de plateforme](docs/wiki/06-platform-adapters.md) | Word, HTML et formats sociaux |
 | [07 - Guide d'intégration](docs/wiki/07-integration-guide.md) | Connexion à advertising-hub, ContextOS, serveurs MCP |
 | [08 - Exemples et sorties](docs/wiki/08-examples-and-outputs.md) | Avant/après pour chaque type de contenu avec scores de détection |
 | [09 - Recherche et citations](docs/wiki/09-research-and-citations.md) | Toutes les 50+ sources avec citations académiques complètes |

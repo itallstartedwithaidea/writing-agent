@@ -6,7 +6,7 @@
 *Aangedreven door de Ghost Protocol-methodologie*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 > **De beste AI-gegenereerde content is content waarvan niemand weet dat het door AI is gegenereerd. Niet omdat het misleidt — maar omdat het echt goed is.**
@@ -18,7 +18,7 @@ Writing Agent is een open-source CLI-tool en multi-agent framework dat menswaard
 ### Nieuw in v2.0 (Maart 2026)
 
 - **Journalistiek-geïnformeerde intelligence** — Analyse van 40+ artikelen uit HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ om authentieke menselijke schrijfpatronen te extraheren
-- **200+ zinswendingen blacklist** — Uitgebreid van 100 naar 200+ verboden AI-klinkende zinnen inclusief woordvarianten
+- **130+ zinswendingen blacklist** — Uitgebreid naar 130+ verboden AI-klinkende zinnen inclusief woordvarianten
 - **Post-processing engine** — `humanizeContent()` verwijdert programmatisch AI-conclusiepatronen, samengestelde bijvoeglijke naamwoorden, hedging-paren en uniforme alineastructuren
 - **8-patroon AI-detectie** — Nieuwe signalen: AI-achtige openingen, standaardzinnen, retorische Q&A, tricolons, uniforme alinea's, AI-conclusies, overmatig gebruik van gedachtestreepjes
 - **Versterkte QA-controles** — Alinealengtevariatie, tricolon-detectie, retorische Q&A-detectie, AI-openingszindetectie
@@ -51,7 +51,7 @@ Writing Agent is een open-source CLI-tool en multi-agent framework dat menswaard
 Ghost Protocol v2 werkt volgens vier kernwetten:
 
 1. **Journalistiek-geïnformeerde patronen** — Elk stuk volgt schrijfpatronen geëxtraheerd uit echte HBR-, ESPN-, CNN-, WSJ- en SEL-artikelen. Echte schrijvers beginnen met een scène of feit, gebruiken metaforen één keer en laten ze los, variëren alinealengtes sterk, en eindigen met specifieke details — geen samenvattingen.
-2. **Geen AI-vermomming** — In plaats van "persoonlijkheid" toe te voegen via catchphrases, verwijdert het systeem AI-klinkende patronen programmatisch. 200+ blacklisted zinnen, 8 structurele AI-patroondetectoren, en een post-processing engine die bedrijfsjargon elimineert.
+2. **Geen AI-vermomming** — In plaats van "persoonlijkheid" toe te voegen via catchphrases, verwijdert het systeem AI-klinkende patronen programmatisch. 130 blacklisted zinnen, 8 structurele AI-patroondetectoren, en een post-processing engine die bedrijfsjargon elimineert.
 3. **Stem zonder catchphrases** — Stemprofielen definiëren structurele gewoonten (zinslengteverdeling, alineapatronen, voegwoordgebruik), geen handtekeningzinnen. Echte schrijvers hebben geen catchphrases.
 4. **Onzichtbare architectuur** — Detectie-ontwijking is ingebouwd in generatie ÉN post-processing. Het schrijven slaagt door HOE het op elk niveau is geconstrueerd.
 
@@ -83,7 +83,7 @@ Ghost Protocol v2 werkt volgens vier kernwetten:
 
 ### Vereisten
 
-- Node.js 18+
+- Node.js 20+
 - npm of yarn
 - Een Anthropic API-sleutel (voor Claude) OF OpenAI API-sleutel (voor GPT-4)
 
@@ -124,7 +124,7 @@ ghost write --type reddit-comment --context "Someone asked: What's the biggest G
 ```bash
 ghost check --file my-article.md
 ghost check --text "paste your text here"
-ghost check --file my-article.md --detectors gptzero,pangram,originality
+ghost check --file my-article.md
 ```
 
 ---
@@ -156,7 +156,7 @@ Elk stuk content doorloopt 40 controles die zijn gekoppeld aan bekende detectiev
 |-------|--------|-----------------|
 | **A: Statistisch** | #1-7 | Perplexiteit, burstiness, tokenverdeling, log-waarschijnlijkheidscurvatuur, kruisperplexiteit, n-gram nieuwheid, entropie |
 | **B: Classificatie** | #8-12 | Voegwoordstarts, fragmentgebruik, tussenzinnen, **alinealengtevariatie** (v2), **tricolon-controle** (v2) |
-| **C: Linguïstisch** | #13-18 | 200+ zinswending blacklist, lexicale diversiteit, leesbaarheidsvariantie, syntactische variëteit, **retorische Q&A-detectie** (v2), **AI-openingsdetectie** (v2) |
+| **C: Linguïstisch** | #13-18 | 130+ zinswending blacklist, lexicale diversiteit, leesbaarheidsvariantie, syntactische variëteit, **retorische Q&A-detectie** (v2), **AI-openingsdetectie** (v2) |
 | **D: Watermerk** | #19-20 | Digitale watermerkverwijdering, metadata-hygiëne |
 | **E: Scoring** | #21-25 | Betrouwbaarheidsscore-targeting, zinsniveau-zuiverheid, plagiaat, humanizer-weerstand, taal-authenticiteit |
 | **F: Bias** | #26-28 | Niet-moedertaalbias-exploitatie, domeinspecifieke patronen, lengte-optimalisatie |
