@@ -110,7 +110,6 @@ Ghost Protocol is built on reverse-engineered intelligence from 50+ academic pap
 - GPTZero — "What is perplexity & burstiness for AI detection?" (Oct 2025). [Link](https://gptzero.me/news/perplexity-and-burstiness-what-is-it/)
 - Pangram Labs — "Why Perplexity and Burstiness Fail to Detect AI" (Mar 2025). [Link](https://www.pangram.com/blog/why-perplexity-and-burstiness-fail-to-detect-ai)
 - Hastewire — "How AI Detectors Calculate Perplexity and Burstiness". [Link](https://hastewire.com/blog/how-ai-detectors-calculate-perplexity-and-burstiness)
-- Hastewire — "Stylometry in AI Detection: Does It Work?" [Link](https://hastewire.com/blog/stylometry-in-ai-detection-does-it-work-insights)
 - DEV Community — "SynthID Explained: Technical Deep Dive" (Nov 2025). [Link](https://dev.to/grenishrai/synthid-explained-a-technical-deep-dive-into-deepminds-invisible-watermarking-system-38n7)
 - DataCamp — "Google's SynthID: A Guide With Examples" (Jul 2025). [Link](https://www.datacamp.com/tutorial/synthid)
 - HuggingFace — "Introducing SynthID Text" (Oct 2024). [Link](https://huggingface.co/blog/synthid-text)
