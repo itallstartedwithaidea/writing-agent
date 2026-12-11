@@ -21,16 +21,6 @@ The key transformations Ghost Protocol applies:
 5. **Breaks patterns** — No two sentences start the same way, parallel structure broken
 6. **Domain specificity** — Technical jargon, named campaigns, real numbers
 
-## Typical Detection Score Improvement
-
-| Metric | Raw AI | Ghost Protocol |
-|--------|--------|---------------|
-| GPTZero | 85-98% | 5-25% |
-| Pangram | 80-95% | 3-20% |
-| Sentence StdDev | 3-5 | 8-12 |
-| Type-Token Ratio | 0.35-0.42 | 0.50-0.65 |
-| Blacklisted phrases | 5-15 | 0 |
-
 ## Running Your Own Benchmarks
 
 ```bash

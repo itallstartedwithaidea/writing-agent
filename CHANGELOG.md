@@ -14,6 +14,7 @@ All notable changes to Writing Agent will be documented in this file.
 - Updated dependencies with known vulnerabilities.
 
 ### Removed
+- The detection score table in the wiki docs. It had no source.
 - Options that were listed but never built: `--output gdocs`, `--detectors`, and `ghost profile create`, `import` and `export`. The docs no longer mention them or `ghost calibrate`.
 
 ## [1.0.0] — 2026-03-16
