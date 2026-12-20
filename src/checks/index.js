@@ -14,7 +14,7 @@
  *   Checks 13-18:  Stylometric analysis (StyloAI, Mustapha et al., 2024)
  *   Checks 19-20:  SynthID watermarking (Google DeepMind, Aaronson & Kirchner, 2023)
  *   Checks 21-25:  Scoring & output calibration (commercial detector documentation)
- *   Checks 26-28:  Bias exploitation (Liang et al., 2023 — Stanford HAI)
+ *   Checks 26-28:  Sentence depth and length (see Liang et al., 2023 on detector bias)
  *   Checks 29-31:  Adversarial robustness (RAID benchmark)
  *   Checks 32-34:  Infrastructure checks (multi-detector pipeline)
  *   Checks 35-37:  Evaluation quality (third-party benchmarking)
@@ -33,7 +33,7 @@ export class QARunner {
   /**
    * Run all 40 QA checks against text
    * @param {string} text - Content to evaluate
-   * @returns {Object} - { passed, score, hardFails, softFails, checks[] }
+   * @returns {Object} - { passed, score, measured, hardFails, softFails, checks[] }. score counts passing checks out of `measured`; 'info' checks are reminders and are not scored.
    */
   async runAll(text) {
     const checks = [];
@@ -48,7 +48,7 @@ export class QARunner {
     checks.push(this.check06_ngramNovelty(stats, text));
     checks.push(this.check07_entropy(stats));
 
-    // ─── BLOCK B: Classifier Resistance (8-12) ───
+    // ─── BLOCK B: Structure and Model Habits (8-12) ───
     checks.push(this.check08_transformerResistance(stats, text));
     checks.push(this.check09_trainingDataDivergence(stats, text));
     checks.push(this.check10_ensembleVoting(checks)); // Meta-check
@@ -74,7 +74,7 @@ export class QARunner {
     checks.push(this.check24_humanizerResistance(text));
     checks.push(this.check25_languageAuthenticity(stats, text));
 
-    // ─── BLOCK F: Bias Exploitation (26-28) ───
+    // ─── BLOCK F: Depth and Length (26-28) ───
     checks.push(this.check26_nonNativeBiasExploit(stats));
     checks.push(this.check27_domainSpecificPatterns(stats, text));
     checks.push(this.check28_lengthOptimization(stats));
@@ -103,16 +103,18 @@ export class QARunner {
     const hardFails = checks.filter(c => c.status === 'hard_fail').length;
     const softFails = checks.filter(c => c.status === 'soft_fail').length;
     const passes = checks.filter(c => c.status === 'pass').length;
+    const measured = checks.filter(c => c.status !== 'info').length;
     const maxHardFails = this.config.qa?.hard_fail_threshold ?? 0;
     const maxSoftFails = this.config.qa?.soft_fail_threshold ?? 3;
 
     return {
       passed: hardFails <= maxHardFails && softFails <= maxSoftFails,
       score: passes,
+      measured,
       hardFails,
       softFails,
       checks,
-      failures: checks.filter(c => c.status !== 'pass').map(c => ({
+      failures: checks.filter(c => c.status === 'soft_fail' || c.status === 'hard_fail').map(c => ({
         number: c.number,
         name: c.name,
         status: c.status,
@@ -226,7 +228,7 @@ export class QARunner {
     const score = (hasFirstPerson ? 1 : 0) + (hasSpecificNumbers ? 1 : 0);
     const status = score >= 2 ? 'pass' : score >= 1 ? 'soft_fail' : 'hard_fail';
     return {
-      number: 8, name: 'Transformer Classifier Resistance', status,
+      number: 8, name: 'Generic Structure', status,
       detail: `First person: ${hasFirstPerson}, Specific numbers: ${hasSpecificNumbers}`,
       fix: 'Add personal anecdotes and specific metrics. Use first person with experiential detail.'
     };
@@ -238,22 +240,22 @@ export class QARunner {
     const hasFragments = stats.sentenceLengths.some(l => l <= 3);
     const status = (hasConjunctionStarters && hasFragments) ? 'pass' : 'soft_fail';
     return {
-      number: 9, name: 'Training Data Divergence', status,
+      number: 9, name: 'Natural Sentence Starts', status,
       detail: `Conjunction starters: ${(stats.conjunctionStarterRatio * 100).toFixed(0)}%, Has fragments: ${hasFragments}`,
       fix: 'Start more sentences with And/But/So/Because. Include deliberate sentence fragments.'
     };
   }
 
   check10_ensembleVoting(previousChecks) {
-    // Meta-check: if most individual checks pass, ensemble detection is unlikely
+    // Meta-check: share of earlier checks passing
     const passing = previousChecks.filter(c => c.status === 'pass').length;
     const total = previousChecks.length;
     const ratio = passing / Math.max(total, 1);
     const status = ratio >= 0.8 ? 'pass' : ratio >= 0.6 ? 'soft_fail' : 'hard_fail';
     return {
-      number: 10, name: 'Ensemble Voting Resistance', status,
+      number: 10, name: 'Overall Pattern Mix', status,
       detail: `${passing}/${total} prior checks passing (${(ratio * 100).toFixed(0)}%)`,
-      fix: 'Address failing individual checks — ensemble resistance follows.'
+      fix: 'Fix the failing individual checks.'
     };
   }
 
@@ -266,7 +268,7 @@ export class QARunner {
     const total = claudeHits + gptHits;
     const status = total === 0 ? 'pass' : total <= 1 ? 'soft_fail' : 'hard_fail';
     return {
-      number: 11, name: 'Model Freshness Resistance', status,
+      number: 11, name: 'Model Catchphrases', status,
       detail: `Model-specific patterns: Claude=${claudeHits}, GPT=${gptHits}`,
       fix: 'Remove patterns that fingerprint to a specific LLM. Rewrite flagged phrases.'
     };
@@ -277,7 +279,7 @@ export class QARunner {
     // If check 11 passes, this is likely fine
     const status = this.check11_modelFreshness(stats, text).status === 'pass' ? 'pass' : 'soft_fail';
     return {
-      number: 12, name: 'Model Attribution Evasion', status,
+      number: 12, name: 'Model Catchphrases (Summary)', status,
       detail: 'Derived from model freshness check',
       fix: 'Ensure no single model\'s writing patterns dominate.'
     };
@@ -362,9 +364,7 @@ export class QARunner {
     // SynthID watermarks are token-level statistical patterns.
     // We can't detect them directly, but we check that content was substantially rewritten.
     // Proxy: check that no sentence is a "default" phrasing
-    return {
-      number: 19, name: 'Watermark Stripping', status: 'pass',
-      detail: 'Content generated through Ghost Protocol (not pass-through)',
+    return { number: 19, name: 'Rewrite, Don\'t Paste', status: 'info', detail: 'Cannot be measured from the text. Rewrite AI output in your own words; don\'t paste it in.',
       fix: 'Ensure every sentence is reconstructed, not passed through from another AI output.'
     };
   }
@@ -389,7 +389,7 @@ export class QARunner {
 
   check21_confidenceScoreTarget(checks) {
     const passing = checks.filter(c => c.status === 'pass').length;
-    return { number: 21, name: 'Confidence Score Target', status: passing >= 15 ? 'pass' : 'soft_fail', detail: `${passing} checks passing so far`, fix: 'Address failing checks to bring overall score below detection thresholds.' };
+    return { number: 21, name: 'Running Score', status: passing >= 15 ? 'pass' : 'soft_fail', detail: `${passing} checks passing so far`, fix: 'Fix the failing checks above.' };
   }
 
   check22_sentenceLevelClean(stats) {
@@ -397,42 +397,46 @@ export class QARunner {
   }
 
   check23_plagiarismClear(text) {
-    return { number: 23, name: 'Plagiarism Clear', status: 'pass', detail: 'Run through external plagiarism checker for verification', fix: 'Use Copyscape or Originality.ai plagiarism scan before publishing.' };
+    return { number: 23, name: 'Plagiarism Scan', status: 'info', detail: 'Not measured here. Run a plagiarism checker before publishing.', fix: 'Use Copyscape or Originality.ai plagiarism scan before publishing.' };
   }
 
   check24_humanizerResistance(text) {
     // Check for patterns that humanizer tools leave behind
     const humanizerPatterns = /\b(perchance|henceforth|albeit|notwithstanding|thusly)\b/i;
     const status = humanizerPatterns.test(text) ? 'soft_fail' : 'pass';
-    return { number: 24, name: 'Humanizer Resistance', status, detail: 'No humanizer artifacts detected', fix: 'Never use humanizer tools. Generate with Ghost Protocol from scratch.' };
+    return { number: 24, name: 'Thesaurus Words', status, detail: status === 'pass' ? 'No stiff thesaurus words' : 'Stiff thesaurus words found', fix: 'Swap stiff thesaurus words (albeit, henceforth) for plain ones.' };
   }
 
   check25_languageAuthenticity(stats, text) {
-    const hasDomainTerms = /\b(ROAS|PMax|CPA|CPL|CTR|impression share|search terms|ad copy|bid strategy|conversion tracking)\b/i.test(text);
-    const status = hasDomainTerms ? 'pass' : 'soft_fail';
-    return { number: 25, name: 'Language Authenticity', status, detail: `Domain terminology present: ${hasDomainTerms}`, fix: 'Include domain-specific terminology natural to the writer\'s expertise.' };
+    const terms = (this.config.qa?.domain_terms ?? []).filter(Boolean);
+    if (terms.length === 0) {
+      return { number: 25, name: 'Your Field\'s Terms', status: 'info', detail: 'Not measured. List your field\'s terms under qa.domain_terms in your config to turn this on.', fix: 'Add qa.domain_terms to your config.' };
+    }
+    const lower = text.toLowerCase();
+    const found = terms.filter(t => lower.includes(String(t).toLowerCase()));
+    const status = found.length > 0 ? 'pass' : 'soft_fail';
+    return { number: 25, name: 'Your Field\'s Terms', status, detail: found.length ? `Found: ${found.slice(0, 5).join(', ')}` : 'None of your field\'s terms found', fix: 'Use the specific terms people in your field actually use.' };
   }
 
   check26_nonNativeBiasExploit(stats) {
-    return { number: 26, name: 'Non-Native Bias Exploit', status: stats.avgSentenceLength >= 12 ? 'pass' : 'soft_fail', detail: 'Writing at expert complexity level', fix: 'Maintain expert-level vocabulary and sentence complexity.' };
+    return { number: 26, name: 'Sentence Depth', status: stats.avgSentenceLength >= 12 ? 'pass' : 'soft_fail', detail: `Average sentence length: ${stats.avgSentenceLength.toFixed(1)} words`, fix: 'Maintain expert-level vocabulary and sentence complexity.' };
   }
 
   check27_domainSpecificPatterns(stats, text) {
-    return { number: 27, name: 'Domain-Specific Patterns', status: 'pass', detail: 'Specialized content reduces detector training data coverage', fix: 'Write within areas of genuine expertise.' };
+    return { number: 27, name: 'Write What You Know', status: 'info', detail: 'Not measured here. Write within areas you actually know.', fix: 'Write within areas of genuine expertise.' };
   }
 
   check28_lengthOptimization(stats) {
     const status = stats.wordCount >= 100 ? 'pass' : 'soft_fail';
-    return { number: 28, name: 'Length Optimization', status, detail: `Word count: ${stats.wordCount}`, fix: 'For content under 300 chars, add specific details and personal references.' };
+    return { number: 28, name: 'Enough Length', status, detail: `Word count: ${stats.wordCount}`, fix: 'For content under 300 chars, add specific details and personal references.' };
   }
 
   check29_adversarialDiversity(stats, text) {
-    return { number: 29, name: 'Adversarial Pattern Diversity', status: 'pass', detail: 'Rotating injection patterns', fix: 'Vary writing techniques across pieces. Don\'t become formulaic.' };
+    return { number: 29, name: 'Vary Your Approach', status: 'info', detail: 'Not measured here. Vary structure and openings across pieces.', fix: 'Vary writing techniques across pieces. Don\'t become formulaic.' };
   }
 
   check30_translationProof(text) {
-    const hasIdioms = /\b(the ball is in|hit the ground running|move the needle|low-hanging fruit|at the end of the day)\b/i.test(text);
-    return { number: 30, name: 'Translation-Proof', status: 'pass', detail: 'Idiomatic English present', fix: 'Use idioms and culturally-specific references.' };
+    return { number: 30, name: 'Idioms and Local References', status: 'info', detail: 'Not measured here. Specific, local references read as human; clichés don\'t.', fix: 'Use idioms and culturally-specific references.' };
   }
 
   check31_mixedAuthorshipConsistency(stats) {
@@ -440,7 +444,7 @@ export class QARunner {
   }
 
   check32_multiDetectorReady(text) {
-    return { number: 32, name: 'Multi-Detector Ready', status: 'pass', detail: 'Ready for detector API validation', fix: 'Configure detector APIs in config/local.yaml for automated testing.' };
+    return { number: 32, name: 'Detector APIs', status: 'info', detail: 'Not measured here. Optional detector APIs run separately and are only a rough signal.', fix: 'Configure detector APIs in config/local.yaml for automated testing.' };
   }
 
   check33_plainTextNormalization(text) {
@@ -449,32 +453,32 @@ export class QARunner {
   }
 
   check34_platformNativeFormatting(text) {
-    return { number: 34, name: 'Platform-Native Formatting', status: 'pass', detail: 'Applied via adapter agent', fix: 'Format directly in target platform when possible.' };
+    return { number: 34, name: 'Platform Formatting', status: 'info', detail: 'Not measured here. The adapter agent formats for the target platform.', fix: 'Format directly in target platform when possible.' };
   }
 
   check35_benchmarkReady(stats) {
-    return { number: 35, name: 'Benchmark Ready', status: 'pass', detail: 'Content structure supports external testing', fix: 'Periodically test against new detectors.' };
+    return { number: 35, name: 'Benchmark', status: 'info', detail: 'Not measured here. Use ghost benchmark to compare drafts.', fix: 'Periodically test against new detectors.' };
   }
 
   check36_falsePositiveExploit(stats) {
-    return { number: 36, name: 'False Positive Rate Exploitation', status: stats.typeTokenRatio >= 0.45 ? 'pass' : 'soft_fail', detail: 'Writing in detector uncertainty zone', fix: 'Expert, well-written content sits in the zone where detectors default to human.' };
+    return { number: 36, name: 'Vocabulary Range', status: stats.typeTokenRatio >= 0.45 ? 'pass' : 'soft_fail', detail: 'Range of words used', fix: 'Use more varied, specific words.' };
   }
 
   check37_aiAssistedClassification(stats, text) {
     const hasFirstPerson = /\bI\b/.test(text);
-    return { number: 37, name: 'AI-Assisted Classification', status: hasFirstPerson ? 'pass' : 'soft_fail', detail: 'Content reads as human-authored with AI assistance', fix: 'Ensure core ideas and voice are authentically yours.' };
+    return { number: 37, name: 'First-Person Voice', status: hasFirstPerson ? 'pass' : 'soft_fail', detail: hasFirstPerson ? 'Has first-person voice' : 'No first-person voice', fix: 'Ensure core ideas and voice are authentically yours.' };
   }
 
   check38_disclosureCompliance(text) {
-    return { number: 38, name: 'Disclosure Compliance', status: 'pass', detail: 'Content reads as human-authored', fix: 'Ideas and expertise must be authentically yours.' };
+    return { number: 38, name: 'Disclosure', status: 'info', detail: 'Not measured here. Disclose AI help wherever a school, publisher, client or platform asks you to.', fix: 'Ideas and expertise must be authentically yours.' };
   }
 
   check39_auditTrail(stats, text) {
-    return { number: 39, name: 'Audit Trail', status: 'pass', detail: 'Keep outlines and research notes for high-stakes content', fix: 'Maintain draft progression for defensibility.' };
+    return { number: 39, name: 'Keep Your Notes', status: 'info', detail: 'Not measured here. Keep outlines and sources for anything high-stakes.', fix: 'Maintain draft progression for defensibility.' };
   }
 
   check40_provenanceProof(text) {
-    return { number: 40, name: 'Provenance-Proof', status: 'pass', detail: 'Content reconstructed through Ghost Protocol', fix: 'Never publish first-pass AI output. Always reconstruct.' };
+    return { number: 40, name: 'Your Ideas, Your Facts', status: 'info', detail: 'Not measured here. The ideas, facts and opinions should be yours.', fix: 'Never publish first-pass AI output. Always reconstruct.' };
   }
 }
 

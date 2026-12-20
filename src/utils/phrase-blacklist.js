@@ -6,7 +6,7 @@
  *   - GPTZero (n-gram frequency analysis)
  *   - Overchat (repetitive AI phrase detection)
  *   - Grammarly (pattern matching)
- *   - Winston AI (bypassing strategy detection)
+ *   - Winston AI (published lists of common AI phrasing)
  * 
  * Any occurrence of these phrases is a QA HARD FAIL (Check #17).
  * 

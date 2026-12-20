@@ -21,7 +21,7 @@ Ghost Protocol is built on reverse-engineered intelligence from 50+ academic pap
    - **Key finding:** Ratio of perplexity to cross-perplexity between two LLMs creates a powerful discriminator. Works on black-box LLMs without model access. Not biased against non-native English speakers.
 
 4. **Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J.** (2023). "GPT Detectors are Biased Against Non-Native English Writers." *Patterns, 4(7)*. [arXiv:2304.02819](https://arxiv.org/abs/2304.02819)
-   - **Used in:** QA Checks #26-28 (Bias Exploitation)
+   - **Used in:** QA Checks #26-28 (sentence depth, length) and the scoring caveats
    - **Key finding:** AI detectors consistently misclassify non-native English writing as AI-generated due to lower perplexity in simpler vocabulary and syntax. Simple prompting strategies can bypass detectors entirely.
 
 5. **Mustapha, I.K., Osakue, A., & Odiakaose, K.** (2024). "StyloAI: Distinguishing AI-Generated Content with Stylometric Analysis." [arXiv:2405.10129](https://arxiv.org/abs/2405.10129)

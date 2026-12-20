@@ -31,6 +31,12 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check the example outputs with the CLI
+        run: node src/cli.js check examples/outputs/*.md --quiet
+
+      - name: Checks wiki page matches the code
+        run: node scripts/checks-doc.js && git diff --exit-code docs/wiki/03-the-40-checks-explained.md
+
   qa-benchmark:
     runs-on: ubuntu-latest
     needs: test

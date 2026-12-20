@@ -2,9 +2,10 @@
 
 /**
  * Writing Agent CLI
- * Undetectable AI Writing Agent
+ * Drafts in your voice and checks for AI writing patterns
  * 
  * Usage:
+ *   ghost check post.md --strict
  *   ghost write --type linkedin --topic "Why ROAS is a vanity metric"
  *   ghost check --file article.md
  *   ghost benchmark --file article.md --detectors gptzero,pangram
@@ -15,6 +16,7 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import fs from 'fs';
+import { Buffer } from 'node:buffer';
 import { GhostProtocol } from './ghost.js';
 import { loadConfig } from './utils/config.js';
 import { QARunner } from './checks/index.js';
@@ -136,15 +138,15 @@ program
         }
 
         if (qaResult.passed) {
-          spinner.succeed(`Stage 3: QA passed (${qaResult.score}/40 checks) ${loops > 0 ? `after ${loops} revision(s)` : ''}`);
+          spinner.succeed(`Stage 3: QA passed (${qaResult.score}/${qaResult.measured} checks) ${loops > 0 ? `after ${loops} revision(s)` : ''}`);
         } else {
-          spinner.warn(`Stage 3: QA partially passed (${qaResult.score}/40) — ${qaResult.failures.length} issues remain`);
+          spinner.warn(`Stage 3: QA partially passed (${qaResult.score}/${qaResult.measured}) — ${qaResult.failures.length} issues remain`);
         }
 
         if (opts.verbose) {
           console.log(chalk.gray('\n  QA Details:'));
           qaResult.checks.forEach(c => {
-            const icon = c.status === 'pass' ? chalk.green('✓') : c.status === 'soft_fail' ? chalk.yellow('~') : chalk.red('✗');
+            const icon = c.status === 'pass' ? chalk.green('✓') : c.status === 'info' ? chalk.gray('i') : c.status === 'soft_fail' ? chalk.yellow('~') : chalk.red('✗');
             console.log(`    ${icon} #${c.number}: ${c.name} — ${c.status}`);
           });
           console.log('');
@@ -200,71 +202,96 @@ program
 // ──────────────────────────────────────────────
 program
   .command('check')
-  .description('Run 40-point QA system against existing text')
-  .option('--file <path>', 'Path to text file')
+  .description('Check text for AI writing patterns. Reads files, --text, or a pipe.')
+  .argument('[files...]', 'Files to check (use - for stdin)')
+  .option('--file <path>', 'Path to a text file')
   .option('--text <text>', 'Inline text to check')
   .option('--report <format>', 'Report format: summary, json', 'summary')
+  .option('--strict', 'Exit with code 1 if any file fails (for CI and git hooks)')
+  .option('--quiet', 'Print only the result line per file')
   .option('--fix', 'Ask the model to fix the failed checks and print the revised text (needs an API key)')
-  .option('--output-file <path>', 'Save report to file')
-  .action(async (opts) => {
-    showBanner();
-
-    let text;
-    if (opts.file) {
-      text = fs.readFileSync(opts.file, 'utf-8');
-    } else if (opts.text) {
-      text = opts.text;
-    } else {
-      console.log(chalk.red('Error: Provide --file or --text'));
+  .option('--output-file <path>', 'Save the JSON report to a file')
+  .action(async (files, opts) => {
+    const json = opts.report === 'json';
+    const inputs = await checkInputs(files, opts);
+    if (inputs.length === 0) {
+      console.error(chalk.red('Error: give a file, --text, or pipe text in. Example: ghost check post.md'));
       process.exit(1);
     }
+    if (!json && !opts.quiet) showBanner();
 
     const config = loadConfig();
     const qa = new QARunner(config);
-    const spinner = ora('Running 40-point QA analysis...').start();
+    const reports = [];
+    let anyFailed = false;
 
-    try {
-      const result = await qa.runAll(text);
-      spinner.succeed('QA analysis complete');
+    for (const input of inputs) {
+      try {
+        const result = await qa.runAll(input.text);
+        reports.push({ source: input.source, ...result });
+        if (!result.passed) anyFailed = true;
+        if (json) continue;
 
-      console.log(chalk.cyan('\n═══════════════════════════════════════════════'));
-      console.log(chalk.cyan.bold('  QA REPORT'));
-      console.log(chalk.cyan('═══════════════════════════════════════════════\n'));
-
-      console.log(`  Overall: ${result.passed ? chalk.green.bold('PASS') : chalk.red.bold('FAIL')} (${result.score}/40)`);
-      console.log(`  Hard Fails: ${chalk.red(result.hardFails)}`);
-      console.log(`  Soft Fails: ${chalk.yellow(result.softFails)}`);
-      console.log('');
-
-      result.checks.forEach(c => {
-        const icon = c.status === 'pass' ? chalk.green('✓') :
-                     c.status === 'soft_fail' ? chalk.yellow('~') :
-                     chalk.red('✗');
-        const detail = c.detail ? chalk.gray(` — ${c.detail}`) : '';
-        console.log(`  ${icon} #${String(c.number).padStart(2, '0')}: ${c.name}${detail}`);
-      });
-
-      if (opts.report === 'json') {
-        const json = JSON.stringify(result, null, 2);
-        if (opts.outputFile) {
-          fs.writeFileSync(opts.outputFile, json);
-          console.log(chalk.green(`\nReport saved to ${opts.outputFile}`));
-        } else {
-          console.log('\n' + json);
+        const verdict = result.passed ? chalk.green.bold('PASS') : chalk.red.bold('FAIL');
+        const line = `${verdict} ${input.source}: ${result.score}/${result.measured} measured checks pass, ${result.hardFails} hard fails, ${result.softFails} soft fails`;
+        if (opts.quiet) {
+          console.log(line);
+          continue;
         }
-      }
+        console.log(chalk.cyan('\n═══════════════════════════════════════════════'));
+        console.log(chalk.cyan.bold(`  QA REPORT: ${input.source}`));
+        console.log(chalk.cyan('═══════════════════════════════════════════════\n'));
+        console.log(`  ${line}`);
+        console.log(chalk.gray('  i = reminder only, not scored\n'));
+        result.checks.forEach(c => {
+          const icon = c.status === 'pass' ? chalk.green('✓') :
+                       c.status === 'info' ? chalk.gray('i') :
+                       c.status === 'soft_fail' ? chalk.yellow('~') :
+                       chalk.red('✗');
+          const detail = c.detail ? chalk.gray(` — ${c.detail}`) : '';
+          console.log(`  ${icon} #${String(c.number).padStart(2, '0')}: ${c.name}${detail}`);
+        });
 
-      if (opts.fix && result.failures.length > 0) {
-        spinner.start('Revising the failed checks...');
-        const revised = await new WriterAgent(config).revise({ text, metadata: {} }, result.failures);
-        spinner.succeed('Revised');
-        console.log('\n' + revised.text);
+        if (opts.fix && result.failures.length > 0) {
+          const spinner = ora('Revising the failed checks...').start();
+          const revised = await new WriterAgent(config).revise({ text: input.text, metadata: {} }, result.failures);
+          spinner.succeed('Revised');
+          console.log('\n' + revised.text);
+        }
+      } catch (err) {
+        console.error(chalk.red(`Error in ${input.source}: ${err.message}`));
+        process.exit(2);
       }
-    } catch (err) {
-      spinner.fail(`Error: ${err.message}`);
-      process.exit(1);
     }
+
+    if (json) {
+      const out = JSON.stringify(reports.length === 1 ? reports[0] : reports, null, 2);
+      if (opts.outputFile) fs.writeFileSync(opts.outputFile, out);
+      else console.log(out);
+    }
+    if (opts.strict && anyFailed) process.exit(1);
   });
+
+async function readStdin() {
+  const chunks = [];
+  for await (const chunk of process.stdin) chunks.push(chunk);
+  return Buffer.concat(chunks).toString('utf-8');
+}
+
+async function checkInputs(files, opts) {
+  const inputs = [];
+  if (opts.text) inputs.push({ source: '--text', text: opts.text });
+  const paths = [...(opts.file ? [opts.file] : []), ...(files || [])];
+  for (const p of paths) {
+    if (p === '-') inputs.push({ source: 'stdin', text: await readStdin() });
+    else inputs.push({ source: p, text: fs.readFileSync(p, 'utf-8') });
+  }
+  if (inputs.length === 0 && !process.stdin.isTTY) {
+    const text = await readStdin();
+    if (text.trim()) inputs.push({ source: 'stdin', text });
+  }
+  return inputs;
+}
 
 // ──────────────────────────────────────────────
 // BENCHMARK Command

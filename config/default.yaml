@@ -16,6 +16,10 @@ qa:
   max_revision_loops: 3
   hard_fail_threshold: 0          # Zero tolerance for hard fails
   soft_fail_threshold: 3          # Max 3 soft fails allowed
+  # Terms people in your field actually use. Check #25 looks for them.
+  # Leave empty to skip that check. Example for PPC writing:
+  # domain_terms: [ROAS, PMax, CPA, CTR, impression share, search terms, bid strategy, conversion tracking]
+  domain_terms: []
 
 # Detection Testing (requires API keys in local.yaml)
 detectors:

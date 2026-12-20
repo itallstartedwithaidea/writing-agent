@@ -2,18 +2,25 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Undetectable AI Writing Agent — CLI Tool & Multi-Agent Framework**
-*Powered by the Ghost Protocol methodology*
+**Write in your own voice with AI, then check the draft for the patterns that make writing sound generated.**
+*CLI tool and multi-agent framework, built on the Ghost Protocol method*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **The best AI-generated content is the content nobody knows is AI-generated. Not because it tricks anyone — because it's actually good.**
+Writing Agent is an open-source CLI that drafts blog posts, LinkedIn posts, emails and other content from a voice profile you control, then runs a 40-point check on the draft. The check flags what readers notice in AI writing: stock phrases, lists of three, uniform paragraphs, tidy conclusions, hedging and em-dash habits. You get a report and a cleaner draft to edit.
 
-Writing Agent is an open-source CLI tool and multi-agent framework that produces human-quality writing calibrated to pass AI detection systems. Built on reverse-engineered intelligence from 50+ academic papers, commercial detector documentation, detection benchmarking studies, and **real-world journalism analysis from 40+ articles across Harvard Business Review, ESPN, CNN, Wall Street Journal, Yahoo Finance, Search Engine Land, and Search Engine Journal**.
+The rules come from published research on how AI text is detected and from a read of 40+ articles by working journalists at outlets like Harvard Business Review, ESPN, CNN, the Wall Street Journal, Search Engine Land and Search Engine Journal.
 
-**This is NOT a humanizer tool.** Humanizers take AI slop and put lipstick on it. Writing Agent generates authentic, human-quality content from the ground up — informed by exactly what detectors look for, why, and how real journalists actually write.
+**What it does not promise.** No tool can guarantee a detector score, and detectors change often. Writing Agent is meant to make drafts better and more specific to you. Disclose AI help wherever a school, publisher or platform asks you to.
+
+### What's New in v2.2 (December 2026)
+
+- **Honest scoring.** 12 checks that always passed are now reminders and don't count. The score is out of the 28 checks that actually measure your text.
+- **Plain check names.** Names about beating detectors are gone. Each check is named for what it looks at.
+- **CI and git hooks.** `ghost check` reads files or a pipe, `--strict` sets the exit code, and there's a GitHub Action.
+- **Your field's terms.** Check #25 used to require Google Ads jargon. Now you list your own terms in `qa.domain_terms`.
 
 ### What's New in v2.0 (March 2026)
 
@@ -334,17 +341,22 @@ Options:
 
 ### `ghost check`
 
-Run the 40-point QA system against existing text.
+Check existing text for AI writing patterns.
 
 ```
-Usage: ghost check [options]
+Usage: ghost check [options] [files...]
+
+Arguments:
+  files                  Files to check (use - for stdin). A pipe works too.
 
 Options:
-  --file <path>          Path to text file to check
+  --file <path>          Path to a text file
   --text <text>          Inline text to check
-  --report <format>      Report format: summary, json (default: summary)
-  --fix                  Auto-fix detected issues and output revised version
-  --output-file <path>   Save report to file
+  --report <format>      summary or json (default: summary)
+  --strict               Exit with code 1 if any file fails
+  --quiet                One result line per file
+  --fix                  Ask the model to fix the failed checks (needs an API key)
+  --output-file <path>   Save the JSON report to a file
 ```
 
 ### `ghost benchmark`
@@ -396,24 +408,44 @@ Each content type has a dedicated playbook in `docs/wiki/04-content-type-playboo
 
 ## The 40-Point QA System
 
-Every piece of content passes through 40 checks mapped to known detection vectors. Content must score **PASS** on all hard checks and no more than 3 soft fails to ship.
+Every draft runs through 40 checks. **28 are measured** from the text itself. The other 12 are reminders, like running a plagiarism scan or disclosing AI help, because no script can check them honestly. Reminders show as `i` and never count toward the score.
 
-### Check Blocks
+A draft passes with zero hard fails and no more than 3 soft fails (both set in `config/default.yaml`).
 
-| Block | Checks | What It Targets |
-|-------|--------|-----------------|
-| **A: Statistical** | #1-7 | Perplexity, burstiness, token distribution, log probability curvature, cross-perplexity, n-gram novelty, entropy |
-| **B: Classifier** | #8-12 | Conjunction starters, fragment usage, parenthetical asides, **paragraph length variance** (v2), **tricolon control** (v2) |
-| **C: Linguistic** | #13-18 | 130 phrase blacklist, lexical diversity, readability variance, syntactic variety, **rhetorical Q+A detection** (v2), **AI opening detection** (v2) |
-| **D: Watermark** | #19-20 | Digital watermark stripping, metadata hygiene |
-| **E: Scoring** | #21-25 | Confidence score targeting, sentence-level clean, plagiarism, humanizer resistance, language authenticity |
-| **F: Bias** | #26-28 | Non-native bias exploitation, domain-specific patterns, length optimization |
-| **G: Adversarial** | #29-31 | Pattern diversity, translation-proof, mixed-authorship consistency |
-| **H: Infrastructure** | #32-34 | Multi-detector validation, plain text normalization, platform-native formatting |
-| **I: Evaluation** | #35-37 | Third-party benchmarking, FPR exploitation, AI-assisted vs. AI-generated |
-| **J: Governance** | #38-40 | Disclosure compliance, audit trail, provenance-proof construction |
+### What the measured checks look at
+
+| Area | Checks | What it looks at |
+|------|--------|------------------|
+| **Rhythm** | #1-7, #22 | Sentence length variety, word predictability, paragraph variety |
+| **Structure** | #8-10 | Generic structure, natural sentence starts (And, But, So), fragments, overall mix |
+| **Model habits** | #11-12, #17 | Catchphrases common to specific models, and 130 stock AI phrases |
+| **Word choice** | #13-16, #24, #36 | Vocabulary range, readability variety, syntax, stiff thesaurus words |
+| **Voice** | #18, #25, #37 | Opinions, your field's terms (set `qa.domain_terms`), first-person voice |
+| **Hygiene** | #20, #33 | Invisible Unicode characters and odd whitespace |
+| **Length and consistency** | #21, #26, #28, #31 | Running score, sentence depth, enough length, consistent voice |
+
+No check can promise a result from any AI detector. They change often, and research shows they misread writing by non-native English speakers. Use the score to improve a draft, not as proof of who wrote it.
 
 Full documentation: `docs/wiki/03-the-40-checks-explained.md`
+
+### Use it in CI or a git hook
+
+`ghost check` takes files, a pipe or `--text`. Add `--strict` to exit with code 1 when a file fails.
+
+```bash
+ghost check docs/*.md --strict --quiet
+cat draft.txt | ghost check --report json
+```
+
+As a GitHub Action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: itallstartedwithaidea/writing-agent@v2.2.0
+  with:
+    files: "docs/**/*.md README.md"
+    strict: "true"
+```
 
 ---
 
@@ -441,15 +473,6 @@ ghost write --type reddit --topic "..."
 # Instagram — caption with strategic hashtags at end
 ghost write --type instagram --topic "..."
 ```
-
-### Direct Publishing (Coming Soon)
-
-Planned adapters for direct publishing via platform APIs:
-- LinkedIn API (post directly)
-- Reddit API (post/comment directly)
-- WordPress REST API
-- Substack API
-- Buffer/Hootsuite integration
 
 ---
 
@@ -666,11 +689,11 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ## Disclaimer
 
-Writing Agent is designed to help writers produce authentic, high-quality content. It is not designed to facilitate academic dishonesty, fraud, or deception. The tool's purpose is to ensure AI-assisted writing maintains the quality, voice, and authenticity that readers expect and deserve. Use responsibly.
+Writing Agent is designed to help writers produce authentic, high-quality content. It is not for academic dishonesty, fraud, or passing off AI text where a school, publisher or platform requires disclosure. The tool's purpose is to ensure AI-assisted writing maintains the quality, voice, and authenticity that readers expect and deserve. Use responsibly.
 
 ---
 
 <p align="center">
-  <strong>Built by <a href="https://itallstartedwithaidea.com">It All Started With A Idea</a></strong><br>
-  <em>Part of the <a href="https://googleadsagent.ai">googleadsagent.ai</a> ecosystem</em>
+  <strong>Built by <a href="https://itallstartedwithaidea.com">It All Started With An Idea</a></strong><br>
+  <em>Try it on <a href="https://ahmeego.com/tools/writing-agent/">ahmeego.com</a></em>
 </p>

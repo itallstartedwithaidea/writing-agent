@@ -1,6 +1,6 @@
 # 05 — Voice Profiles
 
-Voice profiles define HOW Ghost Protocol writes. They're the secret weapon — the more accurately your profile captures your natural writing style, the more undetectable the output.
+Voice profiles define how Ghost Protocol writes. The more accurately your profile captures how you actually write, the more the draft sounds like you.
 
 ## Profile Structure
 
@@ -34,7 +34,7 @@ profile-name:
 
 Add an entry to `config/voice-profiles.yaml`, using `john-williams` as the template, then pass its name with `--voice`.
 
-## Why Profiles Matter for Detection Evasion
+## Why Profiles Matter
 
 Stanford's research (Liang et al., 2023) showed that detectors score based on perplexity, which correlates with writing sophistication. A well-calibrated voice profile ensures the output matches YOUR natural sophistication level — not the AI's default.
 

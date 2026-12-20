@@ -2,7 +2,7 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Agente de escritura IA indetectable — Herramienta CLI y framework multi-agente**
+**Escribe con IA en tu propia voz y revisa el borrador en busca de patrones que suenan generados.**
 *Impulsado por la metodología Ghost Protocol*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

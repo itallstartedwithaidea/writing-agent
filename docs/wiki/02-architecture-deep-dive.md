@@ -159,4 +159,4 @@ ContextOS ◀──── Voice profile + content history
 advertising-hub ◀── Published content tracking
 ```
 
-The key insight: **the more real data flows into Ghost Protocol, the more undetectable the output becomes.** Real metrics, real campaign names, real competitive context — this is information that no AI training dataset contains, which makes it inherently resistant to classifier-based detection.
+The key insight: **the more real data flows into Ghost Protocol, the better the draft gets.** Real metrics, real campaign names and real context are things no generic prompt knows, and they are what make writing specific and useful.

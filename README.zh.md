@@ -2,7 +2,7 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**无法被检测的 AI 写作代理 — CLI 工具和多代理框架**
+**用 AI 以你自己的语气写作，并检查草稿中听起来像机器生成的模式。**
 *由 Ghost Protocol 方法论驱动*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

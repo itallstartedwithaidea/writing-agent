@@ -2,7 +2,7 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Необнаружимый ИИ-агент для письма — CLI-инструмент и мультиагентный фреймворк**
+**Пишите с ИИ своим голосом и проверяйте черновик на шаблоны, которые звучат как сгенерированные.**
 *На основе методологии Ghost Protocol*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

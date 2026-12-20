@@ -37,7 +37,7 @@ export async function benchmarkFile(filepath) {
   console.log(`   Conjunction starters: ${(stats.conjunctionStarterRatio * 100).toFixed(0)}%`);
   console.log(`   Questions: ${stats.questionCount} | Exclamations: ${stats.exclamationCount}`);
   console.log(`   Blacklisted phrases: ${blacklisted.length}${blacklisted.length > 0 ? ' — ' + blacklisted.join(', ') : ''}`);
-  console.log(`   QA Score: ${result.score}/40 (${result.passed ? '✅ PASS' : '❌ FAIL'})`);
+  console.log(`   QA Score: ${result.score}/${result.measured} (${result.passed ? '✅ PASS' : '❌ FAIL'})`);
   console.log(`   Hard fails: ${result.hardFails} | Soft fails: ${result.softFails}`);
   
   if (result.failures.length > 0) {
