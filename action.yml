@@ -1,0 +1,35 @@
+name: Writing Agent check
+description: Check Markdown and text files for AI writing patterns, like stock phrases, lists of three and uniform paragraphs.
+author: It All Started With An Idea
+branding:
+  icon: edit-3
+  color: blue
+inputs:
+  files:
+    description: Files or glob patterns to check, separated by spaces (for example "docs/**/*.md README.md").
+    required: true
+  strict:
+    description: Fail the job if any file fails the check.
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Install Writing Agent
+      shell: bash
+      run: npm ci --omit=dev --prefix "$GITHUB_ACTION_PATH"
+    - name: Check files
+      shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        shopt -s globstar nullglob
+        set -f; patterns=($FILES); set +f
+        targets=()
+        for p in "${patterns[@]}"; do for f in $p; do [ -f "$f" ] && targets+=("$f"); done; done
+        if [ ${#targets[@]} -eq 0 ]; then echo "No files matched: $FILES"; exit 0; fi
+        flags="--quiet"; [ "$STRICT" = "true" ] && flags="$flags --strict"
+        node "$GITHUB_ACTION_PATH/src/cli.js" check $flags "${targets[@]}"

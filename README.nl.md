@@ -2,7 +2,7 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Ondetecteerbare AI Writing Agent — CLI-tool & multi-agent framework**
+**Schrijf met AI in je eigen stem en controleer het concept op patronen die gegenereerd klinken.**
 *Aangedreven door de Ghost Protocol-methodologie*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

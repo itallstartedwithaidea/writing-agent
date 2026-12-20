@@ -2,6 +2,24 @@
 
 All notable changes to Writing Agent will be documented in this file.
 
+## [2.2.0] — 2026-12-20
+
+### Changed
+- The score now counts only checks that measure the text. 12 checks always returned "pass" no matter what you gave them. They're now reminders (shown as `i`) and don't count, so a report reads "18/28 measured checks pass" instead of a padded score out of 40.
+- Checks are named for what they look at. Names about beating detectors ("Model Attribution Evasion", "Non-Native Bias Exploit", "False Positive Rate Exploitation", "Watermark Stripping") are gone.
+- The README, translations, wiki and package description no longer call the output undetectable or say it passes specific detectors.
+- Check #25 used to fail any text without Google Ads terms. It now looks for the terms you list under `qa.domain_terms`, and is a reminder when the list is empty.
+
+### Added
+- `ghost check` takes several files, `-` for stdin, or a pipe.
+- `--strict` exits with code 1 when a file fails, for CI and git hooks. `--quiet` prints one line per file.
+- A GitHub Action (`action.yml`) that checks Markdown files in a pull request.
+- `scripts/checks-doc.js` writes the checks wiki page from the code.
+- Tests for scoring, check names, domain terms and the CLI.
+
+### Removed
+- The "Direct Publishing (Coming Soon)" section. None of it was built.
+
 ## [2.1.0] — 2026-12-10
 
 ### Fixed

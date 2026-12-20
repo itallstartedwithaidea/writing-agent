@@ -1,7 +1,7 @@
 {
   "name": "writing-agent",
-  "version": "2.1.0",
-  "description": "Writing Agent — Undetectable AI Writing Tool powered by Ghost Protocol. CLI & Multi-Agent Framework.",
+  "version": "2.2.0",
+  "description": "Writing Agent: drafts in your voice and checks text for AI writing patterns. CLI, GitHub Action and multi-agent framework.",
   "type": "module",
   "main": "src/ghost.js",
   "bin": {
@@ -17,19 +17,20 @@
   },
   "keywords": [
     "ai-writing",
+    "writing-assistant",
     "content-creation",
-    "ai-detection",
-    "writing-agent",
+    "style-checker",
+    "linter",
     "cli-tool",
     "writing-agent"
   ],
-  "author": "It All Started With A Idea <hello@itallstartedwithaidea.com>",
+  "author": "It All Started With An Idea <hello@itallstartedwithaidea.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/itallstartedwithaidea/writing-agent.git"
   },
-  "homepage": "https://github.com/itallstartedwithaidea/writing-agent#readme",
+  "homepage": "https://ahmeego.com/tools/writing-agent/",
   "engines": {
     "node": ">=20.0.0"
   },

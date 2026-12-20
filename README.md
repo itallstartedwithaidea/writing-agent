@@ -15,6 +15,13 @@ The rules come from published research on how AI text is detected and from a rea
 
 **What it does not promise.** No tool can guarantee a detector score, and detectors change often. Writing Agent is meant to make drafts better and more specific to you. Disclose AI help wherever a school, publisher or platform asks you to.
 
+### What's New in v2.2 (December 2026)
+
+- **Honest scoring.** 12 checks that always passed are now reminders and don't count. The score is out of the 28 checks that actually measure your text.
+- **Plain check names.** Names about beating detectors are gone. Each check is named for what it looks at.
+- **CI and git hooks.** `ghost check` reads files or a pipe, `--strict` sets the exit code, and there's a GitHub Action.
+- **Your field's terms.** Check #25 used to require Google Ads jargon. Now you list your own terms in `qa.domain_terms`.
+
 ### What's New in v2.0 (March 2026)
 
 - **Journalism-Informed Intelligence** — Analyzed 40+ articles from HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ to extract authentic human writing patterns
@@ -334,17 +341,22 @@ Options:
 
 ### `ghost check`
 
-Run the 40-point QA system against existing text.
+Check existing text for AI writing patterns.
 
 ```
-Usage: ghost check [options]
+Usage: ghost check [options] [files...]
+
+Arguments:
+  files                  Files to check (use - for stdin). A pipe works too.
 
 Options:
-  --file <path>          Path to text file to check
+  --file <path>          Path to a text file
   --text <text>          Inline text to check
-  --report <format>      Report format: summary, json (default: summary)
-  --fix                  Auto-fix detected issues and output revised version
-  --output-file <path>   Save report to file
+  --report <format>      summary or json (default: summary)
+  --strict               Exit with code 1 if any file fails
+  --quiet                One result line per file
+  --fix                  Ask the model to fix the failed checks (needs an API key)
+  --output-file <path>   Save the JSON report to a file
 ```
 
 ### `ghost benchmark`
@@ -396,24 +408,44 @@ Each content type has a dedicated playbook in `docs/wiki/04-content-type-playboo
 
 ## The 40-Point QA System
 
-Every piece of content passes through 40 checks mapped to known detection vectors. Content must score **PASS** on all hard checks and no more than 3 soft fails to ship.
+Every draft runs through 40 checks. **28 are measured** from the text itself. The other 12 are reminders, like running a plagiarism scan or disclosing AI help, because no script can check them honestly. Reminders show as `i` and never count toward the score.
 
-### Check Blocks
+A draft passes with zero hard fails and no more than 3 soft fails (both set in `config/default.yaml`).
 
-| Block | Checks | What It Targets |
-|-------|--------|-----------------|
-| **A: Statistical** | #1-7 | Perplexity, burstiness, token distribution, log probability curvature, cross-perplexity, n-gram novelty, entropy |
-| **B: Classifier** | #8-12 | Conjunction starters, fragment usage, parenthetical asides, **paragraph length variance** (v2), **tricolon control** (v2) |
-| **C: Linguistic** | #13-18 | 130 phrase blacklist, lexical diversity, readability variance, syntactic variety, **rhetorical Q+A detection** (v2), **AI opening detection** (v2) |
-| **D: Watermark** | #19-20 | Digital watermark stripping, metadata hygiene |
-| **E: Scoring** | #21-25 | Confidence score targeting, sentence-level clean, plagiarism, humanizer resistance, language authenticity |
-| **F: Bias** | #26-28 | Non-native bias exploitation, domain-specific patterns, length optimization |
-| **G: Adversarial** | #29-31 | Pattern diversity, translation-proof, mixed-authorship consistency |
-| **H: Infrastructure** | #32-34 | Multi-detector validation, plain text normalization, platform-native formatting |
-| **I: Evaluation** | #35-37 | Third-party benchmarking, FPR exploitation, AI-assisted vs. AI-generated |
-| **J: Governance** | #38-40 | Disclosure compliance, audit trail, provenance-proof construction |
+### What the measured checks look at
+
+| Area | Checks | What it looks at |
+|------|--------|------------------|
+| **Rhythm** | #1-7, #22 | Sentence length variety, word predictability, paragraph variety |
+| **Structure** | #8-10 | Generic structure, natural sentence starts (And, But, So), fragments, overall mix |
+| **Model habits** | #11-12, #17 | Catchphrases common to specific models, and 130 stock AI phrases |
+| **Word choice** | #13-16, #24, #36 | Vocabulary range, readability variety, syntax, stiff thesaurus words |
+| **Voice** | #18, #25, #37 | Opinions, your field's terms (set `qa.domain_terms`), first-person voice |
+| **Hygiene** | #20, #33 | Invisible Unicode characters and odd whitespace |
+| **Length and consistency** | #21, #26, #28, #31 | Running score, sentence depth, enough length, consistent voice |
+
+No check can promise a result from any AI detector. They change often, and research shows they misread writing by non-native English speakers. Use the score to improve a draft, not as proof of who wrote it.
 
 Full documentation: `docs/wiki/03-the-40-checks-explained.md`
+
+### Use it in CI or a git hook
+
+`ghost check` takes files, a pipe or `--text`. Add `--strict` to exit with code 1 when a file fails.
+
+```bash
+ghost check docs/*.md --strict --quiet
+cat draft.txt | ghost check --report json
+```
+
+As a GitHub Action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: itallstartedwithaidea/writing-agent@v2.2.0
+  with:
+    files: "docs/**/*.md README.md"
+    strict: "true"
+```
 
 ---
 
@@ -441,15 +473,6 @@ ghost write --type reddit --topic "..."
 # Instagram — caption with strategic hashtags at end
 ghost write --type instagram --topic "..."
 ```
-
-### Direct Publishing (Coming Soon)
-
-Planned adapters for direct publishing via platform APIs:
-- LinkedIn API (post directly)
-- Reddit API (post/comment directly)
-- WordPress REST API
-- Substack API
-- Buffer/Hootsuite integration
 
 ---
 

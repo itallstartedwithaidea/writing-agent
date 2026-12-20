@@ -2,7 +2,7 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Agent d'écriture IA indétectable — Outil CLI et framework multi-agents**
+**Écrivez avec l'IA dans votre propre voix, puis vérifiez le brouillon pour repérer les tournures qui sonnent générées.**
 *Propulsé par la méthodologie Ghost Protocol*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

@@ -2,7 +2,7 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**탐지 불가능한 AI 글쓰기 에이전트 — CLI 도구 & 멀티 에이전트 프레임워크**
+**AI로 내 목소리 그대로 초안을 쓰고, 생성된 글처럼 들리는 패턴을 점검하세요.**
 *Ghost Protocol 방법론 기반*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
