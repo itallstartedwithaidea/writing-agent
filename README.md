@@ -2,18 +2,18 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Undetectable AI Writing Agent — CLI Tool & Multi-Agent Framework**
-*Powered by the Ghost Protocol methodology*
+**Write in your own voice with AI, then check the draft for the patterns that make writing sound generated.**
+*CLI tool and multi-agent framework, built on the Ghost Protocol method*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **The best AI-generated content is the content nobody knows is AI-generated. Not because it tricks anyone — because it's actually good.**
+Writing Agent is an open-source CLI that drafts blog posts, LinkedIn posts, emails and other content from a voice profile you control, then runs a 40-point check on the draft. The check flags what readers notice in AI writing: stock phrases, lists of three, uniform paragraphs, tidy conclusions, hedging and em-dash habits. You get a report and a cleaner draft to edit.
 
-Writing Agent is an open-source CLI tool and multi-agent framework that produces human-quality writing calibrated to pass AI detection systems. Built on reverse-engineered intelligence from 50+ academic papers, commercial detector documentation, detection benchmarking studies, and **real-world journalism analysis from 40+ articles across Harvard Business Review, ESPN, CNN, Wall Street Journal, Yahoo Finance, Search Engine Land, and Search Engine Journal**.
+The rules come from published research on how AI text is detected and from a read of 40+ articles by working journalists at outlets like Harvard Business Review, ESPN, CNN, the Wall Street Journal, Search Engine Land and Search Engine Journal.
 
-**This is NOT a humanizer tool.** Humanizers take AI slop and put lipstick on it. Writing Agent generates authentic, human-quality content from the ground up — informed by exactly what detectors look for, why, and how real journalists actually write.
+**What it does not promise.** No tool can guarantee a detector score, and detectors change often. Writing Agent is meant to make drafts better and more specific to you. Disclose AI help wherever a school, publisher or platform asks you to.
 
 ### What's New in v2.0 (March 2026)
 
@@ -666,11 +666,11 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ## Disclaimer
 
-Writing Agent is designed to help writers produce authentic, high-quality content. It is not designed to facilitate academic dishonesty, fraud, or deception. The tool's purpose is to ensure AI-assisted writing maintains the quality, voice, and authenticity that readers expect and deserve. Use responsibly.
+Writing Agent is designed to help writers produce authentic, high-quality content. It is not for academic dishonesty, fraud, or passing off AI text where a school, publisher or platform requires disclosure. The tool's purpose is to ensure AI-assisted writing maintains the quality, voice, and authenticity that readers expect and deserve. Use responsibly.
 
 ---
 
 <p align="center">
-  <strong>Built by <a href="https://itallstartedwithaidea.com">It All Started With A Idea</a></strong><br>
-  <em>Part of the <a href="https://googleadsagent.ai">googleadsagent.ai</a> ecosystem</em>
+  <strong>Built by <a href="https://itallstartedwithaidea.com">It All Started With An Idea</a></strong><br>
+  <em>Try it on <a href="https://ahmeego.com/tools/writing-agent/">ahmeego.com</a></em>
 </p>

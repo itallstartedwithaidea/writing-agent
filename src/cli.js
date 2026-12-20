@@ -2,7 +2,7 @@
 
 /**
  * Writing Agent CLI
- * Undetectable AI Writing Agent
+ * Drafts in your voice and checks for AI writing patterns
  * 
  * Usage:
  *   ghost write --type linkedin --topic "Why ROAS is a vanity metric"
