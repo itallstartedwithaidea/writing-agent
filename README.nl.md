@@ -217,5 +217,5 @@ Writing Agent is ontworpen om schrijvers te helpen authentieke, hoogwaardige con
 
 <p align="center">
   <strong>Gebouwd door <a href="https://itallstartedwithaidea.com">It All Started With A Idea</a></strong><br>
-  <em>Onderdeel van het <a href="https://googleadsagent.ai">googleadsagent.ai</a>-ecosysteem</em>
+  <em>Onderdeel van het <a href="https://ahmeego.com/">ahmeego.com</a>-ecosysteem</em>
 </p>

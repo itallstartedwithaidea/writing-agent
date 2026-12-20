@@ -153,7 +153,7 @@ Ghost Protocol utilise un **pipeline de 5 agents** où chaque agent a une respon
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-> **Note :** Les noms de classes d'agents font référence à la taxonomie d'agents Disney de [googleadsagent.ai](https://googleadsagent.ai) pour la cohérence avec l'écosystème existant de 25+ agents.
+> **Note :** Les noms de classes d'agents font référence à la taxonomie d'agents Disney de [ahmeego.com](https://ahmeego.com/) pour la cohérence avec l'écosystème existant de 25+ agents.
 
 ### Connexion avec vos repos existants
 
@@ -626,5 +626,5 @@ Writing Agent est conçu pour aider les écrivains à produire du contenu authen
 
 <p align="center">
   <strong>Créé par <a href="https://itallstartedwithaidea.com">It All Started With A Idea</a></strong><br>
-  <em>Fait partie de l'écosystème <a href="https://googleadsagent.ai">googleadsagent.ai</a></em>
+  <em>Fait partie de l'écosystème <a href="https://ahmeego.com/">ahmeego.com</a></em>
 </p>

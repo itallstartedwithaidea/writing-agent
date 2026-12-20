@@ -219,5 +219,5 @@ Writing Agent 旨在帮助作家创作真实、高质量的内容。它不是为
 
 <p align="center">
   <strong>由 <a href="https://itallstartedwithaidea.com">It All Started With A Idea</a> 构建</strong><br>
-  <em><a href="https://googleadsagent.ai">googleadsagent.ai</a> 生态系统的一部分</em>
+  <em><a href="https://ahmeego.com/">ahmeego.com</a> 生态系统的一部分</em>
 </p>

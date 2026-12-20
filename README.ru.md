@@ -217,5 +217,5 @@ Writing Agent создан для помощи писателям в созда�
 
 <p align="center">
   <strong>Создано <a href="https://itallstartedwithaidea.com">It All Started With A Idea</a></strong><br>
-  <em>Часть экосистемы <a href="https://googleadsagent.ai">googleadsagent.ai</a></em>
+  <em>Часть экосистемы <a href="https://ahmeego.com/">ahmeego.com</a></em>
 </p>

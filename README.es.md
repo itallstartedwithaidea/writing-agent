@@ -116,7 +116,7 @@ writing-agent/
 └── tests/
 ```
 
-> **Nota:** Los nombres de clases de agentes hacen referencia a la taxonomía de agentes Disney de [googleadsagent.ai](https://googleadsagent.ai) para consistencia con el ecosistema existente de 25+ agentes.
+> **Nota:** Los nombres de clases de agentes hacen referencia a la taxonomía de agentes Disney de [ahmeego.com](https://ahmeego.com/) para consistencia con el ecosistema existente de 25+ agentes.
 
 **Puntos de integración:**
 
@@ -270,5 +270,5 @@ Writing Agent está diseñado para ayudar a los escritores a producir contenido 
 
 <p align="center">
   <strong>Creado por <a href="https://itallstartedwithaidea.com">It All Started With A Idea</a></strong><br>
-  <em>Parte del ecosistema <a href="https://googleadsagent.ai">googleadsagent.ai</a></em>
+  <em>Parte del ecosistema <a href="https://ahmeego.com/">ahmeego.com</a></em>
 </p>

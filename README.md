@@ -160,7 +160,7 @@ Ghost Protocol uses a **5-agent pipeline** where each agent has a specific respo
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-> **Note:** Agent class names reference the Disney-named agent taxonomy from [googleadsagent.ai](https://googleadsagent.ai) for consistency with the existing 25+ agent ecosystem.
+> **Note:** Agent class names reference the Disney-named agent taxonomy from [ahmeego.com](https://ahmeego.com/) for consistency with the existing 25+ agent ecosystem.
 
 ### How It Connects to Your Existing Repos
 
