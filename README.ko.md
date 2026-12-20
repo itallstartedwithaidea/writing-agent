@@ -217,5 +217,5 @@ Writing Agent는 작가가 진정성 있고 고품질의 콘텐츠를 생산하�
 
 <p align="center">
   <strong><a href="https://itallstartedwithaidea.com">It All Started With A Idea</a> 제작</strong><br>
-  <em><a href="https://googleadsagent.ai">googleadsagent.ai</a> 에코시스템의 일부</em>
+  <em><a href="https://ahmeego.com/">ahmeego.com</a> 에코시스템의 일부</em>
 </p>
