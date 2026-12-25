@@ -2,7 +2,7 @@
 
 All notable changes to Writing Agent will be documented in this file.
 
-## [Unreleased]
+## [3.1.0] — 2026-12-24
 
 ### Added
 - Punch Lines (#29) and Matching Sentences (#35), which replace two reminders. 22 of the 40 checks are now measured.
