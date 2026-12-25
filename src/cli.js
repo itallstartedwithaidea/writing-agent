@@ -23,6 +23,7 @@ import { QARunner } from './checks/index.js';
 import { WriterAgent } from './agents/writer-agent.js';
 import { TextAnalyzer } from './utils/text-analysis.js';
 import { toDocxBuffer } from './utils/docx-export.js';
+import { craftNotesFor, loadCraftNotes } from './utils/craft-notes.js';
 import { benchmarkFile, benchmarkTargets } from './benchmark.js';
 
 const { version: VERSION } = JSON.parse(
@@ -62,7 +63,8 @@ program
   .description('Generate content through the full 5-stage Ghost Protocol pipeline')
   .requiredOption('--type <type>', 'Content type: blog, linkedin, reddit, reddit-comment, substack, whitepaper, email, instagram, facebook, twitter, website, reply')
   .option('--topic <topic>', 'Topic or brief for the content')
-  .option('--context <context>', 'Additional context (parent post for replies, URL, etc.)')
+  .option('--context <context>', 'Your facts, numbers, sources and stories. The draft uses nothing it isn\'t given.')
+  .option('--context-file <path>', 'Read the context from a text file')
   .option('--tone <tone>', 'Override tone: casual, professional, technical, persuasive')
   .option('--length <words>', 'Target word count', value => Number.parseInt(value, 10))
   .option('--voice <profile>', 'Voice profile name', 'john-williams')
@@ -103,6 +105,10 @@ program
       process.exit(1);
     }
 
+    if (opts.contextFile) {
+      opts.context = [opts.context, fs.readFileSync(opts.contextFile, 'utf8')].filter(Boolean).join('\n\n');
+    }
+
     const spinner = ora('Stage 1: Loading content profile...').start();
 
     try {
@@ -119,13 +125,13 @@ program
       spinner.succeed('Stage 1: Content profile loaded');
 
       // Stage 2: Write
-      spinner.start('Stage 2: Generating with human pattern injection...');
+      spinner.start('Stage 2: Writing the draft...');
       let content = await ghost.writerAgent.execute(profile);
       spinner.succeed('Stage 2: Content generated');
 
       // Stage 3: QA
       if (opts.qa !== false) {
-        spinner.start('Stage 3: Running 40-point QA system...');
+        spinner.start('Stage 3: Running the 40 checks...');
         let qaResult = await ghost.qaAgent.execute(content, profile);
         let loops = 0;
         const maxLoops = config.qa?.max_revision_loops || 3;
@@ -159,7 +165,7 @@ program
       spinner.succeed(`Stage 4: Adapted for ${opts.type} (${opts.output} format)`);
 
       // Stage 5: Polish
-      spinner.start('Stage 5: Final human pass simulation...');
+      spinner.start('Stage 5: Cleaning up spacing...');
       const final = await ghost.polishAgent.execute(adapted, profile);
       spinner.succeed('Stage 5: Polish complete');
 
@@ -347,6 +353,22 @@ program
       default:
         console.log(chalk.red(`Unknown action "${action}". Use list or show. To add a profile, edit config/voice-profiles.yaml.`));
         process.exitCode = 1;
+    }
+  });
+
+// ──────────────────────────────────────────────
+// CRAFT Command
+// ──────────────────────────────────────────────
+program
+  .command('craft')
+  .description('Show writing moves from public-domain authors, with a short example of each')
+  .argument('[type]', 'Content type, to see only the notes used for it')
+  .action((type) => {
+    const notes = type ? craftNotesFor(type) : loadCraftNotes();
+    for (const n of notes) {
+      console.log(chalk.bold(`\n${n.id}`));
+      console.log(`  ${n.move}`);
+      console.log(chalk.gray(`  "${n.example}"\n  ${n.author}, ${n.work}. ${n.source}`));
     }
   });
 

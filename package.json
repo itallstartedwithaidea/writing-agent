@@ -1,7 +1,7 @@
 {
   "name": "writing-agent",
-  "version": "2.2.0",
-  "description": "Writing Agent: drafts in your voice and checks text for AI writing patterns. CLI, GitHub Action and multi-agent framework.",
+  "version": "3.0.0",
+  "description": "Writing Agent: drafts in your voice and checks it against published writing. CLI, GitHub Action and multi-agent framework.",
   "type": "module",
   "main": "src/ghost.js",
   "bin": {
@@ -11,7 +11,7 @@
     "start": "node src/cli.js",
     "test": "node --test",
     "benchmark": "node scripts/benchmark.js",
-    "calibrate": "node scripts/calibrate.js",
+    "baseline": "node scripts/build-baseline.js",
     "lint": "eslint src/",
     "check": "node src/cli.js check"
   },

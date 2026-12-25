@@ -2,6 +2,26 @@
 
 All notable changes to Writing Agent will be documented in this file.
 
+## [3.0.0] — 2026-12-24
+
+### Changed
+- The checks compare a draft with ranges measured from samples of 2,092 public-domain books, magazines and newspaper works and 4,088 Wikinews articles. The old checks failed 98% of the book samples and all 88 news articles we tried. On samples kept out of the tuning, 96% of books and 98% of news now pass.
+- Drafts use only the facts you supply. The prompts no longer ask for anecdotes, metrics, sports analogies, tangents or odd contractions, and a revision can't add facts. Missing details become `[ADD: ...]` notes.
+- Several checks have new names and the measured count changed, so scores from 2.x don't compare.
+- Rhythm is only measured on 250 words or more.
+- Sample voice profiles have no catchphrases, and `structural_habits` is no longer read.
+- The example outputs are real drafts from this version. The old ones had client results and detector scores with no source.
+
+### Added
+- Choppy Rhythm, a hard fail when sentences are both short and all the same length.
+- 15 craft notes with public-domain examples, and `ghost craft` to read them.
+- `ghost write --context-file`.
+- `scripts/build-baseline.js` to measure ranges from your own samples.
+- Wiki page 11, with the sources, method, results and limits.
+
+### Fixed
+- Stock phrases match whole words, so "Fosters" no longer counts as "foster".
+
 ## [2.2.0] — 2026-12-20
 
 ### Changed

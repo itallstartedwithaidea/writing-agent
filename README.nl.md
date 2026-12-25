@@ -2,28 +2,26 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Schrijf met AI in je eigen stem en controleer het concept op patronen die gegenereerd klinken.**
+**Schrijf met AI in je eigen stem en vergelijk het concept met duizenden gepubliceerde boeken en nieuwsartikelen.**
 *Aangedreven door de Ghost Protocol-methodologie*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **De beste AI-gegenereerde content is content waarvan niemand weet dat het door AI is gegenereerd. Niet omdat het misleidt — maar omdat het echt goed is.**
+> Deze pagina is een samenvatting van versie 3.0. De volledige, actuele documentatie is in het [Engels](README.md).
 
-Writing Agent is een open-source CLI-tool en multi-agent framework dat menswaardige schrijfkwaliteit produceert, gekalibreerd om AI-detectiesystemen te passeren. Gebouwd op reverse-engineered intelligence uit 50+ academische papers, commerciële detectordocumentatie, detectie-benchmarkstudies, en **real-world journalistieke analyse van 40+ artikelen uit Harvard Business Review, ESPN, CNN, Wall Street Journal, Yahoo Finance, Search Engine Land en Search Engine Journal**.
+Writing Agent is een open-source CLI-tool. Hij schrijft blogs, posts, e-mails en andere teksten op basis van een stemprofiel dat jij beheert en feiten die jij aanlevert. Daarna voert hij 40 controles uit, zoals op hakkerige zinnen, clichés en herhaalde zinsopeningen.
 
-**Dit is GEEN humanizer-tool.** Humanizers nemen slechte AI-content en maken het op. Writing Agent genereert authentieke, menswaardige content vanaf nul — geïnformeerd door precies wat detectoren zoeken, waarom, en hoe echte journalisten daadwerkelijk schrijven.
+De grenzen zijn gemeten met 2.092 fragmenten uit boeken, tijdschriften en kranten in het publieke domein en 4.088 artikelen van Wikinews.
 
-### Nieuw in v2.0 (Maart 2026)
+**Wat hij niet belooft.** De tool probeert AI-detectoren niet te omzeilen en geen enkele tool kan de uitslag garanderen. Vermeld het gebruik van AI als een school, uitgever of platform dat vraagt.
 
-- **Journalistiek-geïnformeerde intelligence** — Analyse van 40+ artikelen uit HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ om authentieke menselijke schrijfpatronen te extraheren
-- **130+ zinswendingen blacklist** — Uitgebreid naar 130+ verboden AI-klinkende zinnen inclusief woordvarianten
-- **Post-processing engine** — `humanizeContent()` verwijdert programmatisch AI-conclusiepatronen, samengestelde bijvoeglijke naamwoorden, hedging-paren en uniforme alineastructuren
-- **8-patroon AI-detectie** — Nieuwe signalen: AI-achtige openingen, standaardzinnen, retorische Q&A, tricolons, uniforme alinea's, AI-conclusies, overmatig gebruik van gedachtestreepjes
-- **Versterkte QA-controles** — Alinealengtevariatie, tricolon-detectie, retorische Q&A-detectie, AI-openingszindetectie
-- **Geen handtekeningzinnen meer** — Stemprofielen hebben niet langer "catchphrases" die overmatig worden gebruikt
-- **Anti-patroonregels** — Expliciete regels tegen essaystructuur, sportanalogie-threading, lijsten van drie, thesis-conclusiepatronen
+### Nieuw in v3.0 (december 2026)
+
+- **Geen verzonnen verhalen.** Het concept gebruikt alleen wat je in `--context` zet. Ontbreekt er een feit, dan staat er een notitie `[ADD: ...]`.
+- **Vergeleken met echte teksten.** 96% van de boekfragmenten en 98% van de nieuwsartikelen slaagt.
+- **Schrijfnotities.** `ghost craft` toont 15 technieken van goede schrijvers, met een voorbeeld en de bron.
 
 ---
 
@@ -48,12 +46,12 @@ Writing Agent is een open-source CLI-tool en multi-agent framework dat menswaard
 
 ## Hoe het werkt
 
-Ghost Protocol v2 werkt volgens vier kernwetten:
+Ghost Protocol v3 werkt volgens vier kernwetten:
 
-1. **Journalistiek-geïnformeerde patronen** — Elk stuk volgt schrijfpatronen geëxtraheerd uit echte HBR-, ESPN-, CNN-, WSJ- en SEL-artikelen. Echte schrijvers beginnen met een scène of feit, gebruiken metaforen één keer en laten ze los, variëren alinealengtes sterk, en eindigen met specifieke details — geen samenvattingen.
-2. **Geen AI-vermomming** — In plaats van "persoonlijkheid" toe te voegen via catchphrases, verwijdert het systeem AI-klinkende patronen programmatisch. 130 blacklisted zinnen, 8 structurele AI-patroondetectoren, en een post-processing engine die bedrijfsjargon elimineert.
-3. **Stem zonder catchphrases** — Stemprofielen definiëren structurele gewoonten (zinslengteverdeling, alineapatronen, voegwoordgebruik), geen handtekeningzinnen. Echte schrijvers hebben geen catchphrases.
-4. **Onzichtbare architectuur** — Detectie-ontwijking is ingebouwd in generatie ÉN post-processing. Het schrijven slaagt door HOE het op elk niveau is geconstrueerd.
+1. Gebruik alleen je eigen feiten.
+2. Jouw stem gaat voor.
+3. Leer de techniek, kopieer de woorden niet.
+4. Vergelijk het concept met gepubliceerde teksten.
 
 ### De 5-fase pipeline
 
@@ -150,20 +148,7 @@ ghost check --file my-article.md
 
 ## Het 40-punts QA-systeem
 
-Elk stuk content doorloopt 40 controles die zijn gekoppeld aan bekende detectievectoren. Content moet **PASS** scoren op alle harde controles en niet meer dan 3 zachte fails om te worden gepubliceerd.
-
-| Blok | Controles | Wat het target |
-|-------|--------|-----------------|
-| **A: Statistisch** | #1-7 | Perplexiteit, burstiness, tokenverdeling, log-waarschijnlijkheidscurvatuur, kruisperplexiteit, n-gram nieuwheid, entropie |
-| **B: Classificatie** | #8-12 | Voegwoordstarts, fragmentgebruik, tussenzinnen, **alinealengtevariatie** (v2), **tricolon-controle** (v2) |
-| **C: Linguïstisch** | #13-18 | 130+ zinswending blacklist, lexicale diversiteit, leesbaarheidsvariantie, syntactische variëteit, **retorische Q&A-detectie** (v2), **AI-openingsdetectie** (v2) |
-| **D: Watermerk** | #19-20 | Digitale watermerkverwijdering, metadata-hygiëne |
-| **E: Scoring** | #21-25 | Betrouwbaarheidsscore-targeting, zinsniveau-zuiverheid, plagiaat, humanizer-weerstand, taal-authenticiteit |
-| **F: Bias** | #26-28 | Niet-moedertaalbias-exploitatie, domeinspecifieke patronen, lengte-optimalisatie |
-| **G: Adversarieel** | #29-31 | Patroondiversiteit, vertaalbestendig, gemengd-auteursconsistentie |
-| **H: Infrastructuur** | #32-34 | Multi-detectorvalidatie, platte tekst-normalisatie, platformnative opmaak |
-| **I: Evaluatie** | #35-37 | Derde-partij benchmarking, FPR-exploitatie, AI-geassisteerd vs. AI-gegenereerd |
-| **J: Governance** | #38-40 | Openbaarmakingscompliance, audittrail, herkomstbewijs-constructie |
+Elk concept doorloopt 40 controles. 20 worden in de tekst gemeten; de rest zijn herinneringen die niet meetellen. Een concept slaagt zonder harde fouten en met hoogstens 3 lichte fouten. De volledige lijst staat in [de wiki](docs/wiki/03-the-40-checks-explained.md) (Engels).
 
 ---
 

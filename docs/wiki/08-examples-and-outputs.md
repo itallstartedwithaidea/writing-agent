@@ -1,32 +1,19 @@
 # 08 — Examples & Outputs
 
-## Before/After Comparisons
+The `examples/outputs/` directory has unedited drafts from version 3.0, each with the facts it was given:
 
-See the `examples/outputs/` directory for full before/after examples:
+- [Blog post](../../examples/outputs/blog-post-before-after.md), with what version 2 made up from the same facts
+- [LinkedIn post](../../examples/outputs/linkedin-post-before-after.md)
+- [Reddit comment and email](../../examples/outputs/reddit-and-email-before-after.md), with a mistake we left in
 
-- `linkedin-post-before-after.md` — LinkedIn thought leadership
-- `blog-post-before-after.md` — Technical blog post
-- `reddit-comment-before-after.md` — Reddit response
-- `email-before-after.md` — Professional email
-- `whitepaper-before-after.md` — White paper excerpt
+The earlier examples were removed. They showed client results and detector scores that had no source.
 
-## What Changes Between "Before" and "After"
-
-The key transformations Ghost Protocol applies:
-
-1. **Kills AI phrases** — Every blacklisted phrase is replaced
-2. **Injects burstiness** — Sentence lengths go from uniform to varied (StdDev 4 → 10+)
-3. **Raises perplexity** — Predictable words replaced with domain-specific, unexpected choices
-4. **Adds personal voice** — First person, specific metrics, opinions, tonal shifts
-5. **Breaks patterns** — No two sentences start the same way, parallel structure broken
-6. **Domain specificity** — Technical jargon, named campaigns, real numbers
-
-## Running Your Own Benchmarks
+## Score Your Own Writing
 
 ```bash
-# Benchmark a single file
+# One file
 ghost benchmark --file my-article.md
 
-# Benchmark a directory
+# A folder
 ghost benchmark --dir ./content/
 ```

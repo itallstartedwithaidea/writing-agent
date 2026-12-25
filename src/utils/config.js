@@ -69,13 +69,6 @@ export function loadVoiceProfile(name) {
         domainTerms: [],
         signaturePhrases: [],
         avoid: []
-      },
-      structuralHabits: {
-        startsWithConjunctions: true,
-        usesFragments: true,
-        parentheticalAsides: 'occasional',
-        averageSentenceLength: 16,
-        sentenceLengthStdev: 9
       }
     };
   }
@@ -89,8 +82,7 @@ export function loadVoiceProfile(name) {
       domainTerms: profile.vocabulary?.domain_terms || profile.vocabulary?.domainTerms || [],
       signaturePhrases: profile.vocabulary?.signature_phrases || profile.vocabulary?.signaturePhrases || [],
       avoid: profile.vocabulary?.avoid || []
-    },
-    structuralHabits: profile.structural_habits || profile.structuralHabits || {}
+    }
   };
 }
 

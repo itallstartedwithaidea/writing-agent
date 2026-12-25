@@ -2,35 +2,32 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Write in your own voice with AI, then check the draft for the patterns that make writing sound generated.**
+**Write in your own voice with AI, then compare the draft with thousands of published books and news articles.**
 *CLI tool and multi-agent framework, built on the Ghost Protocol method*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Writing Agent is an open-source CLI that drafts blog posts, LinkedIn posts, emails and other content from a voice profile you control, then runs a 40-point check on the draft. The check flags what readers notice in AI writing: stock phrases, lists of three, uniform paragraphs, tidy conclusions, hedging and em-dash habits. You get a report and a cleaner draft to edit.
+Writing Agent is an open-source CLI that drafts blog posts, LinkedIn posts, emails and other content from a voice profile you control and facts you supply. Then it runs 40 checks on the draft. They look at choppy sentences, stock phrases, repeated openings, runs of threes and the leftovers chatbots leave behind. You get a report and a cleaner draft to edit.
 
-The rules come from published research on how AI text is detected and from a read of 40+ articles by working journalists at outlets like Harvard Business Review, ESPN, CNN, the Wall Street Journal, Search Engine Land and Search Engine Journal.
+The normal ranges were set and tested on samples of 2,092 public-domain books, magazines and newspaper works and 4,088 Wikinews articles. The [craft library page](docs/wiki/11-craft-library.md) shows the sources, the method and the limits.
 
 **What it does not promise.** No tool can guarantee a detector score, and detectors change often. Writing Agent is meant to make drafts better and more specific to you. Disclose AI help wherever a school, publisher or platform asks you to.
 
+### What's New in v3.0 (December 2026)
+
+- **Measured against real writing.** The old checks failed 98% of the published book samples we ran and every one of the 88 news articles. The ranges now come from published work. On samples kept out of the tuning, 96% of book samples and 98% of news articles pass.
+- **No made-up stories.** Version 2 asked for a personal anecdote and a metric in every blog post, so it invented them. Now a draft uses only what you put in `--context`. If it needs something you didn't give it, it leaves an `[ADD: ...]` note.
+- **Craft notes.** 15 writing moves, each with a short example from an author like Frederick Douglass, Ida B. Wells or Nellie Bly and a link to the book. Run `ghost craft` to read them.
+- **Choppy rhythm is a hard fail.** Short sentence after short sentence is the clearest habit we found in our own AI drafts.
+- **Voice before rules.** Your voice profile wins over any craft note, and sample profiles no longer carry catchphrases.
+
 ### What's New in v2.2 (December 2026)
 
-- **Honest scoring.** 12 checks that always passed are now reminders and don't count. The score is out of the 28 checks that actually measure your text.
-- **Plain check names.** Names about beating detectors are gone. Each check is named for what it looks at.
+- **Honest scoring.** Checks a script can't really measure are reminders and don't count toward the score.
 - **CI and git hooks.** `ghost check` reads files or a pipe, `--strict` sets the exit code, and there's a GitHub Action.
-- **Your field's terms.** Check #25 used to require Google Ads jargon. Now you list your own terms in `qa.domain_terms`.
-
-### What's New in v2.0 (March 2026)
-
-- **Journalism-Informed Intelligence** — Analyzed 40+ articles from HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ to extract authentic human writing patterns
-- **130 Phrase Blacklist** — Expanded from 100 to 130 banned AI-sounding phrases including word variants
-- **Post-Processing Engine** — `humanizeContent()` programmatically strips AI conclusion patterns, compound adjectives, hedging pairs, and uniform paragraph structures
-- **8-Pattern AI Detection** — New detection signals: AI-style openings, catchphrases, rhetorical Q+A, tricolons, uniform paragraphs, AI conclusions, em-dash overuse
-- **Strengthened QA Checks** — Paragraph length variance, tricolon detection, rhetorical Q+A detection, AI opening sentence detection
-- **No More Signature Phrases** — Voice profiles no longer have "catchphrases" that get overused
-- **Anti-Pattern Rules** — Explicit rules against essay structure, sports analogy threading, lists of three, thesis-conclusion patterns
+- **Your field's terms.** List your own terms in `qa.domain_terms`.
 
 ---
 
@@ -56,12 +53,12 @@ The rules come from published research on how AI text is detected and from a rea
 
 ## How It Works
 
-Ghost Protocol v2 operates on four core laws:
+The Ghost Protocol method has four rules:
 
-1. **Journalism-Informed Patterns** — Every piece follows writing patterns extracted from real HBR, ESPN, CNN, WSJ, and SEL articles. Real writers start with a scene or fact, use metaphors once and abandon them, vary paragraph length wildly, and end on specifics — not summaries.
-2. **No AI Costume** — Instead of adding "personality" through catchphrases, the system removes AI-sounding patterns programmatically. 130 blacklisted phrases, 8 structural AI-pattern detectors, and a post-processing engine that strips corporate filler.
-3. **Voice Without Catchphrases** — Voice profiles define structural habits (sentence length distribution, paragraph patterns, conjunction usage), not signature phrases. Real writers don't have catchphrases.
-4. **Invisible Architecture** — Detection evasion is baked into generation AND post-processing. The writing passes because of HOW it's constructed at every level.
+1. **Your facts only.** The draft uses what you give it. It never makes up a client, a story, a number or a quote.
+2. **Your voice first.** The voice profile says how you think and talk. Nothing else overrides it.
+3. **Learn the move, not the words.** The craft notes teach what good writers do. The draft doesn't copy their sentences or their old-fashioned style.
+4. **Check against real writing.** A range is only used if published books and news stories pass it.
 
 ### The 5-Stage Pipeline
 
@@ -72,8 +69,8 @@ Ghost Protocol v2 operates on four core laws:
 │                                                                     │
 │  ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──┐ │
 │  │ STAGE 1  │──▶│ STAGE 2  │──▶│ STAGE 3  │──▶│ STAGE 4  │──▶│5 │ │
-│  │ Profile  │   │ Pattern  │   │  40-Pt   │   │ Platform │   │  │ │
-│  │ Intake   │   │ Inject   │   │   QA     │   │ Adapt    │   │  │ │
+│  │ Profile  │   │  Write   │   │    40    │   │ Platform │   │  │ │
+│  │ Intake   │   │  Draft   │   │  Checks  │   │ Adapt    │   │  │ │
 │  └──────────┘   └──────────┘   └────┬─────┘   └──────────┘   └──┘ │
 │                                     │                               │
 │                              FAIL? ◀┘                               │
@@ -99,15 +96,17 @@ writing-agent/
 │   ├── benchmark.js            # Scores files with the QA system
 │   ├── agents/
 │   │   ├── profile-agent.js    # Stage 1: Content profiling & voice loading
-│   │   ├── writer-agent.js     # Stage 2: Human pattern injection engine
-│   │   ├── qa-agent.js         # Stage 3: 40-point QA scoring
+│   │   ├── writer-agent.js     # Stage 2: First draft and revisions
+│   │   ├── qa-agent.js         # Stage 3: Runs the 40 checks
 │   │   ├── adapter-agent.js    # Stage 4: Platform adaptation
-│   │   └── polish-agent.js     # Stage 5: Final human pass simulation
+│   │   └── polish-agent.js     # Stage 5: Cleans spacing and hidden characters
 │   ├── checks/
 │   │   └── index.js            # All 40 checks and the runner
 │   ├── templates/
 │   │   └── content-types.js    # The 12 content types
 │   └── utils/
+│       ├── craft-stats.js      # Rhythm, word and structure measurements
+│       ├── craft-notes.js      # Picks craft notes for a content type
 │       ├── config.js           # Loads default.yaml, local.yaml and env vars
 │       ├── detector-api.js     # Multi-detector API client
 │       ├── docx-export.js      # Word (.docx) output
@@ -116,10 +115,13 @@ writing-agent/
 │       ├── sentence-tools.js   # Sentence splitting, length analysis
 │       └── text-analysis.js    # Perplexity, burstiness, entropy calculations
 ├── config/
+│   ├── craft-baseline.json     # Ranges measured from published writing
+│   ├── craft-notes.yaml        # 15 writing moves with sources
 │   ├── default.yaml            # Default configuration
 │   └── voice-profiles.yaml     # Voice profile definitions
-├── docs/wiki/                  # Full documentation (10 pages)
+├── docs/wiki/                  # Full documentation (11 pages)
 ├── examples/outputs/           # Before/after examples
+├── scripts/build-baseline.js   # Measures a new baseline from your own samples
 ├── scripts/benchmark.js        # Same as `ghost benchmark`
 └── tests/
 ```
@@ -134,13 +136,13 @@ Ghost Protocol uses a **5-agent pipeline** where each agent has a specific respo
 │                                                                 │
 │  ┌─────────────────┐                                           │
 │  │  PROFILE AGENT   │  Classifies content type, loads voice    │
-│  │  (Simba-class)   │  profile, sets perplexity/burstiness     │
-│  └────────┬────────┘  targets, identifies platform constraints │
+│  │  (Simba-class)   profile, picks craft notes and           │
+│  └────────┬────────┘  platform rules                           │
 │           │                                                     │
 │  ┌────────▼────────┐                                           │
-│  │  WRITER AGENT    │  Generates content with human pattern    │
-│  │  (Nemo-class)    │  injection at structural, sentence,      │
-│  └────────┬────────┘  and word levels                          │
+│  │  WRITER AGENT    │  Writes from your facts and voice,       │
+│  │  (Nemo-class)    │  then revises whatever the checks        │
+│  └────────┬────────┘  caught, without adding facts             │
 │           │                                                     │
 │  ┌────────▼────────┐      ┌─────────────┐                     │
 │  │   QA AGENT       │─────▶│  REVISION   │                     │
@@ -153,8 +155,8 @@ Ghost Protocol uses a **5-agent pipeline** where each agent has a specific respo
 │  └────────┬────────┘                                           │
 │           │                                                     │
 │  ┌────────▼────────┐                                           │
-│  │  POLISH AGENT    │  Final human pass simulation —           │
-│  │  (Mowgli-class)  │  2-3 small "random" edits               │
+│  │  POLISH AGENT    │  Cleans spacing and strips               │
+│  │  (Mowgli-class)  │  hidden characters                       │
 │  └─────────────────┘                                           │
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
@@ -212,8 +214,8 @@ Ghost Protocol uses a **5-agent pipeline** where each agent has a specific respo
 | `advertising-hub` | Writing Agent registers as a content agent alongside existing 25+ agents | Content creation within the ad management workflow |
 | `google-ads-mcp` | Writing Agent pulls campaign performance data via MCP tools | Real metrics and case study data for authentic content |
 | `ContextOS` | Voice profiles, session memory, and content history stored in ContextOS | Persistent voice calibration across sessions |
-| `intel-harvester` | Competitor content intelligence feeds into topic discovery | Original angles that don't exist in AI training data |
-| `google-ads-audit-engine` | Audit findings become proof points in content | Specific, verifiable data that detectors can't flag |
+| `intel-harvester` | Competitor content intelligence feeds into topic discovery | Topics and angles for you to check |
+| `google-ads-audit-engine` | Audit findings become proof points in content | Specific figures you can verify |
 
 ---
 
@@ -285,7 +287,7 @@ ghost write --type blog --topic "The ROAS trap: why your client thinks they're w
 ### Write a Reddit Comment
 
 ```bash
-ghost write --type reddit-comment --context "Someone asked: What's the biggest Google Ads mistake you see?" --tone casual
+ghost write --type reddit-comment --topic "The first setting I'd check" --context "Someone asked: What's the biggest Google Ads mistake you see?" --tone casual
 ```
 
 ### Write an Email
@@ -294,12 +296,11 @@ ghost write --type reddit-comment --context "Someone asked: What's the biggest G
 ghost write --type email --topic "Q1 performance summary and recommended budget reallocation"
 ```
 
-### Run Detection QA on Existing Text
+### Check Existing Text
 
 ```bash
 ghost check --file my-article.md
 ghost check --text "paste your text here"
-ghost check --file my-article.md
 ```
 
 ### Export to Different Formats
@@ -327,7 +328,9 @@ Options:
                          whitepaper, email, instagram, facebook, twitter,
                          website, reply
   --topic <topic>        Topic or brief for the content
-  --context <context>    Additional context (parent post for replies, etc.)
+  --context <context>    Your facts, numbers, sources and stories, or the post you're replying to.
+                         The draft uses nothing it isn't given.
+  --context-file <path>  Read the context from a text file
   --tone <tone>          Override voice tone (casual, professional, technical, persuasive)
   --length <words>       Target word count (default varies by type)
   --voice <profile>      Voice profile to use (default: "john-williams")
@@ -341,7 +344,7 @@ Options:
 
 ### `ghost check`
 
-Check existing text for AI writing patterns.
+Check any text against published writing.
 
 ```
 Usage: ghost check [options] [files...]
@@ -369,6 +372,15 @@ Usage: ghost benchmark [options]
 Options:
   --file <path>          Content file to benchmark
   --dir <path>           Directory of files to benchmark
+```
+
+### `ghost craft`
+
+Show the 15 writing moves with their examples and sources. Add a content type to see the five used for it.
+
+```
+ghost craft
+ghost craft email
 ```
 
 ### `ghost profile`
@@ -402,27 +414,36 @@ Commands:
 | Website Copy | `website` | Conversion-focused, clear, benefit-led | 500 words |
 | Reply/Response | `reply` | Context-matched, value-adding | 100 words |
 
-Each content type has a dedicated playbook in `docs/wiki/04-content-type-playbooks.md` with voice targets, structure templates, and perplexity/burstiness calibration.
+Each content type has a dedicated playbook in `docs/wiki/04-content-type-playbooks.md` with the voice, structure and rules for it.
 
 ---
 
 ## The 40-Point QA System
 
-Every draft runs through 40 checks. **28 are measured** from the text itself. The other 12 are reminders, like running a plagiarism scan or disclosing AI help, because no script can check them honestly. Reminders show as `i` and never count toward the score.
+Every draft runs through 40 checks. **@@M@@ are measured** from the text itself. The others are reminders, like checking a source or disclosing AI help, because no script can check them honestly. Reminders show as `i` and never count toward the score.
 
-A draft passes with zero hard fails and no more than 3 soft fails (both set in `config/default.yaml`).
+A draft passes with zero hard fails and no more than 3 soft fails (both set in `config/default.yaml`). Rhythm is only measured on text of 250 words or more, so a short post is scored on fewer checks.
 
 ### What the measured checks look at
 
-| Area | Checks | What it looks at |
-|------|--------|------------------|
-| **Rhythm** | #1-7, #22 | Sentence length variety, word predictability, paragraph variety |
-| **Structure** | #8-10 | Generic structure, natural sentence starts (And, But, So), fragments, overall mix |
-| **Model habits** | #11-12, #17 | Catchphrases common to specific models, and 130 stock AI phrases |
-| **Word choice** | #13-16, #24, #36 | Vocabulary range, readability variety, syntax, stiff thesaurus words |
-| **Voice** | #18, #25, #37 | Opinions, your field's terms (set `qa.domain_terms`), first-person voice |
-| **Hygiene** | #20, #33 | Invisible Unicode characters and odd whitespace |
-| **Length and consistency** | #21, #26, #28, #31 | Running score, sentence depth, enough length, consistent voice |
+| Area | What it looks at |
+|------|------------------|
+| **Rhythm** | Choppy sentences, sentence and paragraph variety, runs of the same length |
+| **Repetition** | Several sentences in a row that open the same way, runs of threes |
+| **Stock language** | 130 stock phrases, overused words, stiff thesaurus words |
+| **Chatbot leftovers** | "As an AI", "I hope this helps", mirrored "it's not X, it's Y" lines |
+| **Your field** | The terms you list in `qa.domain_terms` |
+| **Hygiene** | Hidden characters and odd spacing |
+
+### How the checks score published writing
+
+| Text (kept out of the tuning) | Pass |
+|---|---|
+| News articles | 98% (2,033 of 2,074) |
+| Book, magazine and newspaper samples | 96% (975 of 1,016) |
+| Our own older AI-assisted blog drafts | 69% (59 of 86) |
+
+Only 37 of those 86 drafts were long enough to measure rhythm, and 24 of the 37 were choppy. Passing doesn't mean a draft is good, true or written by a person. It means the draft doesn't have the habits these checks look for.
 
 No check can promise a result from any AI detector. They change often, and research shows they misread writing by non-native English speakers. Use the score to improve a draft, not as proof of who wrote it.
 
@@ -441,7 +462,7 @@ As a GitHub Action:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: itallstartedwithaidea/writing-agent@v2.2.0
+- uses: itallstartedwithaidea/writing-agent@v3.0.0
   with:
     files: "docs/**/*.md README.md"
     strict: "true"
@@ -478,32 +499,28 @@ ghost write --type instagram --topic "..."
 
 ## Voice Profiles
 
-Voice profiles define HOW the agent writes. They're stored in `config/voice-profiles.yaml`.
+A voice profile says how you think and talk. Profiles are stored in `config/voice-profiles.yaml`.
 
 ### Default Profile: John Williams
 
 ```yaml
 john-williams:
   name: "John Williams"
-  background: "15+ year paid media veteran, Google Ads specialist, football coach"
+  background: "Works in paid media and runs an agency. Has spent more than 15 years on Google Ads, and has published in Search Engine Land and PPC Hero."
   tone_anchors:
-    - direct and opinionated
-    - speaks from specific experience
-    - uses coaching/football analogies
-    - comfortable with profanity when it fits
-    - mixes technical depth with accessibility
+    - "Talks to one person who runs a business or an ad account, and starts with their situation"
+    - "Goes back to the customer before the number, then asks what happened afterward. Did they buy? Did anybody call them back?"
+    - "Explains why something matters before giving the step"
+    - "Gives advice as advice: I'd check this first, because..."
+    - "Takes a position, gives the other side its fair point and says when not to do it"
+    - "Says so when he isn't sure or got something wrong"
+    - "Connects one thought to the next in natural paragraphs. Uses contractions and everyday words like somebody and folks"
+    - "Keeps an offer an offer. I can isn't I will"
   vocabulary:
-    domain_terms: ["ROAS", "PMax", "SQOS", "brand vs non-brand", "impression share"]
-    signature_phrases: ["here's the thing", "I've seen this blow up at"]
-    avoid: ["synergy", "leverage", "holistic", "paradigm"]
-  structural_habits:
-    starts_with_conjunctions: true
-    uses_fragments: true
-    parenthetical_asides: frequent
-    average_sentence_length: 16
-    sentence_length_stdev: 9
-  perplexity_target: 30-45
-  burstiness_target: "high"
+    # Used when the topic calls for them. Nobody needs all of these in one post.
+    domain_terms: ["Performance Max", "impression share", "search terms", "conversion tracking", "target CPA", "ROAS", "Smart Bidding", "GA4"]
+    signature_phrases: []
+    avoid: ["synergy", "leverage", "holistic", "paradigm", "delve", "streamline", "game-changer", "robust", "seamlessly", "here's the thing"]
 ```
 
 ### Creating Custom Profiles
@@ -518,7 +535,7 @@ Add an entry to `config/voice-profiles.yaml`, using `john-williams` as the templ
 
 ```yaml
 # Ghost Protocol Configuration
-version: "2.0.0"
+version: "3.0.0"
 
 # LLM Provider
 llm:
@@ -571,18 +588,19 @@ The full wiki is in `docs/wiki/`:
 |------|----------|
 | [01 - Getting Started](docs/wiki/01-getting-started.md) | Installation, first run, basic configuration |
 | [02 - Architecture Deep Dive](docs/wiki/02-architecture-deep-dive.md) | 5-stage pipeline, agent roles, data flow |
-| [03 - The 40 Checks Explained](docs/wiki/03-the-40-checks-explained.md) | Every check with detection vector, counter-move, and code |
-| [04 - Content Type Playbooks](docs/wiki/04-content-type-playbooks.md) | Per-type voice, structure, and calibration targets |
+| [03 - The 40 Checks Explained](docs/wiki/03-the-40-checks-explained.md) | Every check, and what to do if it fails |
+| [04 - Content Type Playbooks](docs/wiki/04-content-type-playbooks.md) | Voice, structure and rules for each type |
 | [05 - Voice Profiles](docs/wiki/05-voice-profiles.md) | Creating, importing, and tuning voice profiles |
 | [06 - Platform Adapters](docs/wiki/06-platform-adapters.md) | Word, HTML and social formatting |
 | [07 - Integration Guide](docs/wiki/07-integration-guide.md) | Connecting to advertising-hub, ContextOS, MCP servers |
-| [08 - Examples & Outputs](docs/wiki/08-examples-and-outputs.md) | Before/after for every content type with detector scores |
+| [08 - Examples & Outputs](docs/wiki/08-examples-and-outputs.md) | Real drafts with the facts they were given |
 | [09 - Research & Citations](docs/wiki/09-research-and-citations.md) | All 50+ sources with full academic citations |
-| [10 - Troubleshooting](docs/wiki/10-troubleshooting.md) | Common issues, detector updates, calibration |
+| [10 - Troubleshooting](docs/wiki/10-troubleshooting.md) | Common issues and fixes |
+| [11 - The Craft Library](docs/wiki/11-craft-library.md) | The books and news behind the ranges, results and limits |
 
 ### Example Outputs
 
-The `examples/outputs/` directory contains before/after examples:
+The `examples/outputs/` directory contains drafts from this version, with the facts each one was given:
 
 ```
 examples/outputs/
@@ -595,7 +613,7 @@ examples/outputs/
 
 ## Journalism Research (v2.0)
 
-Ghost Protocol v2 is informed by analysis of 40+ real articles from major publications. Key findings that shaped the v2 engine:
+Version 2 came from reading 40+ articles by hand. The notes below are still useful for ideas, but they're one reader's notes. Since v3.0 the checks use the measured ranges instead.
 
 ### What Real Writers Do (That AI Doesn't)
 
@@ -674,7 +692,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines. Key areas where contribut
 
 - **New platform adapters** (TikTok, Discord, Slack, etc.)
 - **Voice profile templates** for different industries
-- **Additional QA checks** as new detection methods emerge
+- **Additional checks**, tested against published writing first
 - **Detector API integrations** for new detection tools
 - **Language support** beyond English
 - **Benchmark datasets** for testing

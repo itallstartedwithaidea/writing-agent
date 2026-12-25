@@ -1,6 +1,6 @@
 # 09 — Research & Citations
 
-Ghost Protocol is built on reverse-engineered intelligence from 50+ academic papers, commercial tool documentation, and industry analysis. This page provides full citations for every source.
+These are the detection papers and tool documents behind versions 1 and 2. Since v3.0 the checks use ranges measured from published writing instead ([11 — The Craft Library](11-craft-library.md)), so the check numbers and names below refer to the older versions.
 
 ---
 

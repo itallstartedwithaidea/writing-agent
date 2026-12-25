@@ -1,106 +1,55 @@
-# Example: Blog Post — Before & After
+# Example: Blog Post
 
-## Topic: "The ROAS Trap: Why Your Client Thinks They're Winning While Actually Losing"
+These are unedited drafts from version 3.0, with the facts they were given. The account is a made-up example.
 
----
+## The facts it was given
 
-## ❌ BEFORE (Raw AI Output)
+```
+Reader: owner of a small home service company spending about $3,000 a month on Google Ads.
+Facts: The account counts phone calls as conversions after 10 seconds. The report showed 62 conversions last month. The owner's call log shows 41 of those calls lasted under 30 seconds. The office booked 9 jobs. Google Ads lets you set the minimum call length for a call conversion.
+Point: Fix what counts as a conversion before raising the budget. A longer minimum isn't right for every business, because some real calls are short.
+```
 
-### Understanding the ROAS Trap in Digital Advertising
+## What version 2 did with the same facts
 
-In today's competitive digital advertising landscape, Return on Ad Spend (ROAS) has emerged as one of the most widely used metrics for evaluating campaign performance. However, it's important to note that this metric can be misleading when used in isolation.
+It wrote a lively post and made things up to do it. None of this was in the facts:
 
-Furthermore, many advertisers and agencies rely heavily on ROAS as their primary success metric, often overlooking the broader implications of this approach. The reality is that a high ROAS figure doesn't necessarily translate to genuine business growth or profitability.
+- "An owner got burned by junk calls, slammed the threshold way up, and a month later wondered where all his emergency volume went."
+- "That's a 35-second call and a $900 job."
+- A story about coaching football practice, told in the first person.
 
-#### The Problem with ROAS as a Standalone Metric
+It passed the old checks, because the old checks asked for anecdotes and numbers. Sentences averaged 10.4 words.
 
-When we delve into the data, we find that ROAS often paints an incomplete picture. For instance, branded search campaigns typically report exceptionally high ROAS figures, which can skew overall account performance metrics. Moreover, this creates a false sense of optimization success that masks underperforming non-brand campaigns.
+## What version 3 wrote
 
-#### Moving Towards a More Holistic Approach
+Sentences average 14.2 words, all 20 measured checks pass, and the last line asks for the one thing the writer still needs to find out.
 
-To truly leverage the power of digital advertising, marketers should consider adopting a more comprehensive framework that encompasses incrementality testing, customer lifetime value analysis, and proper attribution modeling. By embracing this holistic approach, organizations can unlock the true potential of their advertising investments.
-
-In conclusion, while ROAS remains a valuable metric, it should be used as part of a broader analytical framework rather than as a standalone measure of success.
-
-**QA Score: 6/40 — HARD FAIL**
-- GPTZero: 97% AI
-- 18 blacklisted phrases
-- Burstiness StdDev: 3.8
-- Zero first-person usage
-- Zero specific metrics
-
----
-
-## ✅ AFTER (Ghost Protocol Output)
-
-# The ROAS Trap
-
-I had a call last Tuesday that I can't stop thinking about.
-
-Client-side marketing director, Fortune 500. Smart person. She pulled up the dashboard, pointed at a 14x ROAS on their Performance Max campaign, and said — and I'm paraphrasing — "This is the best our Google Ads have ever performed."
-
-She was wrong. And the worst part? Every metric on that dashboard agreed with her.
-
-## The Number That Lies To Your Face
-
-ROAS is the most dangerous metric in paid media. Not because it's inaccurate — the math is correct. But because it answers a question nobody should be asking: "How much revenue did my ads touch?"
-
-The question that actually matters: "How much revenue did my ads CREATE that wouldn't have happened otherwise?"
-
-Those are wildly different questions. And the gap between them is where millions of dollars disappear.
-
-Here's what I found when I dug into her account. That 14x ROAS? Roughly 73% of the converting traffic was branded. People searching for the company by name. They were already customers. They were already coming back. The PMax campaign just intercepted them on the way to the front door and charged the client $6.20 per click for the privilege.
-
-The actual non-brand ROAS — the campaigns finding net-new customers? 1.8x. Below break-even when you factor in product costs and fulfillment.
-
-## Why This Keeps Happening
-
-I've audited north of 200 accounts over the past three years. The pattern repeats with almost mechanical consistency:
-
-Brand campaigns eat 50-70% of budget. They report incredible ROAS. Non-brand campaigns — the ones doing the actual growth work — get starved. The aggregate numbers look great. The business stalls.
-
-It's the advertising equivalent of grading a football team's defense only on plays where the offense turns the ball over on their own 10-yard line. Sure, you'll look dominant. But you're not actually stopping anyone.
-
-## The Fix Nobody Wants To Hear
-
-Throttle branded spend. I know. It feels like turning off the money printer. Every instinct says don't touch it.
-
-But when I throttled branded spend by 35% on that Fortune 500 account and redistributed to non-brand prospecting and upper-funnel campaigns, here's what happened over 90 days:
-
-- Total conversions: **up 11%**
-- New customer acquisition: **up 34%**  
-- Cost per new customer: **down 22%**
-- Reported ROAS: **"worse"** (dropped from 14x to 6.2x)
-
-The ROAS number got uglier. The actual business results got dramatically better. And that's the trap — you have to be willing to make the dashboard look worse to make the business perform better.
-
-How many of your clients would let you do that?
-
-**QA Score: 38/40 — PASS**
-- GPTZero: 9% AI ✅
-- Pangram: 6% AI ✅
-- 0 blacklisted phrases ✅
-- Sentence length StdDev: 10.3 (excellent)
-- Sentence range: 2 words ("She was wrong.") to 42 words
-- First person: throughout
-- Specific metrics: "14x ROAS," "73%," "$6.20," "1.8x," "200 accounts," "35%," "11%," "34%," "22%"
-- Tonal shifts: reflective → analytical → frustrated → coaching analogy → data-driven → provocative close
-- Football analogy: defensive grading metaphor
-- Contrarian opinion: "ROAS is the most dangerous metric"
-
----
-
-## Detection Scores Comparison
-
-| Metric | Before | After |
-|--------|--------|-------|
-| GPTZero | 97% | 9% |
-| Pangram | 93% | 6% |
-| Blacklisted phrases | 18 | 0 |
-| Sentence length StdDev | 3.8 | 10.3 |
-| Type-Token Ratio | 0.37 | 0.61 |
-| Specific numbers | 0 | 9 |
-| Personal anecdotes | 0 | 2 |
-| Rhetorical questions | 0 | 2 |
-| Tonal shifts | 0 | 4 |
-| Coaching metaphors | 0 | 1 |
+> Last month your Google Ads report showed 62 conversions on about $3,000 in spend, which sounds like a healthy account. Then you opened your own call log and found that 41 of those calls lasted under 30 seconds, and your office booked 9 jobs. Those two pictures don't match, and I'd sort out why before you spend another dollar.
+>
+> The reason is that your account counts a phone call as a conversion once it passes 10 seconds. Ten seconds is barely a greeting. Somebody can dial, hear "Thanks for calling," realize they wanted a different company, and hang up, and Google records a conversion. So the report is measuring something closer to "phone rang" than "a customer wanted work done."
+>
+> I'd start with the customer, not the number. Of those 41 short calls, what happened afterward? I can't tell you from here, and the log may not either. Some may be people who got voicemail, or wanted something you don't do, or hung up after hearing a price. Some may be perfectly good calls that ended quickly. Until you know, the 62 isn't telling you much.
+>
+> It matters beyond the report, too. If you use Smart Bidding or a target CPA, Google learns from whatever you tell it counts. If a 12-second hang-up is a win, it will go looking for more people who make 12-second calls. Raising the budget in that situation mostly buys more of the same.
+>
+> On rough math, 62 conversions on about $3,000 is around $48 each. Nine booked jobs on the same spend is around $333 each, if all nine came from ad calls, which is worth confirming. Only one of those numbers tells you whether the ads pay for themselves, and it's the second.
+>
+> **The fix is a setting**
+>
+> Google Ads lets you set the minimum call length for a call conversion. Raising it means a call only counts if it lasts at least that long. I wouldn't guess at the number. I'd pull the calls that turned into booked jobs, see how long they ran, and set the minimum below most of them. Your 9 booked jobs are a small sample, so treat whatever you land on as a starting point and look at it again after a month or two.
+>
+> **When a longer minimum is the wrong move**
+>
+> Some real calls are short. Say you run a service where customers often call just to confirm a time or give an address and a gate code. A strict minimum could throw out calls that matter, and your report would swing the other way and undercount. If most of your booked jobs start with a quick call, set the minimum lower and add another check, like whether the office booked the job.
+>
+> That second check is the stronger fix in any case. Call length is only a stand-in for "somebody who actually wanted work done." Counting booked jobs is closer to the truth, though it takes more effort to set up. If you can't do that yet, a better call-length minimum is still a clear improvement over 10 seconds.
+>
+> **What I'd do this week**
+>
+> 1. Look at your call log for last month and note how long the booked-job calls ran.
+> 2. Change the minimum call length on your call conversion to something that fits those calls.
+> 3. Hold the budget where it is for a month and watch how conversions compare with jobs your office actually books.
+>
+> If the two numbers move closer together, you can trust the report enough to decide whether more budget makes sense. If they still don't, the problem is somewhere else, and more money would only hide it.
+>
+> [ADD: what the booked-job calls' lengths turned out to be, if you check]

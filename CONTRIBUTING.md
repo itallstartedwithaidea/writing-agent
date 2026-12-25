@@ -1,11 +1,11 @@
 # Contributing to Writing Agent
 
-First off — thanks for considering contributing. This project exists because the AI detection space moves fast and no single person can keep up with every new model, detector update, and evasion technique. Contributions make this tool better for everyone.
+First off — thanks for considering contributing. This project helps people write better drafts in their own voice, and other people's ears make it better.
 
 ## How to Contribute
 
 ### Reporting Issues
-- **Detection bypass failures**: If Ghost Protocol output gets flagged by a specific detector, open an issue with the content type, detector name, and score. This is the most valuable feedback.
+- **Made-up facts**: If a draft says something you didn't give it, open an issue with the command and the sentence. This is the most valuable feedback.
 - **False QA results**: If a QA check passes when it shouldn't (or fails when it shouldn't), report it with the text sample.
 - **Bug reports**: Standard issue template — steps to reproduce, expected vs actual behavior.
 
@@ -59,7 +59,7 @@ Format: `type(scope): description`
 Examples:
 ```
 feat(adapter): add TikTok caption formatter
-fix(qa): adjust burstiness threshold for short-form content
+fix(qa): skip rhythm checks on short posts
 docs(wiki): add voice profile creation tutorial
 test(checks): add unit tests for phrase blacklist
 ```

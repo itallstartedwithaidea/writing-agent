@@ -2,28 +2,26 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Écrivez avec l'IA dans votre propre voix, puis vérifiez le brouillon pour repérer les tournures qui sonnent générées.**
+**Écrivez avec l'IA dans votre propre voix, puis comparez le brouillon à des milliers de livres et d'articles publiés.**
 *Propulsé par la méthodologie Ghost Protocol*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **Le meilleur contenu généré par IA est celui que personne ne sait être généré par IA. Non pas parce qu'il trompe — mais parce qu'il est vraiment bon.**
+> Cette page résume la version 3.0. La documentation complète et à jour est en [anglais](README.md).
 
-Writing Agent est un outil CLI open-source et un framework multi-agents qui produit une écriture de qualité humaine calibrée pour passer les systèmes de détection IA. Construit sur du renseignement rétro-ingéniéré à partir de plus de 50 articles académiques, documentations de détecteurs commerciaux, études de benchmarking de détection, et **analyse journalistique réelle de plus de 40 articles de Harvard Business Review, ESPN, CNN, Wall Street Journal, Yahoo Finance, Search Engine Land et Search Engine Journal**.
+Writing Agent est un outil CLI open source. Il rédige des articles, des posts, des e-mails et d'autres textes à partir d'un profil de voix que vous contrôlez et des faits que vous fournissez. Il effectue ensuite 40 vérifications : phrases hachées, formules toutes faites, débuts répétés et autres habitudes.
 
-**Ceci N'EST PAS un outil d'humanisation.** Les humaniseurs prennent du contenu IA médiocre et le maquillent. Writing Agent génère du contenu authentique de qualité humaine à partir de zéro — informé par ce que les détecteurs recherchent exactement, pourquoi, et comment les vrais journalistes écrivent réellement.
+Les plages ont été mesurées sur 2 092 extraits de livres, magazines et journaux du domaine public et 4 088 articles de Wikinews.
 
-### Nouveautés v2.0 (Mars 2026)
+**Ce qu'il ne promet pas.** Il ne cherche pas à contourner les détecteurs d'IA, et aucun outil ne peut garantir leur résultat. Signalez l'aide de l'IA lorsqu'une école, un éditeur ou une plateforme le demande.
 
-- **Intelligence inspirée du journalisme** — Analyse de plus de 40 articles de HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ pour extraire des patterns d'écriture humaine authentiques
-- **Liste noire de 130 phrases** — Élargie de 100 à 130 phrases interdites à consonance IA incluant les variantes
-- **Moteur de post-traitement** — `humanizeContent()` supprime programmatiquement les patterns de conclusion IA, adjectifs composés, paires d'atténuation et structures de paragraphes uniformes
-- **Détection de 8 patterns IA** — Nouveaux signaux : ouvertures IA, phrases toutes faites, Q&R rhétoriques, tricolons, paragraphes uniformes, conclusions IA, abus de tirets
-- **Contrôles QA renforcés** — Variance de longueur de paragraphe, détection de tricolons, détection de Q&R rhétorique, détection de phrases d'ouverture IA
-- **Plus de phrases signatures** — Les profils de voix n'ont plus de « phrases fétiches » surexploitées
-- **Règles anti-patterns** — Règles explicites contre la structure dissertative, le filage d'analogies sportives, les listes de trois, les patterns thèse-conclusion
+### Nouveautés v3.0 (décembre 2026)
+
+- **Pas d'histoires inventées.** Le brouillon n'utilise que ce que vous mettez dans `--context`. S'il manque un fait, il laisse une note `[ADD: ...]`.
+- **Comparé à de vrais textes.** 96 % des extraits de livres et 98 % des articles de presse passent.
+- **Notes d'écriture.** `ghost craft` montre 15 procédés de bons auteurs, avec un exemple et sa source.
 
 ---
 
@@ -49,12 +47,12 @@ Writing Agent est un outil CLI open-source et un framework multi-agents qui prod
 
 ## Comment ça marche
 
-Ghost Protocol v2 fonctionne selon quatre lois fondamentales :
+Ghost Protocol v3 fonctionne selon quatre lois fondamentales :
 
-1. **Patterns inspirés du journalisme** — Chaque contenu suit des patterns d'écriture extraits de vrais articles HBR, ESPN, CNN, WSJ et SEL. Les vrais écrivains commencent par une scène ou un fait, utilisent les métaphores une fois puis les abandonnent, varient considérablement la longueur des paragraphes, et terminent sur des détails — pas des résumés.
-2. **Pas de déguisement IA** — Au lieu d'ajouter de la « personnalité » via des phrases toutes faites, le système supprime les patterns à consonance IA programmatiquement. 130 phrases en liste noire, 8 détecteurs de patterns structurels IA, et un moteur de post-traitement qui élimine le jargon corporate.
-3. **Voix sans phrases fétiches** — Les profils de voix définissent des habitudes structurelles (distribution de longueur de phrases, patterns de paragraphes, usage de conjonctions), pas des phrases signatures. Les vrais écrivains n'ont pas de phrases fétiches.
-4. **Architecture invisible** — L'évasion de détection est intégrée dans la génération ET le post-traitement. L'écriture passe grâce à la façon dont elle est construite à chaque niveau.
+1. N'utiliser que vos faits.
+2. Votre voix d'abord.
+3. Apprendre le procédé, sans copier les mots.
+4. Comparer le brouillon à des textes publiés.
 
 ### Le pipeline en 5 étapes
 
@@ -107,7 +105,7 @@ writing-agent/
 │       ├── normalizer.js       # Unicode/whitespace normalization
 │       ├── phrase-blacklist.js # AI phrase kill list
 │       ├── sentence-tools.js   # Sentence splitting, length analysis
-│       └── text-analysis.js    # Perplexity, burstiness, entropy calculations
+│       └── text-analysis.js    # Text statistics
 ├── config/
 │   ├── default.yaml            # Default configuration
 │   └── voice-profiles.yaml     # Voice profile definitions
@@ -127,7 +125,7 @@ Ghost Protocol utilise un **pipeline de 5 agents** où chaque agent a une respon
 │                                                                 │
 │  ┌─────────────────┐                                           │
 │  │  PROFILE AGENT   │  Classifies content type, loads voice    │
-│  │  (Simba-class)   │  profile, sets perplexity/burstiness     │
+│  │  (Simba-class)   │  profile, picks craft notes and           │
 │  └────────┬────────┘  targets, identifies platform constraints │
 │           │                                                     │
 │  ┌────────▼────────┐                                           │
@@ -382,30 +380,13 @@ Commands:
 | Texte de site web | `website` | Orienté conversion, clair, axé bénéfices | 500 mots |
 | Réponse | `reply` | Adapté au contexte, à valeur ajoutée | 100 mots |
 
-Chaque type de contenu dispose d'un playbook dédié dans `docs/wiki/04-content-type-playbooks.md` avec des cibles de voix, des templates de structure et une calibration perplexité/burstiness.
+Chaque type de contenu dispose d'un playbook dédié dans `docs/wiki/04-content-type-playbooks.md` avec la structure et les règles.
 
 ---
 
 ## Le système QA en 40 points
 
-Chaque contenu passe par 40 vérifications liées à des vecteurs de détection connus. Le contenu doit obtenir un **PASS** sur tous les contrôles stricts et pas plus de 3 échecs souples pour être publié.
-
-### Blocs de vérification
-
-| Bloc | Vérifications | Ce qu'il cible |
-|-------|--------|-----------------|
-| **A : Statistique** | #1-7 | Perplexité, burstiness, distribution de tokens, courbure de log-probabilité, perplexité croisée, nouveauté n-gram, entropie |
-| **B : Classifieur** | #8-12 | Débuts par conjonction, usage de fragments, parenthèses, **variance de longueur de paragraphe** (v2), **contrôle de tricolons** (v2) |
-| **C : Linguistique** | #13-18 | Liste noire de 130 phrases, diversité lexicale, variance de lisibilité, variété syntaxique, **détection de Q&R rhétorique** (v2), **détection d'ouvertures IA** (v2) |
-| **D : Filigrane** | #19-20 | Suppression de filigrane numérique, hygiène des métadonnées |
-| **E : Scoring** | #21-25 | Ciblage de score de confiance, propreté au niveau phrase, plagiat, résistance aux humaniseurs, authenticité linguistique |
-| **F : Biais** | #26-28 | Exploitation de biais non natif, patterns spécifiques au domaine, optimisation de longueur |
-| **G : Adversarial** | #29-31 | Diversité de patterns, résistance à la traduction, cohérence multi-auteur |
-| **H : Infrastructure** | #32-34 | Validation multi-détecteurs, normalisation texte brut, formatage natif de plateforme |
-| **I : Évaluation** | #35-37 | Benchmarking tiers, exploitation du FPR, assisté par IA vs. généré par IA |
-| **J : Gouvernance** | #38-40 | Conformité de divulgation, piste d'audit, construction à preuve de provenance |
-
-Documentation complète : `docs/wiki/03-the-40-checks-explained.md`
+Chaque brouillon passe par 40 vérifications. 20 sont mesurées dans le texte ; les autres sont des rappels qui ne comptent pas dans le score. Un brouillon passe sans échec grave et avec 3 échecs mineurs au maximum. La liste complète est dans [le wiki](docs/wiki/03-the-40-checks-explained.md) (en anglais).
 
 ---
 
@@ -449,25 +430,21 @@ Les profils de voix définissent COMMENT l'agent écrit. Ils sont stockés dans 
 ```yaml
 john-williams:
   name: "John Williams"
-  background: "15+ year paid media veteran, Google Ads specialist, football coach"
+  background: "Works in paid media and runs an agency. Has spent more than 15 years on Google Ads, and has published in Search Engine Land and PPC Hero."
   tone_anchors:
-    - direct and opinionated
-    - speaks from specific experience
-    - uses coaching/football analogies
-    - comfortable with profanity when it fits
-    - mixes technical depth with accessibility
+    - "Talks to one person who runs a business or an ad account, and starts with their situation"
+    - "Goes back to the customer before the number, then asks what happened afterward. Did they buy? Did anybody call them back?"
+    - "Explains why something matters before giving the step"
+    - "Gives advice as advice: I'd check this first, because..."
+    - "Takes a position, gives the other side its fair point and says when not to do it"
+    - "Says so when he isn't sure or got something wrong"
+    - "Connects one thought to the next in natural paragraphs. Uses contractions and everyday words like somebody and folks"
+    - "Keeps an offer an offer. I can isn't I will"
   vocabulary:
-    domain_terms: ["ROAS", "PMax", "SQOS", "brand vs non-brand", "impression share"]
-    signature_phrases: ["here's the thing", "I've seen this blow up at"]
-    avoid: ["synergy", "leverage", "holistic", "paradigm"]
-  structural_habits:
-    starts_with_conjunctions: true
-    uses_fragments: true
-    parenthetical_asides: frequent
-    average_sentence_length: 16
-    sentence_length_stdev: 9
-  perplexity_target: 30-45
-  burstiness_target: "high"
+    # Used when the topic calls for them. Nobody needs all of these in one post.
+    domain_terms: ["Performance Max", "impression share", "search terms", "conversion tracking", "target CPA", "ROAS", "Smart Bidding", "GA4"]
+    signature_phrases: []
+    avoid: ["synergy", "leverage", "holistic", "paradigm", "delve", "streamline", "game-changer", "robust", "seamlessly", "here's the thing"]
 ```
 
 ### Créer des profils personnalisés
