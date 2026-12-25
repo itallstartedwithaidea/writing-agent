@@ -46,7 +46,7 @@ Writing Agent 是一个开源 CLI 工具。它根据你掌控的语气档案和�
 
 ## 工作原理
 
-Ghost Protocol v2 基于四条核心法则运行：
+Ghost Protocol v3 基于四条核心法则运行：
 
 1. 只使用你提供的事实。
 2. 你的语气优先。
