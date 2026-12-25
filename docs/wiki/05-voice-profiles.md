@@ -27,6 +27,12 @@ profile-name:
 5. Keep private details out of any profile you publish.
 6. Read a draft out loud and change the profile wherever it doesn't sound like you.
 
+## Show it how you really write
+
+A profile describes your writing. A sample lets the model see it. Save a few hundred words you wrote yourself in a text file and add `--sample-file my-writing.txt` to `ghost write`. The model is told to follow the sound and leave the facts and sentences alone.
+
+The sample is sent to the AI provider with your request, so don't use anything private. Don't use something AI wrote for you, either, or you'll be teaching it its own habits.
+
 ## Built-In Profiles
 
 - **john-williams**: the default. Starts with the reader's situation, explains why, gives the other side its due.

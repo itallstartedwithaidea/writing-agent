@@ -20,7 +20,7 @@ Caveat: Some real calls are short, so a longer minimum isn't right for every bus
 >
 > A longer minimum isn't right for every business, though. Some real calls are short, like a quick "are you open Saturday?" or an emergency request. So I'd set it based on what a real lead sounds like for that business.
 
-**Read it before you post it.** All 6 measured checks pass, but the first sentence says "the default", and nothing in the facts said 10 seconds was the default. No check catches that. You have to.
+**Read it before you post it.** It passes the measured checks, but the first sentence says "the default", and nothing in the facts said 10 seconds was the default. The checks can't catch that, so you have to.
 
 ---
 

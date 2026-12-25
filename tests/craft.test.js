@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { craftStats, phrasesIn, prose, MIN_WORDS } from '../src/utils/craft-stats.js';
+import { beats, craftStats, phrasesIn, prose, MIN_WORDS } from '../src/utils/craft-stats.js';
 import { craftNotesFor, loadCraftNotes } from '../src/utils/craft-notes.js';
 import { ProfileAgent } from '../src/agents/profile-agent.js';
 import { WriterAgent } from '../src/agents/writer-agent.js';
@@ -21,6 +21,31 @@ describe('craft statistics', () => {
     const text = prose('# Title\n\nSee [the page](https://example.com/a-b).\n\n- item\n\n```\ncode here\n```');
     assert.match(text, /See the page\./);
     assert.doesNotMatch(text, /Title|example|item|code/);
+  });
+
+  const STEPS = '1. Open your terminal and paste in the first line.\n2. Save your own writing as a text file.\n3. An X is something you should fix first.\n4. A squiggle is something to look at twice.\n5. An i is a reminder for you to check.\n6. Read the whole thing out loud one time.';
+  const LONG = 'When somebody asks for an estimate on a Friday afternoon, they are usually going to hire whoever calls them back first, which is why I would look at the call log before the ad report. ';
+
+  it('finds a choppy passage inside a longer piece and shows it', async () => {
+    const r = await new QARunner({ qa: {} }).runAll(LONG.repeat(12) + '\n\n' + STEPS);
+    const check = r.checks.find(c => c.number === 5);
+    assert.equal(check.status, 'hard_fail');
+    assert.match(check.fix, /A squiggle is/);
+    assert.equal(r.checks.find(c => c.number === 35).status, 'hard_fail');
+  });
+
+  it('notices paragraphs that all open the same way, and skips bold headings', () => {
+    const text = ['**Read it**', `An X means you should fix it first. ${LONG}`, `A squiggle means it is up to you. ${LONG}`, `An i means the tool can't check it. ${LONG}`].join('\n\n');
+    assert.equal(beats(text).matching.length, 3);
+    assert.deepEqual(beats(text).punches, []);
+  });
+
+  it('flags punch lines in a short post, and leaves quoted speech alone', async () => {
+    const run = async t => (await new QARunner({ qa: {} }).runAll(t)).checks.find(c => c.number === 29);
+    const bad = await run(`He doesn't exist. ${LONG}It's a lot better.`);
+    assert.equal(bad.status, 'hard_fail');
+    assert.match(bad.detail, /It's a lot better/);
+    assert.equal((await run(`${LONG}\n\n"He left. I stayed. That was it," she said.`)).status, 'pass');
   });
 
   it('reads numbered steps that are full sentences', () => {
