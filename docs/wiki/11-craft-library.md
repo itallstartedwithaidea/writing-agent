@@ -24,11 +24,11 @@ This repository holds the measurements and 15 short public-domain examples. It d
 |---|---|
 | News articles (second half) | 96.9% (2,009 of 2,074) |
 | Books, magazines and newspaper works (second half) | 87.7% (891 of 1,016) |
-| Our own older AI-assisted blog drafts | 8.1% (7 of 86) |
+| Our own older AI-assisted blog drafts | 7.0% (6 of 86) |
 
 For comparison, the version 2.2 checks passed 2.1% of 2,092 book samples and none of 88 Global Voices news articles. They were asking for fragments, first person and wild swings in sentence length that good writers mostly don't use.
 
-The clearest gap was rhythm. Published writing averages about 22 to 25 words a sentence. Our drafts averaged closer to 11, and all about the same length. Of the 86 drafts, 77 failed Choppy Rhythm.
+The clearest gap was rhythm. Published writing averages about 22 to 25 words a sentence. Our drafts averaged closer to 11, and all about the same length. Of the 86 drafts, 78 failed Choppy Rhythm.
 
 ## Finding the same beat
 
@@ -36,8 +36,8 @@ An average can hide a bad stretch. We had a draft pass every check in 3.0.0 whil
 
 | Check | What it finds | News | Books | Our old drafts |
 |---|---|---|---|---|
-| Choppy Rhythm (#5) | Six sentences in a row averaging under 9 words, most with nothing connecting them | 0.9% | 8.6% | 89.5% |
-| Punch Lines (#29) | Two or more statements of four words or fewer, at over 8 per 1,000 words | 0.3% | 5.9% | 64.0% |
+| Choppy Rhythm (#5) | Six sentences in a row averaging under 9 words, most with nothing connecting them | 0.9% | 8.6% | 90.7% |
+| Punch Lines (#29) | Two or more statements of four words or fewer, at over 8 per 1,000 words | 0.3% | 5.9% | 50.0% |
 | Matching Sentences (#35) | Three sentences or paragraph openings in a row on the same frame, like "An X is... A Y is..." | 0.0% | 0.2% | 0.0% |
 
 The figures are the share of samples each check flags. We looked at all of the samples and our own old drafts while choosing these three limits, so treat the figures as a description of those samples and not as an independent test. News is the closer match for a blog post or an email. The books get flagged mostly for diaries, dialogue, indexes and catalogs.

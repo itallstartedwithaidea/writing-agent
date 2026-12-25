@@ -35,6 +35,7 @@ describe('craft statistics', () => {
   });
 
   it('notices paragraphs that all open the same way, and skips bold headings', () => {
+    assert.deepEqual(beats(`- **Craft notes.** ${LONG}\n- **Honest scoring.** ${LONG}`).punches, []);
     const text = ['**Read it**', `An X means you should fix it first. ${LONG}`, `A squiggle means it is up to you. ${LONG}`, `An i means the tool can't check it. ${LONG}`].join('\n\n');
     assert.equal(beats(text).matching.length, 3);
     assert.deepEqual(beats(text).punches, []);

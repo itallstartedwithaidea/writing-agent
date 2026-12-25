@@ -33,6 +33,7 @@ export function prose(text) {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/^\s*(\*\*|__)[^*_\n]{1,80}\1:?\s*$/gm, '') // a bold line on its own is a heading
+    .replace(/^(\s*(?:[-*+]|\d+[.)])?\s*)\*\*[^*\n]{1,60}[.:]\*\*:?\s+/gm, '$1') // so is a bold label that starts a line
     .replace(LIST_ITEM, keepSentences)
     .replace(/^\s*(#{1,6} |>|\|).*$/gm, '')
     .replace(/[*_`]/g, '');
