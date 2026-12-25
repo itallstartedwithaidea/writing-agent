@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { beats, craftStats, phrasesIn, prose, MIN_WORDS } from '../src/utils/craft-stats.js';
+import { beats, craftStats, phrasesIn, prose, sentencesOf, MIN_WORDS } from '../src/utils/craft-stats.js';
 import { craftNotesFor, loadCraftNotes } from '../src/utils/craft-notes.js';
 import { ProfileAgent } from '../src/agents/profile-agent.js';
 import { WriterAgent } from '../src/agents/writer-agent.js';
@@ -69,6 +69,14 @@ describe('checks against published writing', () => {
     const good = await qa.runAll(published);
     assert.ok(craftStats(published).words >= MIN_WORDS);
     assert.equal(good.passed, true, JSON.stringify(good.failures));
+  });
+
+  it('leaves greetings, sign-offs and dates out of the punch-line count', () => {
+    const letter = 'Hi Sam,\n\nWe looked at the last ninety days of orders because the totals in your store and the totals in Google Ads were not matching up the way they should have been.\n\nThank you,\n\nJohn';
+    assert.deepEqual(beats(letter).punches, []);
+    assert.deepEqual(beats(letter.replace('John', 'It worked.')).punches, ['It worked.']);
+    assert.equal(sentencesOf('Sales end on Jan. 5 for everyone who ordered. Ask for No. 7 at the desk.').length, 2);
+    assert.equal(sentencesOf('Did it work? No. Nobody called.').length, 3);
   });
 
   it('never asks for made-up experience', async () => {
