@@ -463,7 +463,7 @@ As a GitHub Action:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: itallstartedwithaidea/writing-agent@v3.0.0
+- uses: itallstartedwithaidea/writing-agent@v3.1.0
   with:
     files: "docs/**/*.md README.md"
     strict: "true"
@@ -536,7 +536,7 @@ Add an entry to `config/voice-profiles.yaml`, using `john-williams` as the templ
 
 ```yaml
 # Ghost Protocol Configuration
-version: "3.0.0"
+version: "3.1.0"
 
 # LLM Provider
 llm:

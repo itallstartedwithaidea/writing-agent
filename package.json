@@ -1,6 +1,6 @@
 {
   "name": "writing-agent",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Writing Agent: drafts in your voice and checks it against published writing. CLI, GitHub Action and multi-agent framework.",
   "type": "module",
   "main": "src/ghost.js",
