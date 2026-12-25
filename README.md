@@ -17,7 +17,7 @@ The normal ranges were set and tested on samples of 2,092 public-domain books, m
 
 ### What's New in v3.0 (December 2026)
 
-- **Measured against real writing.** The old checks failed 98% of the published book samples we ran and every one of the 88 news articles. The ranges now come from published work. On samples kept out of the tuning, 96% of book samples and 98% of news articles pass.
+- **Measured against real writing.** The old checks failed 98% of the published book samples we ran and every one of the 88 news articles. The ranges now come from published work. On the half of the samples kept out of the ranges, 97% of news articles and 88% of book samples pass.
 - **No made-up stories.** Version 2 asked for a personal anecdote and a metric in every blog post, so it invented them. Now a draft uses only what you put in `--context`. If it needs something you didn't give it, it leaves an `[ADD: ...]` note.
 - **Craft notes.** 15 writing moves, each with a short example from an author like Frederick Douglass, Ida B. Wells or Nellie Bly and a link to the book. Run `ghost craft` to read them.
 - **Choppy rhythm is a hard fail.** Short sentence after short sentence is the clearest habit we found in our own AI drafts.
@@ -331,6 +331,7 @@ Options:
   --context <context>    Your facts, numbers, sources and stories, or the post you're replying to.
                          The draft uses nothing it isn't given.
   --context-file <path>  Read the context from a text file
+  --sample-file <path>   Your own writing, so the draft can follow how you really sound
   --tone <tone>          Override voice tone (casual, professional, technical, persuasive)
   --length <words>       Target word count (default varies by type)
   --voice <profile>      Voice profile to use (default: "john-williams")
@@ -422,13 +423,13 @@ Each content type has a dedicated playbook in `docs/wiki/04-content-type-playboo
 
 Every draft runs through 40 checks. **@@M@@ are measured** from the text itself. The others are reminders, like checking a source or disclosing AI help, because no script can check them honestly. Reminders show as `i` and never count toward the score.
 
-A draft passes with zero hard fails and no more than 3 soft fails (both set in `config/default.yaml`). Rhythm is only measured on text of 250 words or more, so a short post is scored on fewer checks.
+A draft passes with zero hard fails and no more than 3 soft fails (both set in `config/default.yaml`). The averages need 250 words or more, so a short post is scored on fewer checks. Repeated beats, punch lines and matching sentences are checked at any length, and the report shows you the lines.
 
 ### What the measured checks look at
 
 | Area | What it looks at |
 |------|------------------|
-| **Rhythm** | Choppy sentences, sentence and paragraph variety, runs of the same length |
+| **Rhythm** | A choppy passage anywhere in the piece, punch lines, sentences or paragraphs built the same way, sentence and paragraph variety |
 | **Repetition** | Several sentences in a row that open the same way, runs of threes |
 | **Stock language** | 130 stock phrases, overused words, stiff thesaurus words |
 | **Chatbot leftovers** | "As an AI", "I hope this helps", mirrored "it's not X, it's Y" lines |
@@ -439,11 +440,11 @@ A draft passes with zero hard fails and no more than 3 soft fails (both set in `
 
 | Text (kept out of the tuning) | Pass |
 |---|---|
-| News articles | 98% (2,033 of 2,074) |
-| Book, magazine and newspaper samples | 96% (972 of 1,016) |
-| Our own older AI-assisted blog drafts | 17% (15 of 86) |
+| News articles | 97% (2,009 of 2,074) |
+| Book, magazine and newspaper samples | 88% (891 of 1,016) |
+| Our own older AI-assisted blog drafts | 7% (6 of 86) |
 
-83 of those 86 drafts were long enough to measure rhythm, and 68 of the 83 were choppy. Numbered steps and bullets written as full sentences count as writing. Passing doesn't mean a draft is good, true or written by a person. It means the draft doesn't have the habits these checks look for.
+78 of those 86 drafts were choppy somewhere. The books that fail are mostly diaries, dialogue, indexes and catalogs. Numbered steps and bullets written as full sentences count as writing. Passing doesn't mean a draft is good, true or written by a person. It means the draft doesn't have the habits these checks look for.
 
 No check can promise a result from any AI detector. They change often, and research shows they misread writing by non-native English speakers. Use the score to improve a draft, not as proof of who wrote it.
 

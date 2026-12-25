@@ -13,12 +13,15 @@
  */
 
 import fs from 'node:fs';
-import { craftStats, phrasesIn, prose, MIN_WORDS } from '../utils/craft-stats.js';
+import { beats, craftStats, phrasesIn, prose, MIN_WORDS } from '../utils/craft-stats.js';
 
 const BASELINE = JSON.parse(fs.readFileSync(new URL('../../config/craft-baseline.json', import.meta.url), 'utf8'));
 
 // Choppy means below both of these.
 const CHOPPY = { avgSentence: 11, sentenceSpread: 6.5 };
+
+// Two punch lines or more, at over 8 per 1,000 words. News articles almost never do that.
+const PUNCH_RATE = 8;
 
 const whole = n => String(Math.round(n));
 const oneDecimal = n => n.toFixed(1);
@@ -49,12 +52,10 @@ const REMINDERS = {
   23: ['Plagiarism Scan', 'Not measured here. Run a plagiarism checker before publishing.'],
   26: ['Fair to the Other Side', 'Not measured here. Say when your advice doesn\'t apply and give the other view its best point.'],
   27: ['Write What You Know', 'Not measured here. Write within areas you actually know.'],
-  29: ['Vary Your Approach', 'Not measured here. Vary structure and openings across pieces.'],
   30: ['Local and Specific', 'Not measured here. A real street, job or customer question beats a general statement.'],
   31: ['One Voice Throughout', 'Not measured here. Read it aloud. Does one person say all of it?'],
   32: ['Detector APIs', 'Not measured here. Optional detector APIs run separately and are only a rough signal.'],
   34: ['Platform Formatting', 'Not measured here. The adapter agent formats for the target platform.'],
-  35: ['Benchmark', 'Not measured here. Use ghost benchmark to compare drafts.'],
   36: ['Explain the Terms', 'Not measured here. Explain a term in the same breath the first time you use it.'],
   37: ['First Person When It\'s Yours', 'Not measured here. Use "I" for your own opinion or experience. A news report may not need it.'],
   38: ['Disclosure', 'Not measured here. Disclose AI help wherever a school, publisher, client or platform asks you to.'],
@@ -76,10 +77,13 @@ export class QARunner {
    */
   async runAll(text) {
     const stats = craftStats(text);
+    const heard = beats(text);
     const checks = [
       ...MEASURED.map(row => this.compare(stats, ...row)),
       ...Object.entries(REMINDERS).map(([number, [name, detail]]) => ({ number: Number(number), name, status: 'info', detail, fix: detail.replace(/^(Not measured here|Can't be measured from the text)\. /, '') })),
-      this.choppyRhythm(stats),
+      this.choppyRhythm(stats, heard),
+      this.punchLines(heard),
+      this.matchingSentences(heard),
       this.stockPhrases(text),
       this.overusedPhrases(text),
       this.chatbotLeftovers(text),
@@ -123,12 +127,36 @@ export class QARunner {
   /**
    * Short sentences that are also all the same length. On its own, either one is
    * fine. Together they're rare in published writing and common in AI drafts.
+   * It fails for the whole piece or for one passage, and shows the passage.
    */
-  choppyRhythm(stats) {
+  choppyRhythm(stats, { choppy: passage }) {
     const base = { number: 5, name: 'Choppy Rhythm', fix: 'The draft reads like a list of short statements. Connect the ones that belong together with because, so, but or if, and let a thought run when you\'re explaining something.' };
+    if (passage) {
+      const lines = passage.join(' ');
+      return { ...base, status: 'hard_fail', detail: `These six sentences in a row keep the same beat: "${lines}"`, fix: `${base.fix} Put the reason first and let the next sentence need it. Start with this passage: "${lines}"` };
+    }
     if (!stats) return { ...base, status: 'info', detail: `Not enough text to measure (needs about ${MIN_WORDS} words of prose)` };
     const choppy = stats.avgSentence < CHOPPY.avgSentence && stats.sentenceSpread < CHOPPY.sentenceSpread;
     return { ...base, status: choppy ? 'hard_fail' : 'pass', detail: `${oneDecimal(stats.avgSentence)} words a sentence, varying by about ${oneDecimal(stats.sentenceSpread)}` };
+  }
+
+  /** Very short statements that land like a punch line. One can work. A pattern of them reads like a rhyme. */
+  punchLines({ punches, punchRate }) {
+    const base = { number: 29, name: 'Punch Lines' };
+    const lines = punches.map(p => `"${p}"`).join(', ');
+    const tooMany = punches.length >= 2 && punchRate > PUNCH_RATE;
+    return {
+      ...base, status: tooMany ? 'hard_fail' : 'pass',
+      detail: punches.length ? `${lines}${tooMany ? '' : ' (few enough to be fine)'}` : 'None found',
+      fix: `Work very short statements into the sentence before or after, or cut the ones that only add drama.${tooMany ? ` Look at: ${lines}` : ''}`,
+    };
+  }
+
+  /** Three sentences or paragraph openings in a row on the same frame, usually explaining a set of things. */
+  matchingSentences({ matching }) {
+    const lines = matching?.join(' ');
+    const fix = 'Several sentences or paragraphs in a row start the same way. Work them into a paragraph, and say why each one matters.';
+    return { number: 35, name: 'Matching Sentences', status: matching ? 'hard_fail' : 'pass', detail: matching ? `"${lines}"` : 'None found', fix: matching ? `${fix} Look at: "${lines}"` : fix };
   }
 
   stockPhrases(text) {

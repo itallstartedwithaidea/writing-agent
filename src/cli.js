@@ -65,6 +65,7 @@ program
   .option('--topic <topic>', 'Topic or brief for the content')
   .option('--context <context>', 'Your facts, numbers, sources and stories. The draft uses nothing it isn\'t given.')
   .option('--context-file <path>', 'Read the context from a text file')
+  .option('--sample-file <path>', 'Text file of your own writing, so the draft can follow how you really sound')
   .option('--tone <tone>', 'Override tone: casual, professional, technical, persuasive')
   .option('--length <words>', 'Target word count', value => Number.parseInt(value, 10))
   .option('--voice <profile>', 'Voice profile name', 'john-williams')
@@ -109,6 +110,8 @@ program
       opts.context = [opts.context, fs.readFileSync(opts.contextFile, 'utf8')].filter(Boolean).join('\n\n');
     }
 
+    const sample = opts.sampleFile ? fs.readFileSync(opts.sampleFile, 'utf8').trim() : undefined;
+
     const spinner = ora('Stage 1: Loading content profile...').start();
 
     try {
@@ -118,6 +121,7 @@ program
         type: opts.type,
         topic: opts.topic,
         context: opts.context,
+        sample,
         tone: opts.tone,
         voice: opts.voice,
         length: opts.length

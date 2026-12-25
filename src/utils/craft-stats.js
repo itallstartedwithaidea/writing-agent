@@ -32,6 +32,8 @@ export function prose(text) {
     .replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^\s*(\*\*|__)[^*_\n]{1,80}\1:?\s*$/gm, '') // a bold line on its own is a heading
+    .replace(/^(\s*(?:[-*+]|\d+[.)])?\s*)\*\*[^*\n]{1,60}[.:]\*\*:?\s+/gm, '$1') // so is a bold label that starts a line
     .replace(LIST_ITEM, keepSentences)
     .replace(/^\s*(#{1,6} |>|\|).*$/gm, '')
     .replace(/[*_`]/g, '');
@@ -115,6 +117,67 @@ export function craftStats(text) {
     out[key] = values.length ? mean(values) : null;
   }
   return out;
+}
+
+// Words that tie one thought to another. A sentence without any of them stands alone.
+const LINK = /\b(because|so|but|which|who|whose|when|while|since|although|though|if|unless|until|after|before|where|whether|as|than|that)\b/i;
+const PASSAGE = { sentences: 6, avgWords: 9, alone: 4 };
+const MATCHING = { sentences: 3, maxWords: 20 };
+const LABEL = /^(a|an|the|these|those|one|each|your|my|some)$/i;
+const VERB = /^(is|are|was|were|has|have|gets?|takes?|helps?|means?|shows?|gives?|makes?|does|doesn't|isn't|can|will)$/i;
+
+/** The writer's own sentences in order. A null marks a quote or an image, which breaks a run. */
+function ownSentences(text) {
+  const out = [];
+  for (const block of prose(text).split(/\n\s*\n|\n(?=[A-Z"'])/)) {
+    // A quoted word or two ("the default") isn't speech.
+    const p = block.replace(/\s+/g, ' ').trim().replace(/"([^".,!?]{1,40})"/g, (m, inner) => (inner.split(' ').length <= 3 ? inner : m));
+    if (/^\[[^\]]*\]$/.test(p)) continue;
+    const speech = count(p, /"/g) > 1;
+    for (const [i, s] of sentencesOf(p).entries()) {
+      if (speech || s.includes('"')) { out.push(null); continue; }
+      const words = wordsOf(s);
+      const verb = words.slice(1, 6).find(w => VERB.test(w));
+      out.push({ s, words: words.length, opens: i === 0, alone: !LINK.test(s), frame: verb && LABEL.test(words[0]) ? verb.toLowerCase() : null });
+    }
+  }
+  return out;
+}
+
+function firstRun(items, size, test) {
+  for (let i = 0; i + size <= items.length; i++) {
+    const run = items.slice(i, i + size);
+    if (run.every(Boolean) && test(run)) return run.map(x => x.s);
+  }
+  return null;
+}
+
+const sameFrame = run => run.every(x => x.frame && x.frame === run[0].frame && x.words <= MATCHING.maxWords);
+
+/**
+ * Lines a reader would hear as the same beat. Averages hide these, because one
+ * bad stretch disappears in a long piece, so this looks at a passage at a time
+ * and returns the actual sentences. It works on short posts too.
+ *
+ * - choppy: six sentences in a row that average under 9 words, at least four of
+ *   them standing alone. Null when there isn't one.
+ * - matching: three sentences in a row, or three paragraph openings in a row, built
+ *   the same way ("An X is... A Y is... A Z is...").
+ * - punches: statements of four words or fewer, like "It's a lot better."
+ *
+ * Quoted speech is left out, because people do talk that way.
+ */
+export function beats(text) {
+  const items = ownSentences(text);
+  const own = items.filter(Boolean);
+  const total = own.reduce((n, x) => n + x.words, 0);
+  const punches = own.filter(x => x.words <= 4 && !/\?["')]*$/.test(x.s)).map(x => x.s);
+  return {
+    choppy: firstRun(items, PASSAGE.sentences, run => mean(run.map(x => x.words)) < PASSAGE.avgWords && run.filter(x => x.alone).length >= PASSAGE.alone),
+    matching: firstRun(items, MATCHING.sentences, sameFrame) ?? firstRun(items.filter(x => !x || x.opens), MATCHING.sentences, sameFrame),
+    punches,
+    punchRate: total ? (punches.length / total) * 1000 : 0,
+  };
 }
 
 /** Listed phrases that appear as whole words, so "foster" doesn't match "Fosters". */

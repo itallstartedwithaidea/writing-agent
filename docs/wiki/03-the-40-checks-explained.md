@@ -9,7 +9,7 @@ This page is generated from the code by `node scripts/checks-doc.js`, so it alwa
 - **HARD FAIL**: fix before shipping (set `qa.hard_fail_threshold`).
 - **REMINDER** (`i`): something no script can check honestly from the text, like a plagiarism scan or disclosing AI help. Reminders never count toward the score.
 
-With the default config, 20 of the 40 checks are measured (#25 also counts once you set `qa.domain_terms`). The score is the number of measured checks that pass. Text under 250 words is scored on fewer checks, because it's too short to judge rhythm.
+With the default config, 22 of the 40 checks are measured (#25 also counts once you set `qa.domain_terms`). The score is the number of measured checks that pass. Text under 250 words is scored on fewer checks, because it's too short to judge rhythm.
 
 ## What the checks are, and are not
 
@@ -47,13 +47,13 @@ The checks look for habits readers notice in rushed or generated drafts: choppy 
 | 26 | Fair to the Other Side | Reminder | Say when your advice doesn't apply and give the other view its best point. |
 | 27 | Write What You Know | Reminder | Write within areas you actually know. |
 | 28 | Enough Text to Judge | Reminder | Whether there are 250 words of prose, enough to judge rhythm. |
-| 29 | Vary Your Approach | Reminder | Vary structure and openings across pieces. |
+| 29 | Punch Lines | Measured | Work very short statements into the sentence before or after, or cut the ones that only add drama. |
 | 30 | Local and Specific | Reminder | A real street, job or customer question beats a general statement. |
 | 31 | One Voice Throughout | Reminder | Read it aloud. Does one person say all of it? |
 | 32 | Detector APIs | Reminder | Optional detector APIs run separately and are only a rough signal. |
 | 33 | Clean Spacing | Measured | Remove extra spaces and tabs. |
 | 34 | Platform Formatting | Reminder | The adapter agent formats for the target platform. |
-| 35 | Benchmark | Reminder | Use ghost benchmark to compare drafts. |
+| 35 | Matching Sentences | Measured | Several sentences or paragraphs in a row start the same way. Work them into a paragraph, and say why each one matters. |
 | 36 | Explain the Terms | Reminder | Explain a term in the same breath the first time you use it. |
 | 37 | First Person When It's Yours | Reminder | Use "I" for your own opinion or experience. A news report may not need it. |
 | 38 | Disclosure | Reminder | Disclose AI help wherever a school, publisher, client or platform asks you to. |

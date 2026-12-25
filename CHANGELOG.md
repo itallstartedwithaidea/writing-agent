@@ -4,6 +4,15 @@ All notable changes to Writing Agent will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Punch Lines (#29) and Matching Sentences (#35), which replace two reminders. 22 of the 40 checks are now measured.
+- `ghost write --sample-file`, so a draft can follow your own writing.
+
+### Changed
+- Choppy Rhythm looks for one bad passage as well as the average, and works on short posts. The report and the revision step quote the lines.
+- Drafts are told to put the reason first, skip punch-line endings and avoid explaining a set of things with matching sentences. They're also told not to offer or promise anything for the writer.
+- On the held-out samples, 97% of news articles and 88% of book samples pass.
+
 ### Fixed
 - Numbered steps and bullets written as full sentences are now measured. The checks used to skip every list, so choppy steps passed unseen. Short labels and fragments are still left out. The published ranges were measured again the same way.
 

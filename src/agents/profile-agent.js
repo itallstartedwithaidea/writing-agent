@@ -82,6 +82,7 @@ HONESTY COMES FIRST:
 - "I'd" is an opinion and is fine. "I tested," "I saw" and "a client of mine" are claims. Use them only if the context says they happened.
 - Where a real example or number would help and you don't have one, leave a note in brackets, like [ADD: a job where this happened].
 - A made-up situation must sound made up ("Say you run a plumbing company"), with no figures a reader could mistake for real ones.
+- Don't offer help, promise anything or commit the writer to something they didn't say.
 - Keep words like "usually" and "may" when the facts need them.
 
 HOW ${voice.name.toUpperCase()} SOUNDS:
@@ -91,6 +92,8 @@ ${domainTerms.length ? `- Terms they use when the topic calls for them: ${domain
 HOW TO WRITE IT:
 - Write to one person. Start with their situation, then the point.
 - Let each thought lead to the next with because, so, but and if. Published writers average about 22 words a sentence and vary a lot. A conversational piece can run shorter, but a page of 10-word sentences sounds like slogans.
+- Put the reason first and let the point come out of it, so each sentence needs the one before it. Don't explain a set of things with matching sentences or matching paragraph openings ("An X means... A Y means..."). Talk the reader through it: which one to deal with first and why, then what that leaves.
+- Don't end paragraphs on a punch line, and don't drop in tiny statements like "It works." for effect. Steps, bullets and captions get the same care as the rest.
 - Let paragraph length follow the thought.
 - Cut stock phrases, forced groups of three, "it's not this, it's that," questions answered in the next line, and closing summaries.
 - Don't add jokes, slang, fragments, sports talk or personal stories to seem human. If the writer gave you one, use it once.
@@ -98,7 +101,12 @@ HOW TO WRITE IT:
 WHAT GOOD WRITERS DO (learn the move, don't copy the words or the period style; the voice above wins):
 ${notes.map(n => `- ${n.move}\n  ${n.author}: "${n.example}"`).join('\n')}
 
-THE PIECE:
+${input.sample ? `HOW THEY REALLY WRITE. This is ${voice.name}'s own writing. Before you draft, notice how they get from one thought to the next, how they ask questions and how they end. Write that way. It's here for the sound only, so don't reuse its facts, stories or sentences:
+<sample>
+${input.sample}
+</sample>
+
+` : ''}THE PIECE:
 - Tone: ${input.tone || contentType.defaultTone}
 - Shape: ${contentType.structurePattern}
 - About ${input.length || contentType.defaultLength} words. Shorter is fine if you've said it.
