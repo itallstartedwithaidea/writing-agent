@@ -19,7 +19,12 @@ const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(v => (v - m) ** 2))); };
 const count = (s, re) => (s.match(re) || []).length;
 
-/** Remove code, tables, headings, list items and link addresses. What's left is prose. */
+// A list item written as a full sentence is read like any other sentence.
+// Short labels and fragments aren't. Each one becomes its own paragraph.
+const LIST_ITEM = /^\s*(?:[-*+]|\d+[.)])\s+(.*)$/gm;
+const keepSentences = (_, item) => (/[.!?]["')]*\s*$/.test(item) && wordsOf(item).length >= 8 ? `\n${item}\n` : '');
+
+/** Remove code, tables, headings, list labels and link addresses. What's left is prose. */
 export function prose(text) {
   return text
     .replace(/^---\n[\s\S]*?\n---\n/, '')
@@ -27,7 +32,8 @@ export function prose(text) {
     .replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/^\s*(#{1,6} |[-*+] |\d+[.)] |>|\|).*$/gm, '')
+    .replace(LIST_ITEM, keepSentences)
+    .replace(/^\s*(#{1,6} |>|\|).*$/gm, '')
     .replace(/[*_`]/g, '');
 }
 
