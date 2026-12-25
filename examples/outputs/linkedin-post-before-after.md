@@ -1,70 +1,25 @@
-# Example: LinkedIn Post — Before & After
+# Example: LinkedIn Post
 
-## Topic: "Why most Google Ads accounts waste 40% of budget on branded search"
+These are unedited drafts from version 3.0, with the facts they were given. The account is a made-up example.
 
----
+## The facts it was given
 
-## ❌ BEFORE (Raw AI Output — Default Claude)
+```
+Reader: owner of a small home service company spending about $3,000 a month on Google Ads.
+Facts: The account counts phone calls as conversions after 10 seconds. The report showed 62 conversions last month. The owner's call log shows 41 of those calls lasted under 30 seconds. The office booked 9 jobs. Google Ads lets you set the minimum call length for a call conversion.
+Point: Fix what counts as a conversion before raising the budget. A longer minimum isn't right for every business, because some real calls are short.
+```
 
-In today's digital advertising landscape, one of the most critical issues facing marketers is the inefficient allocation of budget towards branded search campaigns. It's important to note that many organizations inadvertently waste a significant portion of their Google Ads budget on branded keywords that they would likely capture through organic search results anyway.
+## What it wrote
 
-Furthermore, this problem is compounded by the fact that most advertisers rely solely on ROAS metrics to evaluate campaign performance, which can provide a misleading picture of true incremental value. When we delve into the data, we often find that branded search campaigns report high ROAS figures, creating a false sense of optimization success.
+A post this short is scored on 6 checks, because 200 words isn't enough to judge rhythm. All 6 pass.
 
-To summarize, advertisers should consider implementing a comprehensive approach to brand vs. non-brand budget allocation that leverages incrementality testing and takes into account the holistic impact on their overall marketing ecosystem.
-
-**QA Score: 8/40 — HARD FAIL**
-- GPTZero: 94% AI probability
-- Pangram: 91% AI probability
-- 14 blacklisted phrases detected
-- Burstiness: 3.2 (critically low)
-- Sentence length StdDev: 4.1 (critically low)
-
----
-
-## ✅ AFTER (Ghost Protocol Output)
-
-I've been saying this for years and nobody wants to hear it.
-
-40% of your Google Ads budget is probably going to branded search that you'd get for free. Forty percent. I'm not guessing — I've audited over 200 accounts in the last three years, and the pattern is almost always the same.
-
-Here's what happens. The PMax campaign reports a 12x ROAS. The client sees that number and thinks they're killing it. The agency sees that number and puts it in the monthly report. Everyone's happy.
-
-Except 80% of those conversions are branded. The person was already going to buy. You just paid Google $4.50 a click for traffic that was walking through your door anyway.
-
-And the real non-brand campaigns? The ones actually finding new customers? They're starved for budget because the branded campaigns are eating everything.
-
-I ran this exact analysis on a $2.3M/year account last quarter. When we throttled branded spend by 35% and redistributed to non-brand prospecting, total conversions went UP. Not flat — up 11%.
-
-The ROAS number got "worse." The actual business results got better.
-
-That disconnect between ROAS and actual ROI is the thing that keeps me up at night. Well — that and the 4:30 AM alarm. But mostly the ROAS thing.
-
-What's the branded vs. non-brand split in your accounts right now? Genuinely curious.
-
-**QA Score: 37/40 — PASS**
-- GPTZero: 12% AI probability ✅
-- Pangram: 8% AI probability ✅
-- 0 blacklisted phrases ✅
-- Burstiness: 11.4 (excellent)
-- Sentence length StdDev: 9.7 (excellent)
-- Sentence range: 3 words ("Forty percent.") to 34 words
-- First person: throughout
-- Specific metrics: "200 accounts," "$2.3M/year," "35%," "11%," "$4.50"
-- Tonal shifts: frustration → analysis → personal humor → engagement question
-
----
-
-## What Changed
-
-| Metric | Before | After | Target |
-|--------|--------|-------|--------|
-| GPTZero score | 94% | 12% | <30% |
-| Blacklisted phrases | 14 | 0 | 0 |
-| Sentence length StdDev | 4.1 | 9.7 | >8 |
-| Burstiness | 3.2 | 11.4 | >8 |
-| Type-Token Ratio | 0.39 | 0.58 | >0.50 |
-| First person usage | No | Yes | Yes |
-| Specific numbers | 0 | 6 | 1+ per 500 words |
-| Rhetorical questions | 0 | 1 | 1+ per 400 words |
-| Tonal shifts | 0 | 3 | 1+ per 500 words |
-| Conjunction starters | 0% | 18% | >10% |
+> If your Google Ads report says 62 conversions last month, it's natural to assume you had 62 chances to book a job. Then you open your call log and 41 of those calls lasted under 30 seconds, and the office booked 9 jobs.
+>
+> The account is counting any call over 10 seconds as a conversion. That's a low bar, and it matters because Smart Bidding learns from whatever you tell it is a win. If a 12-second call counts the same as a call that ends in a booking, Google will go looking for more of the first kind. Raising the budget on top of that may just buy you more of them.
+>
+> So before you spend another dollar, I'd look at what counts. Google Ads lets you set the minimum call length for a call conversion, so you can raise it and see whether the number moves closer to what the office actually books.
+>
+> I wouldn't make it long by default, though. Some real calls are short, like somebody asking if you can come out today, and a high minimum could throw those away. I'd listen to a handful of recordings from each length range and set the cutoff where the calls start sounding like customers.
+>
+> What's your office's shortest call that still turned into a job? I'd like to know.

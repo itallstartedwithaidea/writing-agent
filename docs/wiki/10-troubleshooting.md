@@ -8,18 +8,21 @@ Set your API key in `config/local.yaml` or via environment variable:
 export ANTHROPIC_API_KEY="sk-ant-your-key"
 ```
 
-### Content still scores high on detectors
-1. Run `ghost check --file content.md` to see which QA checks are failing
-2. Most common issues: blacklisted phrases sneaking through, low burstiness, missing personal voice
-3. Try adding more specific details, personal anecdotes, and domain terminology
-4. Increase the voice profile's `sentence_length_stdev` target
+### A detector still flags the draft
+Detectors change often and get it wrong, and this tool doesn't try to beat them. If you wrote it with AI help, say so wherever that's required. To make the draft better, run `ghost check --file content.md` and read what failed.
+
+### The draft has `[ADD: ...]` notes in it
+The agent needed a fact, story or number you didn't give it. Fill it in, or cut the sentence. More detail in `--context` or `--context-file` means fewer notes.
+
+### The draft fails Choppy Rhythm
+Join sentences that belong to the same thought. The check fails when sentences average under 11 words and are nearly all the same length. If short sentences are how you write, turn the hard fail into a pass by raising `qa.hard_fail_threshold`.
 
 ### QA keeps looping without converging
 The max revision loop default is 3. If content can't pass after 3 revisions:
-1. Check if the topic itself is inherently "AI-sounding" (very generic, no specific angle)
-2. Add more context to the `--topic` flag
+1. Check if the topic is too general to say anything about
+2. Put your facts in `--context`
 3. Try a different `--tone` override
-4. Consider rewriting the topic to be more specific and opinionated
+4. Make the topic more specific
 
 ### Detector API errors
 - Check API key validity
@@ -30,16 +33,11 @@ The max revision loop default is 3. If content can't pass after 3 revisions:
 ### Content sounds "off" for the platform
 Make sure you're using the right `--type` flag. A `--type blog` voice sounds very different from `--type reddit-comment`. The profile agent loads completely different rules for each.
 
-## Updating for New Detectors
+## Using Your Own Baseline
 
-Detectors update constantly. To stay current:
-
-1. Run monthly audits: `ghost benchmark --dir ./published-content/`
-2. If scores creep up, check if your phrase blacklist needs updating
-3. Watch for new detection papers and add new QA checks
-4. Update the LLM model in config as new versions release
+If you write in a field that sounds nothing like news or books, measure your own ranges. See [11 — The Craft Library](11-craft-library.md).
 
 ## Getting Help
 
 - Open an issue on GitHub
-- Include: content type, QA report, detector scores, and the text (or a representative sample)
+- Include: content type, QA report and the text (or a representative sample)

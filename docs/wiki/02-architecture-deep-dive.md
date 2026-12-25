@@ -2,7 +2,7 @@
 
 ## System Overview
 
-Writing Agent is a **5-agent pipeline** where each agent handles one stage of the content creation process. The architecture is designed to be modular — agents can be upgraded independently as detection methods evolve.
+Writing Agent is a **5-agent pipeline** where each agent handles one stage of the content creation process. The architecture is designed to be modular — each agent can be changed on its own.
 
 ```
 INPUT (topic, type, voice)
@@ -10,13 +10,13 @@ INPUT (topic, type, voice)
     ▼
 ┌──────────────┐
 │ PROFILE AGENT │  ← Loads content type playbook + voice profile
-│ (Simba-class) │  ← Sets perplexity/burstiness targets
+│ (Simba-class) │  ← Picks craft notes for the type
 └──────┬───────┘  ← Builds system prompt for Writer
        │
        ▼
 ┌──────────────┐
 │ WRITER AGENT  │  ← Generates content via LLM
-│ (Nemo-class)  │  ← Human pattern injection (structural, sentence, word)
+│ (Nemo-class)  │  ← Uses only the facts it was given
 └──────┬───────┘  ← Handles revision loops on QA failure
        │
        ▼
@@ -55,16 +55,16 @@ OUTPUT (text, QA report, detection scores)
 **Purpose:** Classifies the content request and assembles the generation brief.
 
 **Inputs:** Content type, topic, context, voice profile name, target length
-**Outputs:** Complete profile object with system prompt, targets, and platform rules
+**Outputs:** Complete profile object with system prompt and platform rules
 
 **What it does:**
 - Looks up the content type definition (12 types supported)
 - Loads the named voice profile from `config/voice-profiles.yaml`
-- Sets perplexity and burstiness targets appropriate to the content type
+- Picks five craft notes that suit the content type from `config/craft-notes.yaml`
 - Identifies platform constraints (character limits, formatting conventions)
-- Builds the system prompt that includes voice rules, anti-detection rules, and the AI phrase kill list
+- Builds the system prompt that includes the honesty rules, the voice profile, the craft notes and the phrases to avoid
 
-**Research basis:** The profile system is built on StyloAI's finding (Mustapha et al., 2024) that different text domains require different detection calibration. A white paper has fundamentally different stylometric baselines than a Reddit comment.
+**Why it's built this way:** Your voice profile comes first. The craft notes teach a move, and a white paper needs different moves than a Reddit comment.
 
 ---
 
@@ -74,32 +74,25 @@ OUTPUT (text, QA report, detection scores)
 
 **What it does:**
 - Sends the profile's system prompt + user prompt to the configured LLM
-- The system prompt enforces human pattern injection rules:
-  - **Structural:** Paragraph length variance, non-standard transitions, tangential asides
-  - **Sentence:** Length variance (5-40 words), conjunction starters (15%+), rhetorical questions, fragments
-  - **Word:** Register mixing, uncommon vocabulary (4%+), inconsistent contractions, domain jargon
+- The system prompt puts honesty first: use only the supplied facts, never invent a client, story, number or quote, and leave an `[ADD: ...]` note where something is missing
 - Handles revision loops: receives specific QA failures and makes targeted surgical edits
 
-**Research basis:** Every injection rule maps to a specific detection signal:
-- Sentence length variance → defeats burstiness analysis (GPTZero, Tian 2023)
-- Uncommon vocabulary → raises perplexity above AI range (GLTR, Gehrmann et al. 2019)
-- Conjunction starters + fragments → breaks syntactic uniformity (StyloAI, Mustapha et al. 2024)
-- First person + specific details → diverges from classifier training data (multiple sources)
+**Why it's built this way:** Version 2 asked for anecdotes and metrics in every draft, so the model invented them. A revision may not add facts either.
 
 ---
 
 ### QA Agent (Stage 3) — "Baymax-class"
 
-**Purpose:** The 40-point quality gate.
+**Purpose:** Compares the draft with published writing.
 
 **What it does:**
 - Runs all 40 checks against the generated text
-- Each check returns: `pass`, `soft_fail`, or `hard_fail`
+- Each check returns `pass`, `soft_fail`, `hard_fail` or `info` (a reminder that isn't scored)
 - Aggregates results: content passes if 0 hard fails and ≤3 soft fails
 - If content fails, identifies specific failures with fix instructions
 - Failed content loops back to the Writer Agent for targeted revision (max 3 loops)
 
-**Research basis:** Each of the 40 checks maps to a specific detection vector from the research compilation. See [03 — The 40 Checks Explained](03-the-40-checks-explained.md) for the full mapping.
+**Basis:** The ranges in `config/craft-baseline.json` were measured from published books and news articles. See [11 — The Craft Library](11-craft-library.md) for the method and [03 — The 40 Checks Explained](03-the-40-checks-explained.md) for each check.
 
 ---
 
@@ -120,7 +113,7 @@ OUTPUT (text, QA report, detection scores)
 
 ### Polish Agent (Stage 5) — "Mowgli-class"
 
-**Purpose:** Final normalization pass simulating a human's last edit.
+**Purpose:** Cleans up spacing and hidden characters.
 
 **What it does:**
 - Strips invisible Unicode characters (zero-width spaces, BOM, soft hyphens)

@@ -1,0 +1,127 @@
+# Craft notes: what good writers do, with one short example each.
+#
+# Every example is in the public domain in the United States and was checked word
+# for word against the book it links to. Learn the move. Don't copy the words or
+# the old-fashioned style. Your voice profile always comes first.
+#
+# for: content types this note helps most. "all" means every type.
+
+start-with-a-person:
+  move: "Open with somebody who has a decision to make or a job to do. Tell the reader what was at stake before you explain anything."
+  for: [blog, linkedin, substack, facebook, instagram, website]
+  example: "On the 22d of September I was asked by the World if I could have myself committed to one of the asylums for the insane in New York"
+  author: Nellie Bly
+  work: Ten Days in a Mad-House
+  source: https://www.gutenberg.org/ebooks/59899
+
+long-then-short:
+  move: "Let a longer sentence carry the whole situation, then stop with a short one. It only works once or twice in a piece."
+  for: [blog, substack, linkedin, whitepaper]
+  example: "Both parties deprecated war; but one of them would make war rather than let the nation survive, and the other would accept war rather than let it perish. And the war came."
+  author: Abraham Lincoln
+  work: Second Inaugural Address
+  source: https://www.gutenberg.org/ebooks/14721
+
+fair-to-the-other-side:
+  move: "Raise the strongest objection yourself, say how much it bothers you, then say what you still believe and why."
+  for: [blog, substack, whitepaper, reddit, reddit-comment, linkedin]
+  example: "Some of them are so grave that to this day I can never reflect on them without being staggered; but, to the best of my judgment, the greater number are only apparent"
+  author: Charles Darwin
+  work: On the Origin of Species
+  source: https://www.gutenberg.org/ebooks/1228
+
+one-ordinary-object:
+  move: "Explain something hard through one thing the reader has at home or at work. Stay with that one thing all the way through."
+  for: [blog, substack, whitepaper, website, email]
+  example: "there is no more open door by which you can enter into the study"
+  author: Michael Faraday
+  work: The Chemical History of a Candle
+  source: https://www.gutenberg.org/ebooks/14474
+
+how-it-was-done:
+  move: "Tell the reader exactly how somebody did it: what they carried, who helped and what it cost. A method is more useful than praise."
+  for: [blog, substack, reddit, whitepaper, linkedin]
+  example: "I used also to carry bread with me, enough of which was always in the house, and to which I was always welcome"
+  author: Frederick Douglass
+  work: Narrative of the Life of Frederick Douglass
+  source: https://www.gutenberg.org/ebooks/23
+
+own-the-mistake:
+  move: "If you got something wrong, name it plainly and give your real reason. Only use a mistake the writer told you about."
+  for: [substack, linkedin, reddit, email, reply, facebook]
+  example: "It was not fair in me to take this advantage, and this I therefore reckon one of the first errata of my life"
+  author: Benjamin Franklin
+  work: The Autobiography of Benjamin Franklin
+  source: https://www.gutenberg.org/ebooks/148
+
+leave-the-question-open:
+  move: "Ask the question people are avoiding and let it sit. You don't have to answer it in the next line."
+  for: [substack, linkedin, facebook, reddit]
+  example: "To the real question, How does it feel to be a problem? I answer seldom a word."
+  author: W. E. B. Du Bois
+  work: The Souls of Black Folk
+  source: https://www.gutenberg.org/ebooks/408
+
+speak-to-one-reader:
+  move: "Talk to the one person who can change something, and tell them what it's like for the person on the other end."
+  for: [all]
+  example: "You do not know how you worry and weary them."
+  author: Florence Nightingale
+  work: Notes on Nursing
+  source: https://www.gutenberg.org/ebooks/12439
+
+take-a-position:
+  move: "Give your answer in the plainest words you have, then explain it."
+  for: [twitter, linkedin, reddit-comment, reply, blog, email]
+  example: "Because politics is business. That's what's the matter with it."
+  author: Lincoln Steffens
+  work: The Shame of the Cities
+  source: https://www.gutenberg.org/ebooks/54710
+
+plain-fact-first:
+  move: "Start with a plain fact and trust it. No windup."
+  for: [email, reply, website, whitepaper, twitter, instagram]
+  example: "My family is American, and has been for generations, in all its branches, direct and collateral."
+  author: Ulysses S. Grant
+  work: Personal Memoirs
+  source: https://www.gutenberg.org/ebooks/1067
+
+answer-the-next-question:
+  move: "Say out loud what the reader is about to ask, then answer it."
+  for: [blog, website, email, whitepaper, reply]
+  example: "But you will ask me how, according to my view, does pressure produce this remarkable result? This may be stated in a very few words."
+  author: John Tyndall
+  work: Fragments of Science
+  source: https://www.gutenberg.org/ebooks/24527
+
+say-what-you-dont-know:
+  move: "Separate what you know from what you're guessing. The part you're sure of gets stronger."
+  for: [blog, whitepaper, substack, reddit, reddit-comment]
+  example: "I do not know whether the partnership of Hudge and Gudge is conscious or unconscious. I only know that between them they still keep the common man homeless."
+  author: G. K. Chesterton
+  work: What's Wrong with the World
+  source: https://www.gutenberg.org/ebooks/1717
+
+one-telling-detail:
+  move: "Pick the one thing you'd have noticed standing there. One exact detail does more than three adjectives."
+  for: [substack, instagram, facebook, blog]
+  example: "he came behind me, pushed his head past my shoulder, looked down and across"
+  author: John Muir
+  work: Stickeen
+  source: https://www.gutenberg.org/ebooks/11673
+
+know-what-you-think:
+  move: "Decide what you think before you draft. If you can't say it in one sentence, you're not ready to write it."
+  for: [all]
+  example: "Do not write to discover what you think, or how you feel about a subject."
+  author: Arlo Bates
+  work: Talks on Writing English
+  source: https://www.gutenberg.org/ebooks/47494
+
+stop-at-the-end:
+  move: "When you've said the last thing you know, stop. No summary and no lesson."
+  for: [all]
+  example: "No, my San Francisco is gone and I'll have no other."
+  author: Ambrose Bierce
+  work: The Letters of Ambrose Bierce
+  source: https://www.gutenberg.org/ebooks/36218

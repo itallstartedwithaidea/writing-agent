@@ -1,22 +1,8 @@
 /**
  * Writer Agent (Stage 2) — "Nemo-class"
- * 
- * The core content generation engine with human pattern injection.
- * 
- * Responsibilities:
- *   - Generate content via LLM using the profile's system prompt
- *   - Inject human writing patterns at structural, sentence, and word levels
- *   - Handle revision loops when QA fails specific checks
- * 
- * Pattern Injection Framework:
- *   STRUCTURAL: Paragraph length variance, non-standard transitions, tangential asides
- *   SENTENCE:   Length variance (5-40 words), conjunction starters, rhetorical questions
- *   WORD:       Register mixing, uncommon vocabulary, inconsistent contractions
- * 
- * References:
- *   - Perplexity/Burstiness: GPTZero (Tian, 2023)
- *   - Stylometric features: StyloAI (Mustapha et al., 2024)
- *   - Token distribution: GLTR (Gehrmann et al., 2019)
+ *
+ * Sends the brief to the model and returns the draft.
+ * Handles revisions when the checks find something.
  */
 
 import Anthropic from '@anthropic-ai/sdk';
@@ -111,8 +97,8 @@ export class WriterAgent {
     }).join('\n');
 
     const text = await this.complete({
-      system: `You are the Ghost Protocol revision engine. You receive content that failed specific QA checks and must fix ONLY the failing areas while preserving everything that already works. Make targeted surgical edits, not wholesale rewrites.`,
-      prompt: `Here is the content to revise:\n\n---\n${content.text}\n---\n\nThe following QA checks FAILED. Fix each one with targeted edits:\n\n${revisionInstructions}\n\nOutput ONLY the revised content. No explanations.`
+system: `You edit a draft that failed specific checks. Fix only those problems and leave the rest alone. Never add a fact, figure, quote, name, client or personal experience that isn't already in the draft. If a fix needs one, put a note in brackets, like [ADD: a real figure].`,
+      prompt: `Here is the content to revise:\n\n---\n${content.text}\n---\n\nThese checks found a problem. Fix each one with the smallest edit that works:\n\n${revisionInstructions}\n\nOutput ONLY the revised content. No explanations.`
     });
 
     return {
@@ -134,13 +120,11 @@ export class WriterAgent {
     }
 
     prompt += `\n\nTarget length: approximately ${profile.targetLength} words.`;
-    prompt += `\n\nStructure: ${profile.contentType.structurePattern}`;
     
-    if (profile.contentType.specialInstructions) {
-      prompt += `\n\nSpecial instructions: ${profile.contentType.specialInstructions}`;
-    }
 
-    prompt += `\n\nRemember: Write this as ${profile.voice.name} would ACTUALLY write it. Not how an AI thinks ${profile.voice.name} would write it. The difference matters.`;
+    prompt += profile.context
+      ? `\n\nEverything factual has to come from the context above. Output only the piece.`
+      : `\n\nNo context was given, so you have no facts, results or stories to use. Stick to general advice and mark where a real one belongs with [ADD: ...]. Output only the piece.`;
 
     return prompt;
   }

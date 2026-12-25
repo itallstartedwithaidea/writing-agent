@@ -1,79 +1,43 @@
-# Example: Reddit Comment — Before & After
+# Example: Reddit Comment and Email
 
-## Context: r/PPC thread asking "What's the biggest Google Ads mistake you see?"
+These are unedited drafts from version 3.0, with the facts they were given. The account is a made-up example.
 
----
+## Reddit comment
 
-## ❌ BEFORE (Raw AI Output)
+### The facts it was given
 
-The most significant mistake I observe in Google Ads accounts is the failure to properly segment branded and non-branded search campaigns. Many advertisers inadvertently conflate these two distinct strategies, which can lead to misleading performance metrics and suboptimal budget allocation. Furthermore, it's important to note that this issue is compounded when Performance Max campaigns are involved, as they tend to cannibalize branded traffic without providing genuine incremental value. I would recommend implementing a comprehensive approach to campaign segmentation that leverages negative keyword strategies and careful audience targeting.
+```
+Someone in r/PPC asked: "What's one setting in Google Ads you'd check first in a small account?"
+Facts: Google Ads lets you set the minimum call length for a call conversion. In one account the minimum was 10 seconds; the report showed 62 conversions, 41 of those calls lasted under 30 seconds, and the office booked 9 jobs.
+Caveat: Some real calls are short, so a longer minimum isn't right for every business.
+```
 
-**GPTZero: 92% AI | 5 blacklisted phrases | Burstiness StdDev: 2.9**
+### What it wrote
 
----
+> I'd check the minimum call length on call conversions, because the default can make a report look much better than the phone is actually doing. In one account it was set to 10 seconds. The report showed 62 conversions, 41 of those calls lasted under 30 seconds, and the office booked 9 jobs. Smart Bidding learns from those conversions, so it was being told a 12-second call was as good as a booked job.
+>
+> I'd look at call details, listen to a few of the short ones, and then ask the office how many turned into appointments.
+>
+> A longer minimum isn't right for every business, though. Some real calls are short, like a quick "are you open Saturday?" or an emergency request. So I'd set it based on what a real lead sounds like for that business.
 
-## ✅ AFTER (Ghost Protocol Output)
-
-Not segmenting brand vs non-brand. By a mile.
-
-I audit accounts constantly and this one shows up in probably 7 out of 10. The client is running one big search campaign (or worse, a PMax campaign that "does everything"), the ROAS looks incredible, and everyone's congratulating each other.
-
-Then you pull the search terms report and realize 65% of the spend is going to people typing in the company name. You were going to get those clicks anyway.
-
-The fix is dead simple — break brand into its own campaign with a capped budget, use negative keywords to keep it clean, and suddenly you can see what your non-brand campaigns are actually doing. Spoiler: usually way worse than the blended number suggested.
-
-IMO Performance Max makes this 10x harder because Google won't show you the brand/non-brand split clearly. You basically have to run brand exclusions and even then it's not perfect.
-
-FWIW I wrote about this in more detail on my blog if anyone wants the full breakdown of how to set this up.
-
-**GPTZero: 14% AI ✅ | 0 blacklisted phrases ✅ | Burstiness StdDev: 9.8**
+**Read it before you post it.** All 6 measured checks pass, but the first sentence says "the default", and nothing in the facts said 10 seconds was the default. No check catches that. You have to.
 
 ---
 
-# Example: Email — Before & After
+## Email
 
-## Context: Email to client about Q1 results and budget reallocation recommendation
+It got the same facts as the [blog post](blog-post-before-after.md). Version 2's email said "I've seen accounts blow up", which nobody had told it.
 
----
-
-## ❌ BEFORE (Raw AI)
-
-Subject: Q1 Performance Review and Strategic Recommendations
-
-Dear Sarah,
-
-I hope this email finds you well. I wanted to take a moment to share some insights regarding your Q1 Google Ads performance.
-
-Overall, your campaigns have demonstrated strong performance metrics across multiple dimensions. However, it's worth noting that there are several areas where we believe optimization opportunities exist.
-
-Furthermore, I would like to recommend a comprehensive review of your budget allocation strategy, particularly as it pertains to the balance between branded and non-branded search campaigns.
-
-Please let me know if you would like to schedule a call to discuss these findings in more detail.
-
-Best regards
-
-**GPTZero: 89% AI | 3 blacklisted phrases**
-
----
-
-## ✅ AFTER (Ghost Protocol Output)
-
-Subject: Q1 numbers + a recommendation you might push back on
-
-Sarah —
-
-Quick version: Q1 was solid on the topline numbers. Search drove $847K in attributed revenue on $112K spend. PMax added another $234K.
-
-But I've been digging into the brand/non-brand split and found something I want to flag before we set Q2 budgets.
-
-About 58% of our search conversions are branded. Those people were coming to us anyway. When I strip brand out, our actual new-customer CPA jumps from $43 to $89 — above our $75 target.
-
-My recommendation: shift 30% of branded search budget into non-brand prospecting for April as a test. It'll make the ROAS number look worse on paper but should improve actual new customer acquisition.
-
-I know that's a tough sell internally. Happy to jump on a 20-minute call this week and walk through the data so you have what you need for the conversation with leadership.
-
-Thursday or Friday work?
-
-— John
-
-**GPTZero: 11% AI ✅ | 0 blacklisted phrases ✅**
+> Subject: Your Google Ads report counts calls that were never leads
+>
+> Hi [First name],
+>
+> Last month's report showed 62 conversions, but your call log shows 41 of those calls lasted under 30 seconds, and the office booked 9 jobs. The report is counting a call as a conversion after just 10 seconds, so it's probably overstating how well the ads are working.
+>
+> That matters because Google uses those conversions to decide where your money goes. If a hang-up counts the same as a booked job, it'll find you more hang-ups. So I'd fix the count before raising the budget.
+>
+> Google Ads lets you set the minimum call length for a call conversion, so you can raise it from 10 seconds. I wouldn't pick a number blindly, though. Some real calls are short, and a longer minimum would hide them. Before changing anything, I'd go through those 41 short calls and see who they were and whether anybody called them back. If a few were real customers, set the minimum lower than you would otherwise.
+>
+> If you'd like, send me the call log and I can help you pick a number.
+>
+> John

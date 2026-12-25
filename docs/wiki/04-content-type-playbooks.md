@@ -1,155 +1,149 @@
 # 04 — Content Type Playbooks
 
-Detailed playbooks for each of the 12 supported content types. Each playbook defines voice, structure, calibration targets, and platform-specific rules.
+The structure and rules for each of the 12 content types. The definitions are in `src/templates/content-types.js`. Every type also gets five craft notes; run `ghost craft <type>` to see them.
 
-See `src/templates/content-types.js` for the programmatic definitions.
+These are starting points. Your voice profile and your facts come first.
 
 ---
 
 ## Blog Post (`--type blog`)
 
-**Voice:** Expert practitioner speaking from experience. Direct, opinionated, willing to say what others won't.
+**Default length:** 1200 words
 
-**Structure:**
-```
-Hook (story or bold claim)
-  → Context (why this matters now)
-    → Meat (2-4 sections with specific tactical detail)
-      → Unexpected tangent (coaching metaphor, personal observation)
-        → Close (CTA or provocative question)
-```
+**Structure:** The reader's situation → why it matters to them → 2 to 4 sections that work through it → stop at the last useful thing.
 
-**NOT** the standard intro-body-conclusion format.
+**Conventions:** Headers use ##. No bullet lists longer than 5 items. Include at least one image callout.
 
-**Calibration:**
-- Perplexity target: 30-45 (medium-high)
-- Burstiness target: Very high
-- Mix 4-word fragments with 40-word complex sentences
-- Paragraph lengths from 1 sentence to 7 sentences
-
-**Special rules:**
-- Include at least one coaching/football analogy
-- Reference at least one specific metric or campaign result
-- Include one contrarian opinion
-- Opening must grab attention in the first sentence — no throat-clearing
+**Rules:** Take a position and say when it doesn't apply. Use the figures and examples you were given and say where they came from. Get to the reader's problem in the first two sentences.
 
 ---
 
 ## LinkedIn Post (`--type linkedin`)
 
-**Voice:** Thought leader sharing hard-earned insights. Confident but not arrogant.
+**Default length:** 200 words (up to 3,000 characters)
 
-**Structure:**
-```
-Hook line (bold claim or surprising stat)
-  → 2-3 short insight paragraphs
-    → Specific example with numbers
-      → Lesson/takeaway
-        → CTA or question for engagement
-```
+**Structure:** A first line somebody in that job would recognize → the thought, worked through in a few short connected paragraphs → stop, or leave a real question open.
 
-Each "paragraph" is 1-3 sentences max for LinkedIn's scanning format.
+**Conventions:** Heavy line breaks (LinkedIn formatting). No hashtags unless asked. No emojis unless asked.
 
-**Calibration:**
-- Perplexity: 25-35
-- Burstiness: High
-- Line breaks ARE the punctuation on LinkedIn
-
-**Special rules:**
-- Never start with "I'm excited to announce"
-- Use specific numbers ("192% YoY growth" not "significant improvement")
-- End with a genuine question, not a performative one
-- Tag real people/companies when relevant
+**Rules:** Never start with "I'm excited to announce." Use the exact number if you were given one. Don't put every sentence on its own line. Only ask a question you'd want answered.
 
 ---
 
 ## Reddit Post (`--type reddit`)
 
-**Voice:** Knowledgeable peer, not a thought leader. Casual, direct, occasionally sarcastic.
+**Default length:** 400 words (up to 40,000 characters)
 
-**Structure:**
-```
-TL;DR (top or bottom)
-  → Core argument (2-3 paragraphs)
-    → Specific examples
-      → Open question
-```
+**Structure:** TL;DR (optional, at top or bottom) → Core argument (2-3 paragraphs) → Specific examples → Open question or invitation to discuss.
 
-**Special rules:**
-- Use platform language (IMO, FWIW, "edit:")
-- Be willing to disagree
-- Include caveats ("take this with a grain of salt")
-- Sound like a person on Reddit, not a brand
+**Conventions:** Reddit markdown. TL;DR convention. No self-promotion tone.
+
+**Rules:** Be willing to disagree and say where you could be wrong. Don't be preachy. If the writer sells something related, say so. Never pose as a customer or a neutral bystander.
 
 ---
 
 ## Reddit Comment (`--type reddit-comment`)
 
-**Voice:** Casual expert. Match the subreddit's register.
+**Default length:** 150 words (up to 10,000 characters)
 
-**Structure:** Direct response → Specific addition → Brief personal experience
+**Structure:** Answer their point → add one specific thing or say where you see it differently → stop.
 
-**Special rules:** Be concise. The best Reddit comments are tight.
+**Conventions:** Respond to the specific point. Quote parent if disagreeing. No essay-length replies unless warranted.
+
+**Rules:** Match the register of the subreddit. Technical subreddits get technical answers. Casual subreddits get casual tone. Be concise — the best Reddit comments are tight.
+
+---
+
+## Substack Article (`--type substack`)
+
+**Default length:** 1500 words
+
+**Structure:** The situation that got you thinking → work through it in connected sections → what you'd do about it → sign off.
+
+**Conventions:** Newsletter voice. Can include "subscribe" CTA. Feels like a letter from a friend who happens to be an expert.
+
+**Rules:** This is your most personal format. Write like you're sending a letter to 1,000 people you respect. Mention your week, a conversation or an earlier issue only if it's in the context you were given.
 
 ---
 
 ## White Paper (`--type whitepaper`)
 
-**Voice:** Authoritative expert building a case with evidence.
+**Default length:** 3000 words
 
-**Structure:**
-```
-Executive Summary
-  → Problem Statement (with industry context)
-    → Analysis (3-5 sections with data)
-      → Recommendations (specific, actionable)
-        → Methodology/Sources
-```
+**Structure:** Executive Summary → Problem Statement (with industry context) → Analysis (3-5 sections with data) → Recommendations (specific, actionable) → Methodology/Sources.
 
-**Special rules:**
-- Every claim backed by specific data or named examples
-- Include original analysis that doesn't exist anywhere else
-- The white paper must contain information detectors' training data has never seen
+**Conventions:** Formal but still opinionated. Every claim backed by data. Include original analysis.
+
+**Rules:** Back every claim with a source or data you were given, and name the source next to the claim. Say what the data can't tell you. Mention client work only if it was supplied and cleared for use.
 
 ---
 
 ## Email (`--type email`)
 
-**Voice:** Direct, warm, efficient. Match relationship formality.
+**Default length:** 150 words
 
-**Structure:** Short greeting → The point → Context if needed → Action item → Short close
+**Structure:** Short greeting → The point (sentences 1-2) → Context if needed → Action item or next step → Short close.
 
-**Special rules:**
-- Never start with "I hope this email finds you well"
-- Use the person's name
-- Be specific about what you need
+**Conventions:** No filler. Include subject line suggestion. Match relationship formality.
 
----
-
-## Instagram (`--type instagram`), Facebook (`--type facebook`), Twitter (`--type twitter`)
-
-See `src/templates/content-types.js` for full definitions. Key principle: each social platform has different conventions, and the adapter agent handles formatting automatically.
+**Rules:** Never start with "I hope this email finds you well" or "Just circling back." Use the recipient's name. Be specific about what you need. Sign off naturally.
 
 ---
 
-## Substack (`--type substack`)
+## Instagram Caption (`--type instagram`)
 
-**Voice:** Personal newsletter. Like a letter from a friend who happens to be an expert.
+**Default length:** 150 words (up to 2,200 characters)
 
-**Special rules:** Reference recent events, your week, specific conversations. Serial format.
+**Structure:** First line that stands alone in the preview → the story in 2 or 3 short paragraphs → what to do next, if anything.
+
+**Conventions:** Line breaks. No emojis or hashtags unless asked.
+
+**Rules:** The caption should make sense without the image. Describe only what the photo or the context shows. Start with the detail somebody would ask about.
+
+---
+
+## Facebook Post (`--type facebook`)
+
+**Default length:** 200 words (up to 63,206 characters)
+
+**Structure:** What happened → why it matters to people nearby → a real question, if you have one.
+
+**Conventions:** Tag people/pages. Shareable format. No hashtag overload (2-3 max).
+
+**Rules:** Write it the way you'd tell a neighbor. Share something personal only if it was in the context.
+
+---
+
+## X/Twitter Post (`--type twitter`)
+
+**Default length:** 50 words (up to 280 characters)
+
+**Structure:** Single punchy statement, hot take, or thread starter. Every word earns its place.
+
+**Conventions:** 280 character limit. Thread format for longer thoughts. Quote tweet conventions.
+
+**Rules:** One thought, in the plainest words you have. In a thread, the first post must stand alone.
 
 ---
 
 ## Website Copy (`--type website`)
 
-**Voice:** Conversion-focused, clear, benefit-led.
+**Default length:** 500 words
 
-**Special rules:** Every section answers "what's in it for the reader."
+**Structure:** Headline → Subheadline (benefit) → Problem → Solution → Proof points → CTA. Scannable, benefit-led.
+
+**Conventions:** Scannable headers. Short paragraphs. Benefit-led copy.
+
+**Rules:** Every section answers "what's in it for the reader." Use only proof you were given, and never invent a review, offer or price. CTAs are clear and action-oriented. Don't sound like a template.
 
 ---
 
-## Reply (`--type reply`)
+## Reply / Response (`--type reply`)
 
-**Voice:** Context-matched. Read the room.
+**Default length:** 100 words
 
-**Special rules:** Match formality to original. Add specific value. Keep it tight.
+**Structure:** Acknowledge their point → Add specific value → Concise close.
+
+**Conventions:** Match the tone of what you're replying to. Be concise. Add value, don't just agree.
+
+**Rules:** Read the room. Match formality to the original message. Answer what they asked first. If they only need a yes, say yes.

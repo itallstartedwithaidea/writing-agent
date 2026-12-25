@@ -75,16 +75,17 @@ ghost profile list
 When you run `ghost write`, five agents execute in sequence:
 
 1. **Profile Agent** loads the content type rules and your voice profile
-2. **Writer Agent** generates content with human pattern injection
+2. **Writer Agent** writes the draft from your facts, in your voice
 3. **QA Agent** runs all 40 checks — if anything fails, the content loops back to the Writer for targeted fixes (up to 3 revision loops)
 4. **Adapter Agent** formats for your target platform
-5. **Polish Agent** normalizes whitespace and strips any hidden metadata
+5. **Polish Agent** cleans up spacing and hidden characters
 
-The result is content that reads like you wrote it, because the system is calibrated to YOUR voice.
+You still need to read it. Fill in any `[ADD: ...]` notes, check the facts and change whatever you wouldn't say.
 
 ## Next Steps
 
 - Read [02 — Architecture Deep Dive](02-architecture-deep-dive.md) to understand the pipeline
 - Read [03 — The 40 Checks Explained](03-the-40-checks-explained.md) for the full QA breakdown
 - Check [04 — Content Type Playbooks](04-content-type-playbooks.md) for platform-specific guides
-- See [08 — Examples & Outputs](08-examples-and-outputs.md) for before/after comparisons
+- Read [11 — The Craft Library](11-craft-library.md) to see where the ranges come from
+- See [08 — Examples & Outputs](08-examples-and-outputs.md) for real drafts

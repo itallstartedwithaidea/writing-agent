@@ -1,0 +1,124 @@
+{
+  "measuredOn": {
+    "books": 1062,
+    "news": 2012
+  },
+  "ranges": {
+    "avgSentence": {
+      "typical": {
+        "books": 24.74,
+        "news": 22.25
+      },
+      "low": 10.07,
+      "high": 33
+    },
+    "sentenceSpread": {
+      "typical": {
+        "books": 14.41,
+        "news": 9.31
+      },
+      "low": 5.66
+    },
+    "paragraphSpread": {
+      "typical": {
+        "books": 0.58,
+        "news": 0.38
+      },
+      "low": 0.17
+    },
+    "sameOpeningRun": {
+      "typical": {
+        "books": 2,
+        "news": 2
+      },
+      "high": 5
+    },
+    "sameLengthRun": {
+      "typical": {
+        "books": 2,
+        "news": 2
+      },
+      "high": 5
+    },
+    "shortRun": {
+      "typical": {
+        "books": 1,
+        "news": 0
+      },
+      "high": 6
+    },
+    "wordVariety": {
+      "typical": {
+        "books": 0.71,
+        "news": 0.73
+      },
+      "low": 0.63
+    },
+    "longWords": {
+      "typical": {
+        "books": 0.04,
+        "news": 0.06
+      },
+      "high": 0.11
+    },
+    "triples": {
+      "typical": {
+        "books": 1.41,
+        "news": 0
+      },
+      "high": 7.78
+    },
+    "dashes": {
+      "typical": {
+        "books": 2.85,
+        "news": 0
+      },
+      "high": 8.05
+    },
+    "mirrored": {
+      "typical": {
+        "books": 0,
+        "news": 0
+      },
+      "high": 2
+    },
+    "quickAnswers": {
+      "typical": {
+        "books": 0,
+        "news": 0
+      },
+      "high": 3.32
+    },
+    "details": {
+      "typical": {
+        "books": 3.91,
+        "news": 13.95
+      },
+      "low": 0.31
+    }
+  },
+  "everydayPhrases": [
+    "additionally",
+    "arguably",
+    "at the end of the day",
+    "bandwidth",
+    "comprehensive",
+    "cultivating",
+    "foster",
+    "fostering",
+    "furthermore",
+    "in light of",
+    "in the world of",
+    "indispensable",
+    "innovative",
+    "it should be noted",
+    "landscape",
+    "moreover",
+    "paramount",
+    "robust",
+    "stay tuned",
+    "what are your thoughts",
+    "when it comes to",
+    "world-class"
+  ]
+}

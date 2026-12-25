@@ -3,20 +3,23 @@
  * 
  * Coordinates the 5-stage pipeline:
  *   1. Profile Agent   → Content profiling & voice loading
- *   2. Writer Agent    → Human pattern injection engine
- *   3. QA Agent        → 40-point quality assurance
+ *   2. Writer Agent    → First draft and revisions
+ *   3. QA Agent        → 40 checks against published writing
  *   4. Adapter Agent   → Platform-specific formatting
- *   5. Polish Agent    → Final human pass simulation
+ *   5. Polish Agent    → Clean spacing and hidden characters
  * 
  * @see docs/wiki/02-architecture-deep-dive.md
  */
 
+import fs from 'node:fs';
 import { ProfileAgent } from './agents/profile-agent.js';
 import { WriterAgent } from './agents/writer-agent.js';
 import { QAAgent } from './agents/qa-agent.js';
 import { AdapterAgent } from './agents/adapter-agent.js';
 import { PolishAgent } from './agents/polish-agent.js';
 import { DetectorClient } from './utils/detector-api.js';
+
+const { version: VERSION } = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 export class GhostProtocol {
   constructor(config) {
@@ -99,7 +102,7 @@ export class GhostProtocol {
    */
   getStatus() {
     return {
-      version: '2.1.0',
+      version: VERSION,
       agents: {
         profile:  'ready',
         writer:   'ready',

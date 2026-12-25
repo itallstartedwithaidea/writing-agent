@@ -1,6 +1,6 @@
 /**
  * Polish Agent (Stage 5) — "Mowgli-class"
- * Simulates a final human editing pass
+ * Cleans up spacing and hidden characters
  */
 export class PolishAgent {
   constructor(config) { this.config = config; }

@@ -2,28 +2,26 @@
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh.md) | [Nederlands](README.nl.md) | [Русский](README.ru.md) | [한국어](README.ko.md)
 
-**Escribe con IA en tu propia voz y revisa el borrador en busca de patrones que suenan generados.**
+**Escribe con IA en tu propia voz y compara el borrador con miles de libros y noticias publicados.**
 *Impulsado por la metodología Ghost Protocol*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **El mejor contenido generado por IA es el que nadie sabe que es generado por IA. No porque engañe — sino porque es realmente bueno.**
+> Esta página resume la versión 3.0. La documentación completa y actual está en [inglés](README.md).
 
-Writing Agent es una herramienta CLI de código abierto y un framework multi-agente que produce escritura de calidad humana calibrada para pasar los sistemas de detección de IA. Construido sobre inteligencia de ingeniería inversa de más de 50 artículos académicos, documentación de detectores comerciales, estudios de benchmarking de detección y **análisis periodístico real de más de 40 artículos de Harvard Business Review, ESPN, CNN, Wall Street Journal, Yahoo Finance, Search Engine Land y Search Engine Journal**.
+Writing Agent es una herramienta CLI de código abierto. Redacta artículos, publicaciones, correos y otros textos a partir de un perfil de voz que tú controlas y de los datos que tú aportas. Después hace 40 comprobaciones: frases entrecortadas, frases hechas, comienzos repetidos y otros hábitos.
 
-**Esto NO es una herramienta de humanización.** Los humanizadores toman contenido IA mediocre y lo maquillan. Writing Agent genera contenido auténtico de calidad humana desde cero — informado por exactamente qué buscan los detectores, por qué, y cómo escriben realmente los periodistas.
+Los rangos se midieron con 2.092 muestras de libros, revistas y periódicos de dominio público y 4.088 artículos de Wikinews.
 
-### Novedades en v2.0 (Marzo 2026)
+**Lo que no promete.** No intenta evitar los detectores de IA y ninguna herramienta puede garantizar su resultado. Indica que usaste IA cuando un centro educativo, un editor o una plataforma lo exija.
 
-- **Inteligencia informada por el periodismo** — Análisis de más de 40 artículos de HBR, ESPN, CNN, WSJ, Yahoo, SEL, SEJ para extraer patrones de escritura humana auténticos
-- **Lista negra de 130+ frases** — Expandida a 130+ frases prohibidas de sonido IA incluyendo variantes
-- **Motor de post-procesamiento** — `humanizeContent()` elimina programáticamente patrones de conclusión IA, adjetivos compuestos, pares de atenuación y estructuras de párrafo uniformes
-- **Detección de 8 patrones IA** — Nuevas señales: aperturas IA, frases hechas, Q&A retórico, tricolones, párrafos uniformes, conclusiones IA, abuso de guiones largos
-- **Controles QA reforzados** — Varianza de longitud de párrafo, detección de tricolones, detección de Q&A retórico, detección de oraciones de apertura IA
-- **Sin más frases firma** — Los perfiles de voz ya no tienen "muletillas" sobreusadas
-- **Reglas anti-patrón** — Reglas explícitas contra estructura de ensayo, analogías deportivas hilvanadas, listas de tres, patrones tesis-conclusión
+### Novedades en v3.0 (diciembre de 2026)
+
+- **Sin historias inventadas.** El borrador solo usa lo que escribes en `--context`. Si falta un dato, deja una nota `[ADD: ...]`.
+- **Comparado con textos reales.** El 96 % de las muestras de libros y el 98 % de las noticias pasan.
+- **Notas de oficio.** `ghost craft` muestra 15 recursos de buenos escritores, con un ejemplo y su fuente.
 
 ---
 
@@ -48,12 +46,12 @@ Writing Agent es una herramienta CLI de código abierto y un framework multi-age
 
 ## Cómo funciona
 
-Ghost Protocol v2 opera sobre cuatro leyes fundamentales:
+Ghost Protocol v3 opera sobre cuatro leyes fundamentales:
 
-1. **Patrones informados por el periodismo** — Cada pieza sigue patrones de escritura extraídos de artículos reales de HBR, ESPN, CNN, WSJ y SEL. Los escritores reales comienzan con una escena o hecho, usan metáforas una vez y las abandonan, varían salvajemente la longitud de párrafos, y terminan con detalles específicos — no resúmenes.
-2. **Sin disfraz IA** — En lugar de añadir "personalidad" a través de frases hechas, el sistema elimina patrones de sonido IA programáticamente. 130+ frases en lista negra, 8 detectores de patrones estructurales IA, y un motor de post-procesamiento que elimina la jerga corporativa.
-3. **Voz sin muletillas** — Los perfiles de voz definen hábitos estructurales (distribución de longitud de oraciones, patrones de párrafos, uso de conjunciones), no frases firma. Los escritores reales no tienen muletillas.
-4. **Arquitectura invisible** — La evasión de detección está integrada en la generación Y el post-procesamiento. La escritura pasa por CÓMO se construye en cada nivel.
+1. Usa solo tus datos.
+2. Tu voz es lo primero.
+3. Aprende el recurso, no copies las palabras.
+4. Compara el borrador con textos publicados.
 
 ### El pipeline de 5 etapas
 
@@ -106,7 +104,7 @@ writing-agent/
 │       ├── normalizer.js       # Unicode/whitespace normalization
 │       ├── phrase-blacklist.js # AI phrase kill list
 │       ├── sentence-tools.js   # Sentence splitting, length analysis
-│       └── text-analysis.js    # Perplexity, burstiness, entropy calculations
+│       └── text-analysis.js    # Text statistics
 ├── config/
 │   ├── default.yaml            # Default configuration
 │   └── voice-profiles.yaml     # Voice profile definitions
@@ -201,20 +199,7 @@ ghost check --file my-article.md
 
 ## El sistema QA de 40 puntos
 
-Cada contenido pasa por 40 verificaciones mapeadas a vectores de detección conocidos. El contenido debe obtener **PASS** en todas las verificaciones estrictas y no más de 3 fallos suaves para publicarse.
-
-| Bloque | Verificaciones | Qué detecta |
-|-------|--------|-----------------|
-| **A: Estadístico** | #1-7 | Perplejidad, burstiness, distribución de tokens, curvatura de log-probabilidad, perplejidad cruzada, novedad n-gram, entropía |
-| **B: Clasificador** | #8-12 | Inicios con conjunción, uso de fragmentos, paréntesis, **varianza de longitud de párrafo** (v2), **control de tricolones** (v2) |
-| **C: Lingüístico** | #13-18 | Lista negra de 130+ frases, diversidad léxica, varianza de legibilidad, variedad sintáctica, **detección de Q&A retórico** (v2), **detección de aperturas IA** (v2) |
-| **D: Marca de agua** | #19-20 | Eliminación de marca de agua digital, higiene de metadatos |
-| **E: Puntuación** | #21-25 | Puntuación de confianza objetivo, limpieza a nivel de oración, plagio, resistencia a humanizadores, autenticidad lingüística |
-| **F: Sesgo** | #26-28 | Explotación de sesgo no nativo, patrones específicos del dominio, optimización de longitud |
-| **G: Adversarial** | #29-31 | Diversidad de patrones, resistencia a traducción, consistencia multi-autor |
-| **H: Infraestructura** | #32-34 | Validación multi-detector, normalización de texto plano, formateo nativo de plataforma |
-| **I: Evaluación** | #35-37 | Benchmarking de terceros, explotación de FPR, asistido por IA vs. generado por IA |
-| **J: Gobernanza** | #38-40 | Cumplimiento de divulgación, pista de auditoría, construcción a prueba de proveniencia |
+Cada borrador pasa por 40 comprobaciones. 20 se miden en el texto y las demás son recordatorios que no puntúan. Un borrador pasa sin fallos graves y con un máximo de 3 fallos leves. La lista completa está en [la wiki](docs/wiki/03-the-40-checks-explained.md) (en inglés).
 
 ---
 
