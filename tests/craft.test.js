@@ -23,6 +23,12 @@ describe('craft statistics', () => {
     assert.doesNotMatch(text, /Title|example|item|code/);
   });
 
+  it('reads numbered steps that are full sentences', () => {
+    const text = prose('1. Open the report and look at what each call turned into.\n2. Name.\n\n- short label');
+    assert.match(text, /Open the report/);
+    assert.doesNotMatch(text, /Name|short label|1\./);
+  });
+
   it('matches phrases as whole words', () => {
     assert.deepEqual(phrasesIn('Fosters is a beer.'), []);
     assert.deepEqual(phrasesIn('We foster trust.'), ['foster']);

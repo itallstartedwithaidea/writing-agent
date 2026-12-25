@@ -440,10 +440,10 @@ A draft passes with zero hard fails and no more than 3 soft fails (both set in `
 | Text (kept out of the tuning) | Pass |
 |---|---|
 | News articles | 98% (2,033 of 2,074) |
-| Book, magazine and newspaper samples | 96% (975 of 1,016) |
-| Our own older AI-assisted blog drafts | 69% (59 of 86) |
+| Book, magazine and newspaper samples | 96% (972 of 1,016) |
+| Our own older AI-assisted blog drafts | 17% (15 of 86) |
 
-Only 37 of those 86 drafts were long enough to measure rhythm, and 24 of the 37 were choppy. Passing doesn't mean a draft is good, true or written by a person. It means the draft doesn't have the habits these checks look for.
+83 of those 86 drafts were long enough to measure rhythm, and 68 of the 83 were choppy. Numbered steps and bullets written as full sentences count as writing. Passing doesn't mean a draft is good, true or written by a person. It means the draft doesn't have the habits these checks look for.
 
 No check can promise a result from any AI detector. They change often, and research shows they misread writing by non-native English speakers. Use the score to improve a draft, not as proof of who wrote it.
 

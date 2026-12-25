@@ -23,12 +23,12 @@ This repository holds the measurements and 15 short public-domain examples. It d
 | Text | Pass |
 |---|---|
 | News articles (second half) | 98.0% (2,033 of 2,074) |
-| Books, magazines and newspaper works (second half) | 96.0% (975 of 1,016) |
-| Our own older AI-assisted blog drafts | 68.6% (59 of 86) |
+| Books, magazines and newspaper works (second half) | 95.7% (972 of 1,016) |
+| Our own older AI-assisted blog drafts | 17.4% (15 of 86) |
 
 For comparison, the version 2.2 checks passed 2.1% of 2,092 book samples and none of 88 Global Voices news articles. They were asking for fragments, first person and wild swings in sentence length that good writers mostly don't use.
 
-The clearest gap was rhythm. Published writing averages about 22 to 25 words a sentence. Our drafts averaged closer to 11, and all about the same length. Of the 37 drafts long enough to measure, 24 failed Choppy Rhythm.
+The clearest gap was rhythm. Published writing averages about 22 to 25 words a sentence. Our drafts averaged closer to 11, and all about the same length. Of the 83 drafts long enough to measure, 68 failed Choppy Rhythm. Version 3.0.0 skipped every list, so it could only measure 37 of them.
 
 ## Limits
 

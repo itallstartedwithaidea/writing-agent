@@ -1,27 +1,27 @@
 {
   "measuredOn": {
-    "books": 1062,
+    "books": 1076,
     "news": 2012
   },
   "ranges": {
     "avgSentence": {
       "typical": {
-        "books": 24.74,
+        "books": 24.64,
         "news": 22.25
       },
-      "low": 10.07,
+      "low": 9.64,
       "high": 33
     },
     "sentenceSpread": {
       "typical": {
-        "books": 14.41,
+        "books": 14.39,
         "news": 9.31
       },
       "low": 5.66
     },
     "paragraphSpread": {
       "typical": {
-        "books": 0.58,
+        "books": 0.59,
         "news": 0.38
       },
       "low": 0.17
@@ -38,7 +38,7 @@
         "books": 2,
         "news": 2
       },
-      "high": 5
+      "high": 6
     },
     "shortRun": {
       "typical": {
@@ -63,14 +63,14 @@
     },
     "triples": {
       "typical": {
-        "books": 1.41,
+        "books": 1.42,
         "news": 0
       },
       "high": 7.78
     },
     "dashes": {
       "typical": {
-        "books": 2.85,
+        "books": 2.84,
         "news": 0
       },
       "high": 8.05
@@ -87,7 +87,7 @@
         "books": 0,
         "news": 0
       },
-      "high": 3.32
+      "high": 3.33
     },
     "details": {
       "typical": {

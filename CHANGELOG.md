@@ -2,6 +2,11 @@
 
 All notable changes to Writing Agent will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- Numbered steps and bullets written as full sentences are now measured. The checks used to skip every list, so choppy steps passed unseen. Short labels and fragments are still left out. The published ranges were measured again the same way.
+
 ## [3.0.0] — 2026-12-24
 
 ### Changed
