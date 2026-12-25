@@ -2,6 +2,12 @@
 
 All notable changes to Writing Agent will be documented in this file.
 
+## [3.1.1] — 2026-12-24
+
+### Fixed
+- A greeting, a sign-off or a title on its own line no longer counts as a punch line.
+- Dates like "Jan. 5" don't end a sentence, and "No." only counts as an abbreviation when a number follows it.
+
 ## [3.1.0] — 2026-12-24
 
 ### Added

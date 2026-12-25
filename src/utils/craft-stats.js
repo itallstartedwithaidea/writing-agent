@@ -41,7 +41,7 @@ export function prose(text) {
 
 export function sentencesOf(paragraph) {
   return paragraph
-    .replace(/\b(Mr|Mrs|Ms|Dr|St|Prof|Gen|Col|Jr|Sr|No|vs|etc|U\.S|U\.K|a\.m|p\.m|[A-Z])\.(?=\s)/g, '$1')
+    .replace(/\b(Mr|Mrs|Ms|Dr|St|Prof|Gen|Col|Jr|Sr|vs|etc|No(?=\. \d)|(?:Jan|Feb|Aug|Sept?|Oct|Nov|Dec)(?=\. \d)|U\.S|U\.K|a\.m|p\.m|[A-Z])\.(?=\s)/g, '$1')
     .split(/(?<=[.!?]["')]*)\s+(?=["'(]*[A-Z0-9$])/)
     .filter(s => wordsOf(s).length > 0);
 }
@@ -126,13 +126,15 @@ const MATCHING = { sentences: 3, maxWords: 20 };
 const LABEL = /^(a|an|the|these|those|one|each|your|my|some)$/i;
 const VERB = /^(is|are|was|were|has|have|gets?|takes?|helps?|means?|shows?|gives?|makes?|does|doesn't|isn't|can|will)$/i;
 
-/** The writer's own sentences in order. A null marks a quote or an image, which breaks a run. */
+/** The writer's own sentences in order. A null marks something that isn't one (a quote, a greeting, a title), which breaks a run. */
 function ownSentences(text) {
   const out = [];
   for (const block of prose(text).split(/\n\s*\n|\n(?=[A-Z"'])/)) {
     // A quoted word or two ("the default") isn't speech.
     const p = block.replace(/\s+/g, ' ').trim().replace(/"([^".,!?]{1,40})"/g, (m, inner) => (inner.split(' ').length <= 3 ? inner : m));
     if (/^\[[^\]]*\]$/.test(p)) continue;
+    // A greeting ("Hi Sam,"), a sign-off or a title on its own line isn't a sentence.
+    if (!/[.!?:;]/.test(p.slice(-3)) && wordsOf(p).length <= 12) { out.push(null); continue; }
     const speech = count(p, /"/g) > 1;
     for (const [i, s] of sentencesOf(p).entries()) {
       if (speech || s.includes('"')) { out.push(null); continue; }
